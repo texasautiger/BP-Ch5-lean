@@ -24,10 +24,14 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/SelfAdjoint/Wronskian.lean` | §5.3 | Definitions 5.40, 5.43, Theorems 5.41, 5.44, Corollary 5.42, Exercise 5.45, Lemmas 5.47, 5.48 |
 | `BPCh5/SelfAdjoint/Riccati.lean` | §5.3 | Theorems 5.49, 5.50 (Riccati equation) |
 | `BPCh5/SelfAdjoint/Picone.lean` | §5.3 | Theorem 5.51 (Picone's identity), Lemma 5.53 (pointwise) |
+| `BPCh5/SelfAdjoint/Functional.lean` | §5.3 | Definition 5.52 (quadratic functional), Picone's identity integrated |
+| `BPCh5/SelfAdjoint/FocalPoints.lean` | §5.3 | Definition 5.54, Theorem 5.55 |
+| `BPCh5/SelfAdjoint/Jacobi.lean` | §5.3 | Definition 5.56, Lemma 5.53, Theorem 5.57 (Jacobi's condition), Legendre's condition |
+| `BPCh5/SelfAdjoint/Sturm.lean` | §5.3 | Definition 5.58, Theorems 5.59, 5.60 (Sturm's theorems) |
 
-**Status:** Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.51 are written in Lean and
-proved; there is no `sorry`, and every theorem uses only the standard axioms. The rest of
-Section 5.3 and Sections 5.4–5.5 are in progress.
+**Status:** Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.60 are written in Lean and
+proved; there is no `sorry`, and every theorem uses only the standard axioms. The oscillation
+results of Section 5.3 (5.61–5.71) and Sections 5.4–5.5 are in progress.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Build

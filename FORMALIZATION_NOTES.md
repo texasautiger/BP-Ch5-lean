@@ -163,5 +163,74 @@ rest of Section 5.3 (Jacobi's condition, Sturmian theory, oscillation), Section 
 
 28. **Lemma 5.53** is formalized in pointwise form,
     `(u* P u^Δ)^Δ = (u^Δ)* P u^Δ - (u^σ)* Q u^σ` on `T^{κ²}`
-    (`BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi`). The integral form will come with
-    the quadratic functional (Definition 5.52).
+    (`BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi`). The integral form is
+    `BPCh5.deltaIntegral_quad_solution` (note 31).
+
+## Section 5.3 (Definition 5.52 through Theorem 5.60)
+
+29. **Definition 5.52** (`BPCh5.IsPiecewiseC1rdM`, `BPCh5.IsAdmissibleM`, `BPCh5.quadFunctionalM`,
+    `BPCh5.IsPosDefFunctional`). As in Chapter 4, `u ∈ C¹_prd` means: there is a partition
+    `a = τ₀ ≤ … ≤ τ_N = c` of points of `T` and `C¹_rd` functions `vᵢ` with `u = vᵢ` on
+    `[τᵢ, τᵢ₊₁]`; the function `u'` that enters `ℱ` is a chosen derivative with `u' = vᵢ^Δ` on
+    `[τᵢ, τᵢ₊₁)`. The integrand is the real part of the `1 × 1` matrix
+    `(u^Δ)* P u^Δ - (u^σ)* Q u^σ` (for Hermitian `P`, `Q` it is already real).
+    "`ℱ > 0`" is stated as `ℱ(u) ≥ 0` for admissible `u`, with equality only if `u = 0` on
+    `[a, b]`; this is equivalent to the book's `ℱ(u) > 0` for `u ≠ 0`.
+
+30. **Picone's identity, integrated** (`BPCh5.picone_integral`, `BPCh5.picone_rem_zero`). For
+    `u ∈ C¹_prd([c, e])` with `X` invertible on `[c, e]`,
+    `ℱ_c^e(u) = G(e) - G(c) + ∫_c^e z* D z Δt`; and if `D ≥ 0` and the remainder vanishes
+    a.e., then `X⁻¹ u` is constant on `[c, e]`. The latter replaces the book's appeal to
+    Theorem 5.8 for `u^Δ = X^Δ X⁻¹ u` in the equality cases.
+
+31. **Lemma 5.53** (`BPCh5.deltaIntegral_quad_solution`):
+    `∫_c^e {(x^Δ)* P x^Δ - (x^σ)* Q x^σ} Δt = x* P x^Δ |_c^e` for a solution `x`, `e ∈ T^κ`.
+
+32. **Definition 5.54** (`BPCh5.HasNoFocalPoints`). We ask `D = X (X^σ)⁻¹ P⁻¹ ≥ 0` on `[a, b)`
+    instead of `[a, b]^κ`; the value at `b` never enters `ℱ`. The book replaces `X⁻¹(a)` by the
+    Moore–Penrose inverse when `a` is right-dense and `X(a)` is singular. We use Lean's inverse,
+    which is `0` there; then `D(a) = 0`, so the condition at `a` is automatic. Our condition is
+    therefore implied by the book's, and Theorem 5.55 is at least as strong as stated.
+
+33. **Theorem 5.55** (`BPCh5.isPosDefFunctional_of_noFocalPoints`) assumes `a < b` and
+    `b ∈ T^κ`. In the right-dense case the book takes sequences `a_m ↓ a` and uses uniform
+    convergence. We use the filter `𝓝[T ∩ (a, ∞)] a`. The parameter `α(c) = -(P X^Δ)*(c) u(c)`
+    keeps the boundary term bounded: `G(c) = -u* (P X^Δ)(P Y^Δ)* u` at `c`
+    (`BPCh5.piconeG_neg_quasi`), which uses the second symplectic identity
+    `X (P Y^Δ)* - Y (P X^Δ)* = I` (`BPCh5.mul_conjTranspose_sub_eq_one`, proved by a
+    block-matrix inverse argument). In the equality case we avoid uniform convergence by
+    comparing Picone's identity for `α(c)` and for `α = 0` on `[d, b]`:
+    `∫_d^b z₀* D z₀ Δt ≤ ℱ_c^b(u) + G_{α(c)}(c) - G_{α(c)}(d) + G₀(d) → 0` as `c → a⁺`.
+
+34. **Definition 5.56** (`BPCh5.IsDisconjugateM`). We ask `D > 0` on `(a, b)` instead of
+    `(a, b]^κ`. When `b` is left-dense and right-scattered, `D(b)` depends on `P(b)` and
+    `X(σ(b))`, which `ℱ` does not see, and the book's version of Jacobi's condition fails. Example:
+    `T = [0, 1] ∪ {2}`, `n = 1`, `Q = 0`, `P = 1` on `[0, 1)`, `P(1) = -2`, `a = 0`, `b = 1`.
+    Then `ℱ(u) = ∫_0^1 (u^Δ)² Δt > 0`, but the principal solution has `x(1) = 1`,
+    `x(2) = 1/2`, so `D(1) = x(1)/(x(2) P(1)) = -1 < 0`. When `b` is left-scattered,
+    `(a, b]^κ = (a, ρ(b)] = (a, b)`, so the two conditions agree.
+
+35. **Theorem 5.57** (`BPCh5.jacobi`), assuming `a < b`, `b ∈ T^κ`. The sufficiency half uses that
+    the principal and associated solutions are normalized conjoined bases
+    (`BPCh5.isNormalizedConjoinedBases_principalSol`). For necessity:
+    * Case I: instead of the first singular point we cut off at any singular point `t₁`
+      (`BPCh5.exists_cutoff_zero`). Then `ℱ(u) = 0` forces `X d = 0` on `[a, t₁]`, hence
+      `P⁻¹(a) d = X^Δ(a) d = 0` (`BPCh5.HasMDerivAt.eq_zero_of_eq_zero_right`), so `d = 0`.
+    * Case II, `t₀` right-scattered: as in the book (`BPCh5.exists_cutoff_jump`).
+    * Case II, `t₀` right-dense: then `D(t₀) = P⁻¹(t₀)`, and we prove Legendre's condition
+      `P(t₀) > 0` (`BPCh5.IsPosDefFunctional.posDef_P`) with one tent function supported in
+      `[t₀, e]` to the right of `t₀`, instead of the book's three sequences of test functions
+      (which depend on whether `t₀` is left-dense). The estimate is
+      `ℱ(u) ≤ (c - t₀)(-ν/2 + M (c - t₀)(e - t₀)) < 0` for `t₀ < c < e` close to `t₀`. A
+      direction with `d* P(t₀) d < 0` comes from an eigenvector (`BPCh5.exists_re_quad_neg`).
+    Test functions are assembled from pieces with `BPCh5.IsPiecewiseC1rdM.single`, `.append`
+    and `.zero`.
+
+36. **Definition 5.58** (`BPCh5.IsBasisAt`) is stated with `Matrix.rank` of the stacked matrix
+    `[X(a); P X^Δ(a)]`. A conjoined basis is a prepared `X` with `IsBasisAt`. In
+    **Theorem 5.59** (`BPCh5.isDisconjugateM_of_conjoinedBasis`), `K = X*X + (P X^Δ)*(P X^Δ)` at
+    `a` is invertible because `rank (M* M) = rank M`; `Y` is constructed as in the book.
+
+37. **Theorem 5.60** (`BPCh5.sturm_comparison`). "`P̃ ≤ P`" and "`Q̃ ≥ Q`" mean that `P - P̃` and
+    `Q̃ - Q` are positive semidefinite on `T`. The comparison of functionals is
+    `BPCh5.IsPosDefFunctional.mono`.

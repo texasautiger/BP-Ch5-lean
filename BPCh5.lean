@@ -11,3 +11,7 @@ import BPCh5.SelfAdjoint.Basic
 import BPCh5.SelfAdjoint.Wronskian
 import BPCh5.SelfAdjoint.Riccati
 import BPCh5.SelfAdjoint.Picone
+import BPCh5.SelfAdjoint.Functional
+import BPCh5.SelfAdjoint.FocalPoints
+import BPCh5.SelfAdjoint.Jacobi
+import BPCh5.SelfAdjoint.Sturm
