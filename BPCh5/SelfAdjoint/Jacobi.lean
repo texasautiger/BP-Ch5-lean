@@ -344,6 +344,108 @@ theorem exists_cutoff_jump (hyp : SAHyp T P Q) {x : ℝ → Matrix n Unit 𝕂}
   field_simp
   ring
 
+theorem exists_ne_zero_mul_eq_zero {M : Matrix n n 𝕂} (h : ¬IsUnit M) :
+    ∃ d : Matrix n Unit 𝕂, d ≠ 0 ∧ M * d = 0 := by
+  rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not] at h
+  obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
+  refine ⟨Matrix.of fun i _ ↦ v i, fun h0 ↦ hv (funext fun i ↦ ?_), ?_⟩
+  · simpa using congrFun (congrFun h0 i) ()
+  · ext i j
+    simpa [Matrix.mul_apply, mulVec, dotProduct] using congrFun hMv i
+
+theorem eq_zero_of_isUnit_mul_eq_zero {M : Matrix n n 𝕂} (hM : IsUnit M) {d : Matrix n Unit 𝕂}
+    (h : M * d = 0) : d = 0 := by
+  have hM' := (isUnit_iff_isUnit_det _).mp hM
+  calc d = M⁻¹ * (M * d) := (Matrix.nonsing_inv_mul_cancel_left (A := M) d hM').symm
+    _ = 0 := by rw [h, Matrix.mul_zero]
+
+/-- A Hermitian matrix that is not positive definite has a nonpositive quadratic form value at
+some nonzero vector. -/
+theorem exists_re_quad_nonpos {D : Matrix n n 𝕂} (hH : D.IsHermitian) (h : ¬D.PosDef) :
+    ∃ w : Matrix n Unit 𝕂, w ≠ 0 ∧ RCLike.re ((wᴴ * D * w) () ()) ≤ 0 := by
+  by_contra hc
+  simp only [not_exists, not_and, not_le] at hc
+  refine h (PosDef.of_dotProduct_mulVec_pos hH fun v hv ↦ ?_)
+  have hw : (Matrix.of fun i (_ : Unit) ↦ v i) ≠ 0 := fun h0 ↦
+    hv (funext fun i ↦ by simpa using congrFun (congrFun h0 i) ())
+  have h1 := hc _ hw
+  rw [quad_entry_eq] at h1
+  have him : RCLike.im (star v ⬝ᵥ D *ᵥ v) = 0 :=
+    RCLike.conj_eq_iff_im.mp (hH.star_dotProduct_mulVec_comm v v)
+  exact RCLike.pos_iff.mpr ⟨h1, him⟩
+
+/-- **Legendre's condition**: if `ℱ > 0`, then `P(t₀) > 0` at every right-dense `t₀ ∈ [a, b)`. -/
+theorem IsPosDefFunctional.posDef_P (hyp : SAHyp T P Q) {a b : ℝ} (ha : a ∈ T)
+    (hb : b ∈ T.kappa) (hF : IsPosDefFunctional T P Q a b) {t₀ : ℝ} (ht₀ : t₀ ∈ T)
+    (hσ : T.σ t₀ = t₀) (h1 : a ≤ t₀) (h2 : t₀ < b) : (P t₀).PosDef := by
+  sorry
+
+/-- **Theorem 5.57**, second half: `ℱ > 0` implies disconjugacy. -/
+theorem isDisconjugateM_of_isPosDefFunctional (hyp : SAHyp T P Q) {a b : ℝ} (ha : a ∈ T)
+    (hb : b ∈ T.kappa) (hab : a < b) (hF : IsPosDefFunctional T P Q a b) :
+    IsDisconjugateM T P Q a b := by
+  have hbT := T.kappa_subset hb
+  have haκ : a ∈ T.kappa := mem_kappa_of_lt_mem ha hbT hab
+  obtain ⟨hXs, hX0, hX1⟩ := principalSol_spec hyp haκ
+  have hXp := (isNormalizedConjoinedBases_principalSol hyp haκ).1
+  set X := principalSol T P Q a with hXdef
+  -- invertibility on `(a, b]`
+  have hU : ∀ t ∈ T, a < t → t ≤ b → IsUnit (X t) := by
+    intro t₁ ht₁ hat h1b
+    by_contra hnu
+    obtain ⟨d, hd, hXd⟩ := exists_ne_zero_mul_eq_zero hnu
+    have hx := hXs.mul_const d
+    have hxa : X a * d = 0 := by rw [hX0, Matrix.zero_mul]
+    obtain ⟨u, u', hadm, hF0, hux⟩ :=
+      exists_cutoff_zero hyp hx ha hb ht₁ hat.le h1b hxa hXd
+    have hz := (hF u u' hadm).2 hF0
+    have h0 : ∀ r ∈ T, a ≤ r → r ≤ t₁ → X r * d = 0 := fun r hr h1 h2 ↦ by
+      rw [← hux r h2]
+      exact hz r hr h1 (h2.trans h1b)
+    have hder := ((hXs.1.hasMDerivAt haκ).mul_const d ha).eq_zero_of_eq_zero_right ha ht₁ hat h0
+    rw [hX1] at hder
+    exact hd (eq_zero_of_isUnit_mul_eq_zero
+      ((isUnit_nonsing_inv_iff).mpr (hyp.isUnit_P a ha)) hder)
+  refine ⟨hU, fun t₀ ht₀ hat h2 ↦ ?_⟩
+  have ht₀κ := mem_kappa_of_lt_mem ht₀ hbT h2
+  have hσb : T.σ t₀ ≤ b := T.sigma_le_of_lt hbT h2
+  have hU₁ := hU t₀ ht₀ hat h2.le
+  have hU₂ := hU _ (T.sigma_mem ht₀) (hat.trans_le (T.le_sigma t₀)) hσb
+  rcases T.sigma_eq_self_or_isRightScattered ht₀ with hσ | hrs
+  · -- right-dense: `D(t₀) = P(t₀)⁻¹`
+    have hU₁' := (isUnit_iff_isUnit_det _).mp hU₁
+    rw [hσ, Matrix.mul_nonsing_inv _ hU₁', Matrix.one_mul]
+    exact (hF.posDef_P hyp ha hb ht₀ hσ hat.le h2).inv
+  · -- right-scattered: cut off with a jump at `t₀`
+    by_contra hnpd
+    obtain ⟨w, hw, hwD⟩ := exists_re_quad_nonpos (hXp.isHermitian_D hyp ht₀κ hU₂) hnpd
+    set d := (X (T.σ t₀))⁻¹ * ((P t₀)⁻¹ * w) with hd
+    have hx := hXs.mul_const d
+    have hxa : X a * d = 0 := by rw [hX0, Matrix.zero_mul]
+    obtain ⟨u, u', hadm, hFu, hux⟩ :=
+      exists_cutoff_jump hyp hx ha hb ht₀ hat.le hrs hσb hxa
+    have hU₂' := (isUnit_iff_isUnit_det _).mp hU₂
+    have hPu := (isUnit_iff_isUnit_det _).mp (hyp.isUnit_P t₀ ht₀)
+    have hxσ : X (T.σ t₀) * d = (P t₀)⁻¹ * w := by
+      rw [hd, ← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hU₂', Matrix.one_mul]
+    have hxt : X t₀ * d = X t₀ * (X (T.σ t₀))⁻¹ * (P t₀)⁻¹ * w := by
+      simp only [hd, Matrix.mul_assoc]
+    have hval : RCLike.re (((X t₀ * d)ᴴ * P t₀ * (X (T.σ t₀) * d)) () ()) =
+        RCLike.re ((wᴴ * (X t₀ * (X (T.σ t₀))⁻¹ * (P t₀)⁻¹) * w) () ()) := by
+      have hH := hXp.isHermitian_D hyp ht₀κ hU₂
+      rw [hxσ, hxt, Matrix.mul_assoc _ (P t₀), Matrix.mul_nonsing_inv_cancel_left (h := hPu),
+        conjTranspose_mul, hH.eq]
+    have hle : quadFunctionalM T P Q a b u u' ≤ 0 := by
+      rw [hFu, hval]
+      exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (T.mu_nonneg t₀)) hwD
+    have hF0 := le_antisymm hle (hF u u' hadm).1
+    have hz := (hF u u' hadm).2 hF0 t₀ ht₀ hat.le h2.le
+    rw [hux t₀ le_rfl, hxt] at hz
+    have hDu : IsUnit (X t₀ * (X (T.σ t₀))⁻¹ * (P t₀)⁻¹) :=
+      (hU₁.mul ((isUnit_nonsing_inv_iff).mpr hU₂)).mul
+        ((isUnit_nonsing_inv_iff).mpr (hyp.isUnit_P t₀ ht₀))
+    exact hw (eq_zero_of_isUnit_mul_eq_zero hDu hz)
+
 end Necessity
 
 end BPCh5
