@@ -8,8 +8,9 @@ Each entry names the Lean declaration that carries the decision. These notes wil
 The scaffold was written from a text extract of the book in which many displayed formulas are
 lost or garbled; reconstructed formulas should be compared with the printed page.
 
-This first part covers Sections 5.1 and 5.2. Sections 5.3 (self-adjoint matrix equations),
-5.4 (asymptotic behavior) and 5.5 (higher order linear equations) will follow.
+So far this covers Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.50. The rest of
+Section 5.3 (Picone's identity, Jacobi's condition, Sturmian theory, oscillation), Section 5.4
+(asymptotic behavior) and Section 5.5 (higher order linear equations) will follow.
 
 ## Setting
 
@@ -96,3 +97,54 @@ This first part covers Sections 5.1 and 5.2. Sections 5.3 (self-adjoint matrix e
 
 16. **Not formalized.** Examples 5.9, 5.19, 5.31, 5.33, 5.36 and Exercises 5.20, 5.34, 5.37
     (illustrations on particular time scales and numerical computations).
+
+## Section 5.3 (through Theorem 5.50)
+
+17. **Standing hypotheses** (`BPCh5.SAHyp`). `P` and `Q` are rd-continuous and Hermitian on `T`,
+    `P(t)` is invertible on `T`, and `P⁻¹` is rd-continuous. The book leaves the last condition
+    implicit; it is needed for the matrix `S` of (5.18) to be rd-continuous (as in Chapter 4,
+    note 28). Solutions may be `n × m`-matrix-valued for any `m` (`m = 1` is the vector
+    equation).
+
+18. **Definition 5.38** (`BPCh5.IsInMD`, `BPCh5.IsSASolution`). As in Chapter 4, `𝔻` asks that
+    the quasi-derivative `P X^Δ` be continuous on `T^κ`, and that `(P X^Δ)^Δ` exist on `T^{κ²}`
+    and agree there with an rd-continuous function. `X^Δ` is the entrywise derivative
+    `BPCh5.mDeriv`, with junk value `0` where it does not exist.
+
+19. **The system (5.18) and existence and uniqueness** (`BPCh5.isSASolution_of_isMSolution`,
+    `BPCh5.IsSASolution.isMSolution_lift`, `BPCh5.existsUnique_isSASolution`). The book states
+    the equivalence of (5.17) and (5.18) without proof and uses it implicitly for initial value
+    problems. We prove that `S` is regressive (`det(I + μS) = 1`, `BPCh5.det_one_add_smul_saSystem`),
+    that the first block row of a solution of (5.18) solves (5.17), and conversely that a solution
+    of (5.17) gives a solution of (5.18) after redefining `P X^Δ` at a left-scattered maximum of
+    `T` (`BPCh5.liftY`), where `X^Δ` is not determined. Initial conditions are given at
+    `a ∈ T^κ`.
+
+20. **Definition 5.39** (`BPCh5.principalSol`, `BPCh5.associatedSol`). Chosen by
+    `Classical.choose`, as for `e_A` (note 9).
+
+21. **Theorem 5.44** (`BPCh5.isPrepared_tfae`) assumes `T^κ ≠ ∅` for (ii) ⇒ (iii). The direction
+    (iii) ⇒ (i) is `BPCh5.isPrepared_of_isHermitian` and needs no extra hypothesis.
+
+22. **Exercise 5.45** (`BPCh5.IsPrepared.smul`). We also prove that `X C` is a (prepared)
+    solution for every constant matrix `C` (`BPCh5.IsSASolution.mul_const`,
+    `BPCh5.IsPrepared.mul_const`). Exercise 5.46 is not formalized.
+
+23. **Lemma 5.48** (`BPCh5.posDef_tfae`). "`> 0`" is Mathlib's `Matrix.PosDef`, which includes
+    being Hermitian. With this reading the lemma holds for every `X`, prepared or not, so the
+    hypothesis is dropped. In (i) ⇒ (iii) the invertibility of `X(σ(t))`, needed for
+    `X⁻¹(σ(t))` to make sense, follows from (i).
+
+24. **Riccati solutions** (`BPCh5.IsRiccatiSol`). The book does not spell out what a solution of
+    (5.21) on `T^κ` is. We ask: `Z(t)` Hermitian and `P(t) + μ(t) Z(t)` invertible for
+    `t ∈ T^κ` (the latter is needed for (5.21) to make sense), `Z` continuous on `T^κ`, and
+    `Z^Δ` exists and `RZ = 0` on `T^{κ²}`.
+
+25. **Theorem 5.49** (`BPCh5.IsPrepared.isRiccatiSol`, `BPCh5.exists_isPrepared_of_isRiccatiSol`).
+    The first part only needs `X(t)` and `X(σ(t))` invertible for `t ∈ T^κ`. In the converse,
+    `X = e_{P⁻¹Z}(·, t₀)` is defined on all of `T`, so no extension step is needed. It is
+    prepared because `X* P X^Δ = X* Z X` is Hermitian at every point of `T^κ`. The key step
+    `(P X^Δ)^Δ = -Q X^σ` uses `(P + μZ) P⁻¹ Z X = Z X^σ`.
+
+26. **Theorem 5.50** (`BPCh5.exists_isPrepared_posDef_iff`) follows from (5.23)
+    `P + μ P X^Δ X⁻¹ = P X^σ X⁻¹` (`BPCh5.IsInMD.add_smul_quasi_mul_inv`) and Lemma 5.48.

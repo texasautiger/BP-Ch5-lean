@@ -1,7 +1,7 @@
 % Blueprint for: M. Bohner, A. Peterson, "Dynamic Equations on Time Scales: An Introduction
 % with Applications", Birkhauser 2001, Chapter 5 (Linear Systems and Higher Order Equations).
 % Chapters 1--2 are formalized in timescales-lean/TimeScales, Chapter 3 in BP-Ch3-lean,
-% Chapter 4 in BP-Ch4-lean. This part covers Sections 5.1 and 5.2.
+% Chapter 4 in BP-Ch4-lean. This part covers Sections 5.1, 5.2 and 5.3 (through Theorem 5.50).
 % Add \leanok to a statement's proof once the Lean proof is sorry-free.
 
 \chapter{Regressive matrices (\S 5.1)}
@@ -268,4 +268,162 @@ on the subdiagonal. Then $e_A(t, t_0) = \sum_{i=0}^{n-1} r_{i+1}(t) P_i$.
 $B$ is lower triangular, so $\det(I + \mu B) = \prod (1 + \mu \lambda_i) \ne 0$ and $r$ exists.
 $P_n = 0$ by the Cayley--Hamilton theorem. With $A P_i = P_{i+1} + \lambda_{i+1} P_i$,
 $X = \sum r_{i+1} P_i$ satisfies $X^\ddelta = AX$ and $X(t_0) = I$.
+\end{proof}
+
+\chapter{Self-adjoint matrix equations (\S 5.3)}
+
+Throughout this chapter $P$ and $Q$ are rd-continuous Hermitian $n \times n$-matrix-valued
+functions, $P(t)$ is invertible for $t \in \T$ and $P^{-1}$ is rd-continuous. Solutions may be
+$n \times m$-matrix-valued for any $m$.
+
+\begin{definition}[Definition 5.38]
+\label{def:5_38}
+\lean{BPCh5.SAHyp, BPCh5.mDeriv, BPCh5.quasi, BPCh5.IsInMD, BPCh5.LM, BPCh5.IsSASolution}
+\leanok
+$X \in \mathbb{D}$ if $X^\ddelta$ exists on $\T^\kappa$, $P X^\ddelta$ is continuous on $\T^\kappa$,
+and $(P X^\ddelta)^\ddelta$ exists on $\T^{\kappa^2}$ and agrees there with an rd-continuous
+function. $LX = (P X^\ddelta)^\ddelta + Q X^\sigma$, and $X$ solves (5.17) if $X \in \mathbb{D}$
+and $LX = 0$ on $\T^{\kappa^2}$.
+\end{definition}
+
+\begin{theorem}[System (5.18), existence and uniqueness]
+\label{thm:5_18}
+\lean{BPCh5.saSystem, BPCh5.isMRegressive_saSystem, BPCh5.det_one_add_smul_saSystem,
+  BPCh5.isSASolution_of_isMSolution, BPCh5.IsSASolution.isMSolution_lift,
+  BPCh5.exists_isSASolution, BPCh5.IsSASolution.eq_of_eq, BPCh5.existsUnique_isSASolution}
+\uses{def:5_38, thm:5_8, def:5_5}
+$X$ solves (5.17) iff $\begin{pmatrix} X \\ P X^\ddelta \end{pmatrix}$ solves $Z^\ddelta = S(t) Z$
+with $S = \begin{pmatrix} 0 & P^{-1} \\ -Q & -\mu Q P^{-1} \end{pmatrix}$, and $S$ is
+regressive. For $a \in \T^\kappa$ the problem $LX = 0$, $X(a) = X_a$, $X^\ddelta(a) = X_a'$ has a
+unique solution on $\T$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\det(I + \mu S) = \det(I) = 1$ by a block determinant computation. The rows of a solution of the
+system satisfy $X^\ddelta = P^{-1} Y$ and $Y^\ddelta = -Q X^\sigma$; conversely a solution of
+(5.17) gives a solution of the system after redefining $P X^\ddelta$ at a left-scattered maximum.
+Theorem 5.8 gives existence and uniqueness.
+\end{proof}
+
+\begin{definition}[Definition 5.39]
+\label{def:5_39}
+\lean{BPCh5.principalSol, BPCh5.associatedSol, BPCh5.principalSol_spec, BPCh5.associatedSol_spec}
+\uses{thm:5_18}
+\leanok
+The principal solution at $a$ solves $X(a) = 0$, $X^\ddelta(a) = P^{-1}(a)$; the associated
+solution solves $X(a) = -I$, $X^\ddelta(a) = 0$.
+\end{definition}
+
+\begin{definition}[Definition 5.40]
+\label{def:5_40}
+\lean{BPCh5.wronskianM}
+\uses{def:5_38}
+\leanok
+$W(X, Y) = X^* P Y^\ddelta - (P X^\ddelta)^* Y$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.41, Lagrange identity]
+\label{thm:5_41}
+\lean{BPCh5.hasMDerivAt_wronskianM}
+\uses{def:5_40, thm:5_3}
+For $X, Y \in \mathbb{D}$ and $t \in \T^{\kappa^2}$,
+$W(X, Y)^\ddelta = (X^\sigma)^* LY - (LX)^* Y^\sigma$.
+\end{theorem}
+\begin{proof}
+\leanok
+Product rule; the terms $(X^\ddelta)^* P Y^\ddelta$ cancel because $P$ is Hermitian, and
+$Q$ being Hermitian lets one add $(X^\sigma)^* Q Y^\sigma$ to both terms.
+\end{proof}
+
+\begin{corollary}[Corollary 5.42, Abel's formula]
+\label{cor:5_42}
+\lean{BPCh5.wronskianM_eq}
+\uses{thm:5_41}
+If $X, Y$ solve (5.17), then $W(X, Y)$ is constant on $\T^\kappa$.
+\end{corollary}
+\begin{proof}
+\leanok
+$W^\ddelta = 0$ on $\T^{\kappa^2}$ and $W$ is continuous at the points of $\T^\kappa$.
+\end{proof}
+
+\begin{definition}[Definition 5.43]
+\label{def:5_43}
+\lean{BPCh5.IsPrepared, BPCh5.IsNormalizedConjoinedBases}
+\uses{def:5_40}
+\leanok
+A solution $X$ is prepared if $W(X, X) = 0$ on $\T^\kappa$; prepared $X, Y$ are normalized
+conjoined bases if $W(X, Y) = I$ on $\T^\kappa$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.44, Exercise 5.45]
+\label{thm:5_44}
+\lean{BPCh5.isPrepared_tfae, BPCh5.isPrepared_of_isHermitian, BPCh5.IsPrepared.smul,
+  BPCh5.IsPrepared.mul_const, BPCh5.IsSASolution.smul, BPCh5.IsSASolution.mul_const}
+\uses{def:5_43, cor:5_42}
+For a solution $X$ the following are equivalent: $X$ is prepared; $X^* P X^\ddelta$ is Hermitian on
+$\T^\kappa$; $X^* P X^\ddelta$ is Hermitian at some $t_0 \in \T^\kappa$. If $X$ is prepared, so is
+$z X$ for $z \in \mathbb{K}$ (and $X C$ for a constant matrix $C$).
+\end{theorem}
+\begin{proof}
+\leanok
+$W(X, X) = M - M^*$ with $M = X^* P X^\ddelta$, and Abel's formula.
+\end{proof}
+
+\begin{lemma}[Lemma 5.47]
+\label{lem:5_47}
+\lean{BPCh5.IsInMD.sigma_conjTranspose_mul, BPCh5.IsPrepared.isHermitian_sigma,
+  BPCh5.isPrepared_of_isHermitian_sigma, BPCh5.IsPrepared.isHermitian_mul_inv,
+  BPCh5.isHermitian_mul_inv_of}
+\uses{thm:5_44}
+If $X$ is prepared, $(X^\sigma)^* P X$ is Hermitian on $\T^\kappa$. Conversely, if $\mu(t_0) > 0$ and
+$(X^\sigma)^* P X$ is Hermitian at $t_0 \in \T^\kappa$, then $X$ is prepared. If $X$ is prepared and
+invertible, then $P X^\sigma X^{-1}$, $P X (X^\sigma)^{-1}$ and $Z = P X^\ddelta X^{-1}$ are
+Hermitian on $\T^\kappa$.
+\end{lemma}
+\begin{proof}
+\leanok
+$(X^\sigma)^* P X = X^* P X + \mu (P X^\ddelta)^* X$. For the last part, congruence by
+$X^{-1}$ or $(X^\sigma)^{-1}$.
+\end{proof}
+
+\begin{lemma}[Lemma 5.48]
+\label{lem:5_48}
+\lean{BPCh5.posDef_tfae, BPCh5.posDef_conjTranspose_mul_mul_iff_left,
+  BPCh5.posDef_conjTranspose_mul_mul_iff_right}
+\uses{lem:5_47}
+On $\T^\kappa$, the following are equivalent: $(X^\sigma)^* P X > 0$; $X$ is invertible and
+$P X^\sigma X^{-1} > 0$; $X$ is invertible and $P X (X^\sigma)^{-1} > 0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Congruence by an invertible matrix preserves positive definiteness.
+\end{proof}
+
+\begin{theorem}[Theorem 5.49, Riccati equation]
+\label{thm:5_49}
+\lean{BPCh5.RM, BPCh5.IsRiccatiSol, BPCh5.IsInMD.add_smul_quasi_mul_inv,
+  BPCh5.inv_mul_mul_inv_comm, BPCh5.IsPrepared.isRiccatiSol,
+  BPCh5.exists_isPrepared_of_isRiccatiSol}
+\uses{lem:5_47, thm:5_21, thm:5_3}
+If $X$ is a prepared solution, invertible on $\T$, then $Z = P X^\ddelta X^{-1}$ is a Hermitian
+solution of $Z^\ddelta + Q + Z^* (P + \mu Z)^{-1} Z = 0$ on $\T^\kappa$. Conversely, a Hermitian
+solution $Z$ gives a prepared solution $X = e_{P^{-1} Z}(\cdot, t_0)$, invertible on $\T$, with
+$Z = P X^\ddelta X^{-1}$.
+\end{theorem}
+\begin{proof}
+\leanok
+$P + \mu Z = P X^\sigma X^{-1}$ (5.23) and the quotient rule; for the converse,
+$I + \mu P^{-1} Z = P^{-1}(P + \mu Z)$ is invertible and $(ZX)^\ddelta = -Q X^\sigma$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.50]
+\label{thm:5_50}
+\lean{BPCh5.exists_isPrepared_posDef_iff}
+\uses{thm:5_49, lem:5_48}
+(5.17) has a prepared solution with $(X^\sigma)^* P X > 0$ on $\T^\kappa$ iff (5.21) has a Hermitian
+solution with $P + \mu Z > 0$ on $\T^\kappa$.
+\end{theorem}
+\begin{proof}
+\leanok
+By (5.23), $P + \mu Z = P X^\sigma X^{-1}$; apply Lemma 5.48.
 \end{proof}

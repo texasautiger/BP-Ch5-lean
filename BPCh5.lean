@@ -7,3 +7,6 @@ import BPCh5.Matrix.Systems
 import BPCh5.Matrix.Exponential
 import BPCh5.Matrix.Liouville
 import BPCh5.ConstantCoeff
+import BPCh5.SelfAdjoint.Basic
+import BPCh5.SelfAdjoint.Wronskian
+import BPCh5.SelfAdjoint.Riccati
