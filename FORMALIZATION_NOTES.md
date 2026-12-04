@@ -8,9 +8,8 @@ Each entry names the Lean declaration that carries the decision. These notes wil
 The scaffold was written from a text extract of the book in which many displayed formulas are
 lost or garbled; reconstructed formulas should be compared with the printed page.
 
-So far this covers Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.51 and Lemma 5.53. The
-rest of Section 5.3 (Jacobi's condition, Sturmian theory, oscillation), Section 5.4
-(asymptotic behavior) and Section 5.5 (higher order linear equations) will follow.
+So far this covers Sections 5.1, 5.2 and 5.3 (through Theorem 5.71). Section 5.4 (asymptotic
+behavior) and Section 5.5 (higher order linear equations) will follow.
 
 ## Setting
 
@@ -234,3 +233,94 @@ rest of Section 5.3 (Jacobi's condition, Sturmian theory, oscillation), Section 
 37. **Theorem 5.60** (`BPCh5.sturm_comparison`). "`P̃ ≤ P`" and "`Q̃ ≥ Q`" mean that `P - P̃` and
     `Q̃ - Q` are positive semidefinite on `T`. The comparison of functionals is
     `BPCh5.IsPosDefFunctional.mono`.
+
+## Section 5.3 (oscillation, Definition 5.61 through Theorem 5.71)
+
+Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as in Chapter 4.
+
+38. **Extreme eigenvalues** (`BPCh5.lamMax`, `BPCh5.lamMin`, file `BPCh5/Matrix/Eigenvalues.lean`).
+    They are defined for every square matrix as the extreme eigenvalues of the Hermitian part
+    `(M + M*)/2` (`BPCh5.hermPart`), so `λ_max(∫ Q)` makes sense before one proves that `∫ Q` is
+    Hermitian. For Hermitian `M` this is the usual definition (`BPCh5.hermPart_of_isHermitian`).
+    Everything is proved through the Rayleigh bounds `λ_min |v|² ≤ Re v* M v ≤ λ_max |v|²` and
+    the fact that they are attained at unit eigenvectors. The intermediate eigenvalues `λ_i` are
+    not needed, and are not defined.
+
+39. **Exercise 5.62 and Weyl's inequality (5.25).** Both displays are lost in the text extract.
+    Weyl's theorem is not in Mathlib. The book only uses its extreme cases, which are proved
+    from the Rayleigh bounds: `λ_max(A) + λ_min(B) ≤ λ_max(A + B) ≤ λ_max(A) + λ_max(B)`,
+    `λ_min(A) + λ_min(B) ≤ λ_min(A + B) ≤ λ_min(A) + λ_max(B)` and
+    `λ_min(A - B) ≤ λ_min(A) - λ_min(B)` (the form quoted in the proof of Corollary 5.69).
+
+40. **Matrix integrals.** `∫_a^b A(t) Δt` is the entrywise integral `BPCh5.mIntegral`. The
+    bridge to the scalar theory is `BPCh5.qf_mIntegral`:
+    `Re v* (∫_a^b A Δt) v = ∫_a^b Re v* A v Δt` for rd-continuous `A` and `a ≤ b` in `T`.
+
+41. **Definition 5.61** (`BPCh5.IsNonoscillatory`, `BPCh5.IsOscillatory`). `t₀` is taken in `T`.
+    Nonoscillation gives `X*(σ(t)) P(t) X(t) > 0` only on `[t₀, ∞)`, while
+    Theorem 5.50 (`BPCh5.exists_isPrepared_posDef_iff`) is stated on all of `T^κ`. The proofs
+    therefore use its pointwise content, `BPCh5.riccatiZ_spec`: at such `t` the Riccati
+    substitution `Z = P X^Δ X⁻¹` (`BPCh5.riccatiZ`) is Hermitian, `P + μ Z > 0`, and
+    `Z^Δ = -Q - Z (P + μ Z)⁻¹ Z`.
+
+42. **Integrating the Riccati equation.** The book integrates `Z^Δ = -Q - F` with
+    `F = Z (P + μ Z)⁻¹ Z` (`BPCh5.riccatiF`). The rd-continuity of `F` is not available, so the
+    integral of `F` is never formed. Instead, `v* Z v + ∫_{a₀}^t v* Q v Δs` has `Δ`-derivative
+    `-v* F v ≤ 0` and is nonincreasing (`BPCh4.le_of_hasDeltaDerivAt_nonpos`). This gives
+    `BPCh5.qf_riccatiZ_add_integral_le`.
+    The jump at `a₀` is handled by the identity
+    `μ (Z - μ Z (P + μ Z)⁻¹ Z) = P - P (P + μ Z)⁻¹ P` (`BPCh5.qf_jump_lt`). It replaces the
+    diagonalization in (5.29) and the use of Lemma 5.48 in Theorem 5.66, and it works for
+    general `P`. So Theorem 5.63, Exercise 5.67 and Theorem 5.66 all follow from one estimate,
+    `BPCh5.posDef_of_posDef_riccati`:
+    `P(a₀)/μ(a₀) + P(b₀)/μ(b₀) - ∫_{a₀}^{b₀} Q Δt > 0`.
+
+43. **Theorem 5.63** (`BPCh5.oscillatory_of_lamMax_ge`). The case `P = I` is written
+    `SAHyp T 1 Q`. Condition (5.27) is `λ_max(∫_{a₀}^{b₀} Q Δt) ≥ 1/μ(a₀) + 1/μ(b₀)`.
+
+44. **Example 5.64** (`BPCh5.oscillatory_of_diagonal`). The time scale of the example (intervals
+    `[k, k + 1/2]`) is not in the libraries, so the example is stated abstractly: `Q` is
+    diagonal, and for each `t₀` there are `a₀ < b₀` with `μ(a₀) = μ(b₀) = 1/2` and
+    `∫_{a₀}^{b₀} q_i Δt ≥ 4`. The book's evaluation of that integral as the left side of (5.30)
+    is not formalized. The step used from the book is `λ_max(∫ Q) ≥ ∫ q_i`.
+
+45. **Corollary 5.65** (`BPCh5.oscillatory_of_limsup_lamMax`). (5.31),
+    `limsup λ_max(∫_a^{t_k} Q) = +∞`, is stated as: for all `M` and `N` there is `k ≥ N` with
+    `λ_max(∫_a^{t_k} Q) ≥ M`. We assume `a ∈ T`, since the proof splits integrals at `a`.
+
+46. **Theorem 5.66** (`BPCh5.oscillatory_of_seq_lamMin`) does not need `t_k` to be increasing.
+    It only needs `t_k → ∞`. **Corollary 5.68** (`BPCh5.posDef_of_isNonoscillatory`) does need
+    it. "`D_k > 0`" is positive definiteness.
+
+47. **Corollary 5.69** (`BPCh5.oscillatory_of_seq_split`). `∫_{t_k}^{s_k} Q ≥ P(t_k)/μ(t_k)`
+    is the Loewner order (the difference is positive semidefinite). The book assumes
+    `σ(τ_k) > τ_k ≥ σ(s_k) > s_k ≥ σ(t_k)`. The proof only needs
+    `σ(τ_k) > τ_k ≥ s_k ≥ σ(t_k)`, and the corollary is stated with this weaker hypothesis.
+    This matters for Corollary 5.70.
+
+48. **Corollary 5.70** (`BPCh5.oscillatory_of_lamMin_tendsto`). (5.32) is stated for a fixed
+    `t₁ ∈ T`: for all `M` there is `R` with `λ_min(∫_{t₁}^t Q) ≥ M` for `t ∈ T`, `t ≥ R`.
+    (5.33) is stated for `T₀ ∈ T`. The book's proof begins with "a strictly increasing sequence
+    `t_k → ∞` with `μ(t_k) > 0`", whose existence is not among the hypotheses. It then takes
+    `τ_k` from (5.33), which may equal `s_k`. The Lean proof avoids sequences: given `t₀`, it
+    takes `t ≥ t₀` with `μ(t) > 0` from (5.33), then `s > max(R, σ(t))` from (5.32), then
+    `τ ≥ s` from (5.33). It finishes with the pointwise version, Exercise 5.67
+    (`BPCh5.oscillatory_of_lamMin_nonpos`), and the estimate of Corollary 5.69
+    (`BPCh5.lamMin_le_zero_of_split`).
+
+49. **Theorem 5.71** (`BPCh5.oscillatory_of_trace_bound`).
+    * **Hypotheses.** The trace hypothesis is lost in the text extract. It is rebuilt from the
+      proof as `Re tr(∫_{t₁}^{t_k} Q) ≥ M` for all `k`. The limit hypothesis is stated as a
+      lower limit, `liminf λ_max(∫_{t₁}^{t_k} Q) ≥ 1/μ(t₁)` (as in Theorem 4.51). Lean indexes
+      the sequence from `0`.
+    * **Unused hypotheses.** The upper bound `μ(t_k) ≤ K₂` and `t_k → ∞` are not needed and are
+      dropped.
+    * **Bounding `Σ_j μ(t_j) tr F(t_j)`.** The book bounds this sum through (5.39), (5.40) and
+      the integral of `tr F`. The Lean proof sums the one-step Riccati inequality over
+      `[t_j, t_{j+1}]` (`BPCh5.qf_riccatiZ_chain`) and over the coordinate vectors. With
+      `tr Z(t_k) ≥ -n/K` (from `I + μ Z > 0`) and the trace bound, this gives
+      `Σ_j μ(t_j) tr F(t_j) ≤ tr Z(t₁) + n/K - M`.
+    * **Limit of `Z(t_k)`.** Only `liminf λ_min(Z(t_k)) ≥ 0` is needed, not
+      `λ_i(Z(t_k)) → 0`. For a unit eigenvector `v` of `Z(t_k)` with eigenvalue `d < 0`,
+      `d² ≤ d²/(1 + μ d) = v* F v ≤ tr F(t_k) → 0`
+      (`Matrix.PosSemidef.re_dotProduct_le_trace`).
