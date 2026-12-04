@@ -324,3 +324,65 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
       `λ_i(Z(t_k)) → 0`. For a unit eigenvector `v` of `Z(t_k)` with eigenvalue `d < 0`,
       `d² ≤ d²/(1 + μ d) = v* F v ≤ tr F(t_k) → 0`
       (`Matrix.PosSemidef.re_dotProduct_le_trace`).
+
+## §5.4 Asymptotic behavior of solutions
+
+50. **Setting.** `sup T = ∞` is `¬BddAbove T`. `∫_t^∞ g(τ) Δτ` is the Bochner integral over
+    `[t, ∞)` with respect to the `Δ`-measure (`TimeScale.deltaIntegralIci`), and "`< ∞`" in
+    (5.45), (5.46) and (5.60) is integrability on `[t₀, ∞)`. Norms on `𝕂ⁿ` are sup norms, and the
+    matrix bounds of (5.47) are operator bounds `|M v| ≤ K |v|`. The perturbation `f` is
+    rd-continuous in the sense that `t ↦ f(t, x(t))` is rd-continuous for every `x` continuous on
+    `T`. The Lipschitz bound (5.46) is assumed for `τ ≥ t₀` with `γ ≥ 0`.
+
+51. **Condition (5.47)** (`BPCh5.IsDichotomy`) is assumed for `s = t` too:
+    `|e_A(t) P₁ e_A⁻¹(s)| ≤ K` for `t₀ ≤ s ≤ t` and `|e_A(t) P₂ e_A⁻¹(s)| ≤ K` for
+    `t₀ ≤ t ≤ s`. The estimates in the proof of Theorem 5.73 use `s = σ(τ)`, which equals `t`
+    when `τ < t` with `σ(τ) = t`, or when `τ = t` is right-dense; the book's half-open ranges
+    `s ∈ [t₀, t)` and `t ∈ [t₀, s)` miss these cases. Of the relations (5.56), only
+    `P₁ + P₂ = I` is used. Remark 5.74 is `BPCh5.supplementary_of_idempotent`.
+
+52. **The operator (5.48)** (`BPCh5.dichOp`) evaluates `x` at `max(τ, t₁)`, so `T x` depends
+    only on `x` on `[t₁, ∞)`. Lemma 5.72 (`BPCh5.hasDeltaDerivAt_dichOp`) then holds at every
+    `t ∈ T` with right side `f(t, x(max(t, t₁)))`, which is `f(t, x(t))` for `t ≥ t₁`. Only
+    boundedness and continuity of `x` on `[t₁, ∞)` are needed.
+
+53. **Theorem 5.73** is proved on `[t₁, ∞)`, where `θ = K ∫_{t₁}^∞ γ < 1`
+    (`BPCh5.PerturbationHyp.exists_t₁` finds such `t₁`). A bounded solution on `[t₁, ∞)` is a
+    function that satisfies the equation at every `t ∈ T` with `t ≥ t₁` and is bounded there
+    (`BPCh5.IsSolFrom`, `BPCh5.IsBddFrom`). The correspondence `y = x - T x` is split into:
+    * `BPCh5.isSolFrom_sub_dichOp`: from (5.43) to (5.42);
+    * `BPCh5.exists_isSolFrom_add_dichOp`: from (5.42) to (5.43), by the contraction mapping
+      theorem on bounded continuous functions on `T ∩ [t₁, ∞)`;
+    * `BPCh5.eqOn_of_eq_add_dichOp`: injectivity;
+    * `BPCh5.norm_sub_le_of_sub_dichOp`, `BPCh5.norm_sub_dichOp_le`: bicontinuity, as the
+      bounds `(1 + θ)⁻¹ ‖y₁ - y₂‖ ≤ ‖x₁ - x₂‖ ≤ (1 - θ)⁻¹ ‖y₁ - y₂‖` with sup norms on
+      `[t₁, ∞)`;
+    * `BPCh5.tendsto_dichOp`: if `e_A(t) P₁ → 0` (along `t ∈ T`), then `x(t) - y(t) → 0`.
+    The book then extends the correspondence to `[t₀, t₁]` "using (5.41)". For the linear
+    equation (5.42) this works, since regressivity lets solutions be continued backwards. For
+    the nonlinear equation (5.43) it needs `x ↦ x + μ(t) [A(t) x + b(t) + f(t, x)]` to be
+    invertible at right-scattered points, which is not assumed, so the extension is not
+    formalized.
+
+54. **Scalar exponentials.** Chapter 2's exponential is complex-valued, while Chapter 5 works
+    over a general `RCLike` field `𝕂`. `BPCh5.sExp` defines `e_p(t, s)` for `p : ℝ → 𝕂` as the
+    `1 × 1` matrix exponential, and `BPCh5.mExp_diagonal` shows that the matrix exponential of a
+    diagonal matrix function is diagonal with these entries.
+
+55. **Condition (5.61)** (`BPCh5.LevinsonDichotomy`). The inequalities are lost in the text
+    extract and are reconstructed from the proof (which bounds the `P₁` entries by `1/m` and the
+    `P₂` entries by `K`) and from Benzaid and Lutz: each pair `i ≠ j` satisfies either
+    (a) `w_ij(t) → 0` and `|w_ij(s) / w_ij(t)| ≥ m` for `t₀ ≤ s ≤ t`, or
+    (b) `|w_ij(s) / w_ij(t)| ≤ K` for `t₀ ≤ s ≤ t`. The growth condition (5.60)
+    (`BPCh5.GrowthCondition`) is stated entrywise, which is equivalent for any matrix norm.
+
+56. **Theorem 5.76** (`BPCh5.levinson`). The conclusion is a matrix `X = V e_Λ(·, t₀)` with
+    `V(t) → I` that solves `X^Δ = [Λ(t) + R(t)] X` and is invertible for all large `t ∈ T`.
+    The book calls `X` a fundamental matrix on all of `T`, but `Λ + R` is not assumed
+    regressive, so solutions need not continue backwards to `t₀`.
+    The dichotomy constant used in Theorem 5.73 is `max(K, 1/m, 1)`: the diagonal entry
+    `w_ii = 1` needs `K ≥ 1`.
+
+57. **Remark 5.77** (`BPCh5.levinson_column`) assumes all `λ_k` regressive (needed for
+    `w_ij = e_{λ_j ⊖ λ_i}` and for `Λ_i` to be regressive), the `i`-th part of (5.60), and
+    (5.61) for the pairs `(i, j)`.
