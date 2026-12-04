@@ -28,10 +28,12 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/SelfAdjoint/FocalPoints.lean` | §5.3 | Definition 5.54, Theorem 5.55 |
 | `BPCh5/SelfAdjoint/Jacobi.lean` | §5.3 | Definition 5.56, Lemma 5.53, Theorem 5.57 (Jacobi's condition), Legendre's condition |
 | `BPCh5/SelfAdjoint/Sturm.lean` | §5.3 | Definition 5.58, Theorems 5.59, 5.60 (Sturm's theorems) |
+| `BPCh5/Matrix/Eigenvalues.lean` | §5.3 | `λ_max`, `λ_min`, Rayleigh bounds, Exercise 5.62 (Weyl's inequalities, extreme cases) |
+| `BPCh5/SelfAdjoint/Oscillation.lean` | §5.3 | Definition 5.61, Theorems 5.63, 5.66, 5.71, Example 5.64, Exercise 5.67, Corollaries 5.65, 5.68–5.70 |
 
-**Status:** Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.60 are written in Lean and
-proved; there is no `sorry`, and every theorem uses only the standard axioms. The oscillation
-results of Section 5.3 (5.61–5.71) and Sections 5.4–5.5 are in progress.
+**Status:** Sections 5.1, 5.2 and 5.3 (through Theorem 5.71) are written in Lean and proved;
+there is no `sorry`, and every theorem uses only the standard axioms. Sections 5.4 and 5.5 are
+in progress.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Build

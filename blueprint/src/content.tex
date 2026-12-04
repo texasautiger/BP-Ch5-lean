@@ -585,3 +585,212 @@ is disconjugate on $[a, b]$, then so is (5.17).
 \leanok
 $\mathcal{F}(u) \geq \tilde{\mathcal{F}}(u)$; apply Jacobi's condition twice.
 \end{proof}
+
+\subsection*{Oscillation}
+
+\begin{definition}[Extreme eigenvalues]
+\label{def:lam}
+\lean{BPCh5.hermPart, BPCh5.lamMax, BPCh5.lamMin}
+\leanok
+For a square matrix $M$, $\lambda_{\max}(M)$ and $\lambda_{\min}(M)$ are the largest and smallest
+eigenvalues of the Hermitian part $(M + M^*)/2$. For Hermitian $M$ these are the usual extreme
+eigenvalues.
+\end{definition}
+
+\begin{lemma}[Rayleigh bounds]
+\label{lem:rayleigh}
+\lean{BPCh5.re_dotProduct_le_lamMax, BPCh5.lamMin_le_re_dotProduct,
+  BPCh5.exists_re_dotProduct_eq_lamMax, BPCh5.exists_re_dotProduct_eq_lamMin,
+  BPCh5.exists_mulVec_eq_lamMin, Matrix.PosSemidef.re_dotProduct_le_trace}
+\leanok
+\uses{def:lam}
+$\lambda_{\min}(M) |v|^2 \leq \operatorname{Re} v^* M v \leq \lambda_{\max}(M) |v|^2$, with
+equality at unit eigenvectors. If $A \geq 0$, then
+$\operatorname{Re} v^* A v \leq \operatorname{Re} \operatorname{tr}(A) |v|^2$.
+\end{lemma}
+\begin{proof}
+\leanok
+Expand $v$ in an orthonormal eigenbasis.
+\end{proof}
+
+\begin{lemma}[Exercise 5.62, Weyl's inequalities for extreme eigenvalues]
+\label{ex:5_62}
+\lean{BPCh5.lamMax_add_le, BPCh5.lamMax_add_lamMin_le, BPCh5.lamMin_add_lamMin_le,
+  BPCh5.lamMin_add_le, BPCh5.lamMin_sub_le}
+\leanok
+\uses{lem:rayleigh}
+For square matrices $A$ and $B$:
+$\lambda_{\max}(A) + \lambda_{\min}(B) \leq \lambda_{\max}(A + B) \leq \lambda_{\max}(A) + \lambda_{\max}(B)$,
+$\lambda_{\min}(A) + \lambda_{\min}(B) \leq \lambda_{\min}(A + B) \leq \lambda_{\min}(A) + \lambda_{\max}(B)$,
+and $\lambda_{\min}(A - B) \leq \lambda_{\min}(A) - \lambda_{\min}(B)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Evaluate the quadratic form at a unit eigenvector of the appropriate matrix.
+\end{proof}
+
+\begin{definition}[Definition 5.61]
+\label{def:5_61}
+\lean{BPCh5.IsNonoscillatory, BPCh5.IsOscillatory}
+\leanok
+\uses{def:5_39}
+Let $\sup \T = \infty$. (5.17) is nonoscillatory on $[a, \infty)$ if there are a prepared solution
+$X$ and $t_0 \geq a$ with $X^*(\sigma(t)) P(t) X(t) > 0$ for all $t \geq t_0$; otherwise it is
+oscillatory.
+\end{definition}
+
+\begin{lemma}[Integrated Riccati inequality]
+\label{lem:riccati_int}
+\lean{BPCh5.riccatiZ_spec, BPCh5.qf_riccatiZ_add_integral_le, BPCh5.qf_jump_lt,
+  BPCh5.qf_mIntegral_lt_of_posDef, BPCh5.posDef_of_posDef_riccati, BPCh5.qf_riccatiZ_chain}
+\leanok
+\uses{thm:5_50, def:5_61, lem:5_48}
+If $X^*(\sigma(t)) P(t) X(t) > 0$ for $t \geq t_0$ and $t_0 \leq a_0 < b_0$ are right-scattered,
+then
+\[
+  \frac{P(a_0)}{\mu(a_0)} + \frac{P(b_0)}{\mu(b_0)} - \int_{a_0}^{b_0} Q(t) \ddelta t > 0.
+\]
+\end{lemma}
+\begin{proof}
+\leanok
+With $Z = P X^\ddelta X^{-1}$, the function
+$v^* Z v + \int_{a_0}^{t} v^* Q v \ddelta s$ is nonincreasing on $[\sigma(a_0), b_0]$. At $a_0$,
+$Z - \mu Z (P + \mu Z)^{-1} Z = (P - P (P + \mu Z)^{-1} P)/\mu < P/\mu$, and at $b_0$,
+$P + \mu Z > 0$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.63]
+\label{thm:5_63}
+\lean{BPCh5.oscillatory_of_lamMax_ge}
+\leanok
+\uses{lem:riccati_int, lem:rayleigh}
+Let $\sup \T = \infty$. If for every $t_0 \geq a$ there are right-scattered $t_0 \leq a_0 < b_0$
+with $\lambda_{\max}\bigl(\int_{a_0}^{b_0} Q(t) \ddelta t\bigr) \geq 1/\mu(a_0) + 1/\mu(b_0)$, then
+$X^{\ddelta\ddelta} + Q(t) X^\sigma = 0$ is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Lemma~\ref{lem:riccati_int} with $P = I$ to a unit eigenvector for $\lambda_{\max}$.
+\end{proof}
+
+\begin{theorem}[Example 5.64]
+\label{ex:5_64}
+\lean{BPCh5.oscillatory_of_diagonal}
+\leanok
+\uses{thm:5_63}
+If $Q = \operatorname{diag}(q_1, \dots, q_n)$ and for every $t_0 \geq a$ there are
+$t_0 \leq a_0 < b_0$ with $\mu(a_0) = \mu(b_0) = 1/2$ and $\int_{a_0}^{b_0} q_i(t) \ddelta t \geq 4$,
+then $X^{\ddelta\ddelta} + Q(t) X^\sigma = 0$ is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\lambda_{\max}\bigl(\int Q\bigr) \geq e_i^* \bigl(\int Q\bigr) e_i = \int q_i$.
+\end{proof}
+
+\begin{theorem}[Corollary 5.65, largest eigenvalue theorem]
+\label{cor:5_65}
+\lean{BPCh5.oscillatory_of_limsup_lamMax}
+\leanok
+\uses{thm:5_63, ex:5_62}
+If $t_k \to \infty$ with $\mu(t_k) \geq K > 0$ and
+$\limsup_{k \to \infty} \lambda_{\max}\bigl(\int_a^{t_k} Q(s) \ddelta s\bigr) = \infty$, then
+$X^{\ddelta\ddelta} + Q(t) X^\sigma = 0$ is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\lambda_{\max}\bigl(\int_{a_0}^{b_0} Q\bigr) \geq \lambda_{\max}\bigl(\int_a^{b_0} Q\bigr)
+- \lambda_{\max}\bigl(\int_a^{a_0} Q\bigr)$; apply Theorem~\ref{thm:5_63}.
+\end{proof}
+
+\begin{theorem}[Exercise 5.67]
+\label{ex:5_67}
+\lean{BPCh5.oscillatory_of_lamMin_nonpos}
+\leanok
+\uses{lem:riccati_int, ex:5_62}
+If for every $t_0 \geq a$ there are right-scattered $t_0 \leq a_0 < b_0$ with
+$\lambda_{\min}\bigl(P(a_0)/\mu(a_0) + P(b_0)/\mu(b_0) - \int_{a_0}^{b_0} Q(s) \ddelta s\bigr) \leq 0$,
+then (5.17) is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:riccati_int} the matrix is positive definite, so its $\lambda_{\min}$ is
+positive.
+\end{proof}
+
+\begin{theorem}[Theorem 5.66]
+\label{thm:5_66}
+\lean{BPCh5.oscillatory_of_seq_lamMin}
+\leanok
+\uses{ex:5_67}
+If $t_k \to \infty$ with $\mu(t_k) > 0$, $\sigma(\tau_k) > \tau_k \geq \sigma(t_k)$ and
+$\lambda_{\min}\bigl(P(t_k)/\mu(t_k) + P(\tau_k)/\mu(\tau_k) - \int_{t_k}^{\tau_k} Q(s) \ddelta s\bigr)
+\leq 0$, then (5.17) is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Take $a_0 = t_k$ and $b_0 = \tau_k$ in Exercise~\ref{ex:5_67}.
+\end{proof}
+
+\begin{theorem}[Corollary 5.68]
+\label{cor:5_68}
+\lean{BPCh5.posDef_of_isNonoscillatory}
+\leanok
+\uses{lem:riccati_int}
+If (5.17) is nonoscillatory on $[a, \infty)$, then for every strictly increasing $t_k \to \infty$
+with $\mu(t_k) > 0$ there is $N$ with
+$P(t_k)/\mu(t_k) + P(t_{k+1})/\mu(t_{k+1}) - \int_{t_k}^{t_{k+1}} Q(s) \ddelta s > 0$ for $k \geq N$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:riccati_int} with $a_0 = t_k$ and $b_0 = t_{k+1}$.
+\end{proof}
+
+\begin{theorem}[Corollary 5.69]
+\label{cor:5_69}
+\lean{BPCh5.oscillatory_of_seq_split, BPCh5.lamMin_le_zero_of_split}
+\leanok
+\uses{thm:5_66, ex:5_62}
+If $t_k \to \infty$ with $\mu(t_k) > 0$, $\sigma(\tau_k) > \tau_k \geq s_k \geq \sigma(t_k)$,
+$\int_{t_k}^{s_k} Q(t) \ddelta t \geq P(t_k)/\mu(t_k)$ and
+$\lambda_{\min}\bigl(P(\tau_k)/\mu(\tau_k) - \int_{s_k}^{\tau_k} Q(t) \ddelta t\bigr) \leq 0$, then
+(5.17) is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\lambda_{\min}(A - B) \leq \lambda_{\min}(A) - \lambda_{\min}(B)$ and Theorem~\ref{thm:5_66}.
+\end{proof}
+
+\begin{theorem}[Corollary 5.70]
+\label{cor:5_70}
+\lean{BPCh5.oscillatory_of_lamMin_tendsto}
+\leanok
+\uses{cor:5_69, ex:5_67}
+If $\lambda_{\min}\bigl(\int_{t_1}^t Q(s) \ddelta s\bigr) \to \infty$ as $t \to \infty$ and for each
+$T_0 \geq a$ there is $t \geq T_0$ with $\mu(t) > 0$ and
+$\lambda_{\min}\bigl(P(t)/\mu(t) - \int_{T_0}^t Q(s) \ddelta s\bigr) \leq 0$, then (5.17) is
+oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Build $t \leq s \leq \tau$ as in Corollary~\ref{cor:5_69} and apply Exercise~\ref{ex:5_67}.
+\end{proof}
+
+\begin{theorem}[Theorem 5.71]
+\label{thm:5_71}
+\lean{BPCh5.oscillatory_of_trace_bound}
+\leanok
+\uses{lem:riccati_int, lem:rayleigh, ex:5_62}
+If for each $t_0 \geq a$ there are a strictly increasing sequence $t_0 \leq t_1 < t_2 < \cdots$ in
+$\T$ and $K > 0$ with $\mu(t_k) \geq K$,
+$\liminf_{k \to \infty} \lambda_{\max}\bigl(\int_{t_1}^{t_k} Q(t) \ddelta t\bigr) \geq 1/\mu(t_1)$
+and $\operatorname{tr}\bigl(\int_{t_1}^{t_k} Q(t) \ddelta t\bigr) \geq M$, then
+$X^{\ddelta\ddelta} + Q(t) X^\sigma = 0$ is oscillatory on $[a, \infty)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Summing the Riccati inequality over $[t_j, t_{j+1}]$ and over the coordinate vectors gives
+$\sum_j \mu(t_j) \operatorname{tr} F(t_j) < \infty$, so $\operatorname{tr} F(t_k) \to 0$ and
+$\liminf \lambda_{\min}(Z(t_k)) \geq 0$. Then
+$\lambda_{\max}\bigl(\int_{t_1}^{t_k} Q\bigr) \leq \lambda_{\max}\bigl(Z(t_1)(I + \mu(t_1) Z(t_1))^{-1}\bigr)
+- \lambda_{\min}(Z(t_k))$, and the first term is less than $1/\mu(t_1)$.
+\end{proof}
