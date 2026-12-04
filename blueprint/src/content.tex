@@ -1,7 +1,7 @@
 % Blueprint for: M. Bohner, A. Peterson, "Dynamic Equations on Time Scales: An Introduction
 % with Applications", Birkhauser 2001, Chapter 5 (Linear Systems and Higher Order Equations).
 % Chapters 1--2 are formalized in timescales-lean/TimeScales, Chapter 3 in BP-Ch3-lean,
-% Chapter 4 in BP-Ch4-lean. This part covers Sections 5.1, 5.2 and 5.3 (through Theorem 5.50).
+% Chapter 4 in BP-Ch4-lean. This part covers Sections 5.1, 5.2 and 5.3 (through Theorem 5.51 and Lemma 5.53).
 % Add \leanok to a statement's proof once the Lean proof is sorry-free.
 
 \chapter{Regressive matrices (\S 5.1)}
@@ -402,7 +402,8 @@ Congruence by an invertible matrix preserves positive definiteness.
 \begin{theorem}[Theorem 5.49, Riccati equation]
 \label{thm:5_49}
 \lean{BPCh5.RM, BPCh5.IsRiccatiSol, BPCh5.IsInMD.add_smul_quasi_mul_inv,
-  BPCh5.inv_mul_mul_inv_comm, BPCh5.IsPrepared.isRiccatiSol,
+  BPCh5.inv_mul_mul_inv_comm, BPCh5.IsPrepared.hasMDerivAt_quasi_mul_inv,
+  BPCh5.IsPrepared.RM_eq_zero, BPCh5.IsPrepared.isRiccatiSol,
   BPCh5.exists_isPrepared_of_isRiccatiSol}
 \uses{lem:5_47, thm:5_21, thm:5_3}
 If $X$ is a prepared solution, invertible on $\T$, then $Z = P X^\ddelta X^{-1}$ is a Hermitian
@@ -426,4 +427,34 @@ solution with $P + \mu Z > 0$ on $\T^\kappa$.
 \begin{proof}
 \leanok
 By (5.23), $P + \mu Z = P X^\sigma X^{-1}$; apply Lemma 5.48.
+\end{proof}
+
+\begin{theorem}[Theorem 5.51, Picone's identity]
+\label{thm:5_51}
+\lean{BPCh5.picone, BPCh5.picone_alg}
+\uses{thm:5_49, def:5_43}
+Let $X$ be prepared, $Y \in \mathbb{D}$, $W(X, Y) = I$, $X$ invertible at $t$ and $\sigma(t)$, and
+$Z = P X^\ddelta X^{-1}$, $D = X (X^\sigma)^{-1} P^{-1}$. If $u$ is differentiable at
+$t \in \T^{\kappa^2}$, then
+$\{u^* Z u + \alpha^* X^{-1} u + u^* (X^{-1})^* \alpha - \alpha^* X^{-1} Y \alpha\}^\ddelta
+= (u^\ddelta)^* P u^\ddelta - (u^\sigma)^* Q u^\sigma
+- (P u^\ddelta - Z u - (X^{-1})^* \alpha)^* D (P u^\ddelta - Z u - (X^{-1})^* \alpha)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$D = (P + \mu Z)^{-1}$ by (5.23), $Z^\ddelta = -Q - Z D Z$ by the Riccati equation, and
+$P u^\ddelta - Z u = (P + \mu Z) u^\ddelta - Z u^\sigma$. The $\alpha$-terms use
+$(X^{-1} Y)^\ddelta = (X^\sigma)^{-1} P^{-1} (X^{-1})^* W(X, Y)$.
+\end{proof}
+
+\begin{lemma}[Lemma 5.53, pointwise]
+\label{lem:5_53}
+\lean{BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi}
+\uses{def:5_38}
+If $u$ solves (5.17), then $(u^* P u^\ddelta)^\ddelta = (u^\ddelta)^* P u^\ddelta - (u^\sigma)^* Q u^\sigma$
+on $\T^{\kappa^2}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Product rule and $(P u^\ddelta)^\ddelta = -Q u^\sigma$.
 \end{proof}

@@ -23,8 +23,9 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/SelfAdjoint/Basic.lean` | §5.3 | Definitions 5.38, 5.39, the system (5.18), existence and uniqueness |
 | `BPCh5/SelfAdjoint/Wronskian.lean` | §5.3 | Definitions 5.40, 5.43, Theorems 5.41, 5.44, Corollary 5.42, Exercise 5.45, Lemmas 5.47, 5.48 |
 | `BPCh5/SelfAdjoint/Riccati.lean` | §5.3 | Theorems 5.49, 5.50 (Riccati equation) |
+| `BPCh5/SelfAdjoint/Picone.lean` | §5.3 | Theorem 5.51 (Picone's identity), Lemma 5.53 (pointwise) |
 
-**Status:** Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.50 are written in Lean and
+**Status:** Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.51 are written in Lean and
 proved; there is no `sorry`, and every theorem uses only the standard axioms. The rest of
 Section 5.3 and Sections 5.4–5.5 are in progress.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).

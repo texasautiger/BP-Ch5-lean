@@ -228,3 +228,8 @@ import BPCh5
 #print axioms BPCh5.IsPrepared.isRiccatiSol
 #print axioms BPCh5.exists_isPrepared_of_isRiccatiSol
 #print axioms BPCh5.exists_isPrepared_posDef_iff
+#print axioms BPCh5.IsPrepared.hasMDerivAt_quasi_mul_inv
+#print axioms BPCh5.IsPrepared.RM_eq_zero
+#print axioms BPCh5.picone_alg
+#print axioms BPCh5.picone
+#print axioms BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi

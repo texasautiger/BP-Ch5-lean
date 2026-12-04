@@ -68,6 +68,43 @@ theorem inv_mul_mul_inv_comm {X Xs D : Matrix n n 𝕂} {c : ℝ} (hX : IsUnit X
         rw [key, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hXs',
           Matrix.mul_one, ← Matrix.mul_assoc]
 
+/-- The quotient rule for the Riccati substitution `Z = P X^Δ X⁻¹` at `t ∈ T^{κ²}`. -/
+theorem IsPrepared.hasMDerivAt_quasi_mul_inv {X : ℝ → Matrix n n 𝕂} (hX : IsPrepared T P Q X)
+    (ht : t ∈ kappa2 T) (hU₁ : IsUnit (X t)) (hU₂ : IsUnit (X (T.σ t))) :
+    HasMDerivAt T (fun s ↦ quasi T P X s * (X s)⁻¹)
+      ((-(Q t * X (T.σ t)) - quasi T P X t * (X t)⁻¹ * mDeriv T X t) * (X (T.σ t))⁻¹) t :=
+  (hX.1.hasMDerivAt_quasi ht).mul_inv (hX.1.1.hasMDerivAt ht.1) ht.1 hU₁ hU₂
+
+/-- The Riccati equation for `Z = P X^Δ X⁻¹` at a single point `t ∈ T^{κ²}` where `X(t)` and
+`X(σ(t))` are invertible. -/
+theorem IsPrepared.RM_eq_zero (hyp : SAHyp T P Q) {X : ℝ → Matrix n n 𝕂}
+    (hX : IsPrepared T P Q X) (ht : t ∈ kappa2 T) (hU₁ : IsUnit (X t))
+    (hU₂ : IsUnit (X (T.σ t))) : RM T P Q (fun s ↦ quasi T P X s * (X s)⁻¹) t = 0 := by
+  have hD := hX.1.1
+  have htk := ht.1
+  have htT := T.kappa_subset htk
+  have hU₁' := (isUnit_iff_isUnit_det _).mp hU₁
+  have hU₂' := (isUnit_iff_isUnit_det _).mp hU₂
+  have hH : (quasi T P X t * (X t)⁻¹)ᴴ = quasi T P X t * (X t)⁻¹ :=
+    (isHermitian_mul_inv_of hU₁ (hX.isHermitian htk)).eq
+  have hW : (P t * X (T.σ t) * (X t)⁻¹)⁻¹ = X t * (X (T.σ t))⁻¹ * (P t)⁻¹ := by
+    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ hU₁',
+      Matrix.mul_assoc]
+  have hcomm := inv_mul_mul_inv_comm hU₁ hU₂ (hD.sigma htk)
+  simp only [RM]
+  rw [(hX.hasMDerivAt_quasi_mul_inv ht hU₁ hU₂).mDeriv_eq htk, hH,
+    hD.add_smul_quasi_mul_inv htk hU₁, hW]
+  have hq : (P t)⁻¹ * quasi T P X t = mDeriv T X t := inv_mul_quasi hyp htT
+  calc _ = -(Q t * X (T.σ t) * (X (T.σ t))⁻¹) + Q t
+          - quasi T P X t * ((X t)⁻¹ * mDeriv T X t * (X (T.σ t))⁻¹)
+          + quasi T P X t * ((X (T.σ t))⁻¹ * ((P t)⁻¹ * quasi T P X t) * (X t)⁻¹) := by
+        simp only [Matrix.sub_mul, Matrix.neg_mul, Matrix.mul_assoc,
+          Matrix.nonsing_inv_mul_cancel_left (h := hU₁')]
+        abel
+    _ = 0 := by
+        rw [hq, ← hcomm, Matrix.mul_nonsing_inv_cancel_right (h := hU₂')]
+        abel
+
 /-- **Theorem 5.49**, first part: if `X` is a prepared solution of (5.17) with `X(t)` and
 `X(σ(t))` invertible for `t ∈ T^κ` (in particular, if `X` is invertible on `T`), then the
 Riccati substitution `Z = P X^Δ X⁻¹` (5.22) is a Hermitian solution of (5.21) on `T^κ`. -/
@@ -78,41 +115,14 @@ theorem IsPrepared.isRiccatiSol (hyp : SAHyp T P Q) {X : ℝ → Matrix n n 𝕂
   have hinv : ∀ t ∈ T.kappa,
       HasMDerivAt T (fun s ↦ (X s)⁻¹) (-(X (T.σ t))⁻¹ * mDeriv T X t * (X t)⁻¹) t :=
     fun t ht ↦ (hD.hasMDerivAt ht).inv ht (hU t ht).1 (hU t ht).2
-  have hZd : ∀ t ∈ kappa2 T, HasMDerivAt T (fun s ↦ quasi T P X s * (X s)⁻¹)
-      ((-(Q t * X (T.σ t)) - quasi T P X t * (X t)⁻¹ * mDeriv T X t) * (X (T.σ t))⁻¹) t :=
-    fun t ht ↦ (hX.1.hasMDerivAt_quasi ht).mul_inv (hD.hasMDerivAt ht.1) ht.1 (hU t ht.1).1
-      (hU t ht.1).2
   refine ⟨fun t ht ↦ isHermitian_mul_inv_of (hU t ht).1 (hX.isHermitian ht), fun t ht ↦ ?_,
-    fun t ht ↦ ?_, fun t ht ↦ (hZd t ht).mdiffAt, fun t ht ↦ ?_⟩
+    fun t ht ↦ ?_, fun t ht ↦ (hX.hasMDerivAt_quasi_mul_inv ht (hU t ht.1).1 (hU t ht.1).2).mdiffAt,
+    fun t ht ↦ hX.RM_eq_zero hyp ht (hU t ht.1).1 (hU t ht.1).2⟩
   · rw [hD.add_smul_quasi_mul_inv ht (hU t ht).1]
     have hP := hyp.isUnit_P t (T.kappa_subset ht)
     exact (hP.mul (hU t ht).2).mul ((isUnit_nonsing_inv_iff).mpr (hU t ht).1)
   · exact (hD.continuousOn_quasi t ht).matrix_mul'
       (((hinv t ht).continuousWithinAt (T.kappa_subset ht)).mono T.kappa_subset)
-  · have htk := ht.1
-    have htT := T.kappa_subset htk
-    obtain ⟨hU₁, hU₂⟩ := hU t htk
-    have hU₁' := (isUnit_iff_isUnit_det _).mp hU₁
-    have hU₂' := (isUnit_iff_isUnit_det _).mp hU₂
-    have hPu := (isUnit_iff_isUnit_det _).mp (hyp.isUnit_P t htT)
-    have hH : (quasi T P X t * (X t)⁻¹)ᴴ = quasi T P X t * (X t)⁻¹ :=
-      (isHermitian_mul_inv_of hU₁ (hX.isHermitian htk)).eq
-    have hW : (P t * X (T.σ t) * (X t)⁻¹)⁻¹ = X t * (X (T.σ t))⁻¹ * (P t)⁻¹ := by
-      rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ hU₁',
-        Matrix.mul_assoc]
-    have hcomm := inv_mul_mul_inv_comm hU₁ hU₂ (hD.sigma htk)
-    simp only [RM]
-    rw [(hZd t ht).mDeriv_eq htk, hH, hD.add_smul_quasi_mul_inv htk hU₁, hW]
-    have hq : (P t)⁻¹ * quasi T P X t = mDeriv T X t := inv_mul_quasi hyp htT
-    calc _ = -(Q t * X (T.σ t) * (X (T.σ t))⁻¹) + Q t
-            - quasi T P X t * ((X t)⁻¹ * mDeriv T X t * (X (T.σ t))⁻¹)
-            + quasi T P X t * ((X (T.σ t))⁻¹ * ((P t)⁻¹ * quasi T P X t) * (X t)⁻¹) := by
-          simp only [Matrix.sub_mul, Matrix.neg_mul, Matrix.mul_assoc,
-            Matrix.nonsing_inv_mul_cancel_left (h := hU₁')]
-          abel
-      _ = 0 := by
-          rw [hq, ← hcomm, Matrix.mul_nonsing_inv_cancel_right (h := hU₂')]
-          abel
 
 /-- **Theorem 5.49**, second part: if (5.21) has a Hermitian solution `Z` on `T^κ`, then (5.17) has
 a prepared solution `X`, invertible on `T`, with `Z = P X^Δ X⁻¹` on `T^κ`. It is
