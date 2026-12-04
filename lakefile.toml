@@ -1,0 +1,20 @@
+name = "BPCh5"
+version = "0.1.0"
+keywords = ["math", "time-scales", "dynamic-equations", "linear-systems", "matrix-exponential"]
+defaultTargets = ["BPCh5"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Bohner & Peterson Chapters 1–2 are formalized in TimeScales, Chapter 3 in BP-Ch3-lean,
+# Chapter 4 in BP-Ch4-lean. Chapter 5 builds on all three.
+[[require]]
+name = "BPCh4"
+git = "https://github.com/texasautiger/BP-Ch4-lean.git"
+rev = "e012bdf0b429c40439b1796125e53dd61930fbab"
+
+[[lean_lib]]
+name = "BPCh5"

@@ -1,0 +1,36 @@
+# Bohner–Peterson, Chapter 5: Linear Systems and Higher Order Equations — Lean 4 formalization
+
+Lean 4 / Mathlib formalization of Chapter 5 of
+
+> M. Bohner, A. Peterson, *Dynamic Equations on Time Scales: An Introduction with Applications*,
+> Birkhäuser, Boston, 2001.
+
+It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/TimeScales)
+(Chapters 1–2), [`BP-Ch3-lean`](https://github.com/texasautiger/BP-Ch3-lean) (Chapter 3) and
+[`BP-Ch4-lean`](https://github.com/texasautiger/BP-Ch4-lean) (Chapter 4).
+
+| File | Book | Contents |
+| --- | --- | --- |
+| `BPCh5/System/IntSol.lean` | §5.1 | Auxiliary: `y^Δ = A(t) y + f(t)` in a normed space, integral form, uniqueness |
+| `BPCh5/System/Picard.lean` | §5.1 | Auxiliary: Picard iteration, forward existence |
+| `BPCh5/System/Existence.lean` | §5.1 | Auxiliary: existence and uniqueness on all of `T` |
+| `BPCh5/Matrix/Calculus.lean` | §5.1 | Definition 5.1, Theorems 5.2, 5.3, Exercises 5.4, 5.16 |
+| `BPCh5/Matrix/Regressive.lean` | §5.1 | Definitions 5.5, 5.10, 5.14, Exercises 5.6, 5.7 (`2 × 2`), 5.11, 5.13, 5.15, 5.17, Lemma 5.12 |
+| `BPCh5/Matrix/Systems.lean` | §5.1 | Theorem 5.8 (existence and uniqueness), the matrix equation (5.3) |
+| `BPCh5/Matrix/Exponential.lean` | §5.1 | Definition 5.18, Theorems 5.21, 5.23–5.25, 5.27, Corollary 5.26, Exercise 5.22 |
+| `BPCh5/Matrix/Liouville.lean` | §5.1 | Theorem 5.28 (Liouville's formula) |
+| `BPCh5/ConstantCoeff.lean` | §5.2 | Theorems 5.30, 5.32, 5.35 (Putzer algorithm) |
+
+**Status:** Sections 5.1 and 5.2 are written in Lean and proved; there is no `sorry`, and every
+theorem uses only the standard axioms. Sections 5.3–5.5 are in progress.
+Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
+
+## Build
+
+```bash
+lake exe cache get
+lake build
+lake env lean scripts/audit_axioms.lean
+```
+
+Lean code: Apache-2.0. Blueprint prose: CC-BY-4.0.

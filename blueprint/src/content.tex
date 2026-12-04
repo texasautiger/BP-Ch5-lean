@@ -1,0 +1,271 @@
+% Blueprint for: M. Bohner, A. Peterson, "Dynamic Equations on Time Scales: An Introduction
+% with Applications", Birkhauser 2001, Chapter 5 (Linear Systems and Higher Order Equations).
+% Chapters 1--2 are formalized in timescales-lean/TimeScales, Chapter 3 in BP-Ch3-lean,
+% Chapter 4 in BP-Ch4-lean. This part covers Sections 5.1 and 5.2.
+% Add \leanok to a statement's proof once the Lean proof is sorry-free.
+
+\chapter{Regressive matrices (\S 5.1)}
+
+Throughout, $\T$ is a time scale and matrices have entries in $\mathbb{K} = \R$ or $\C$;
+$A^*$ is the conjugate transpose. A matrix-valued function is rd-continuous iff all its
+entries are.
+
+\begin{definition}[Definition 5.1]
+\label{def:5_1}
+\lean{BPCh5.HasMDerivAt, BPCh5.isRdContinuous_matrix_iff, BPCh5.hasMDerivAt_iff}
+\leanok
+$A : \T \to \mathbb{K}^{m \times n}$ is $\ddelta$-differentiable at $t$ with derivative $A^\ddelta(t)$
+if every entry $a_{ij}$ is, with $(A^\ddelta)_{ij} = a_{ij}^\ddelta$. With the entrywise sup
+norm this is the $\ddelta$-derivative of a function with values in a normed space.
+\end{definition}
+
+\begin{theorem}[Theorem 5.2]
+\label{thm:5_2}
+\lean{BPCh5.HasMDerivAt.sigma}
+\uses{def:5_1}
+$A^\sigma = A + \mu A^\ddelta$.
+\end{theorem}
+\begin{proof}
+\leanok
+Entrywise, Theorem 1.16 (iv).
+\end{proof}
+
+\begin{theorem}[Theorem 5.3, Exercise 5.4, Exercise 5.16]
+\label{thm:5_3}
+\lean{BPCh5.HasMDerivAt.add, BPCh5.HasMDerivAt.sub, BPCh5.HasMDerivAt.neg,
+  BPCh5.HasMDerivAt.const_smul, BPCh5.HasMDerivAt.mul, BPCh5.HasMDerivAt.mul',
+  BPCh5.HasMDerivAt.const_mul, BPCh5.HasMDerivAt.mul_const, BPCh5.HasMDerivAt.inv,
+  BPCh5.HasMDerivAt.inv', BPCh5.HasMDerivAt.mul_inv, BPCh5.HasMDerivAt.mul_inv',
+  BPCh5.HasMDerivAt.conjTranspose}
+\uses{def:5_1, thm:5_2}
+$(A + B)^\ddelta = A^\ddelta + B^\ddelta$, $(\alpha A)^\ddelta = \alpha A^\ddelta$,
+$(AB)^\ddelta = A^\ddelta B^\sigma + A B^\ddelta = A^\ddelta B + A^\sigma B^\ddelta$; at
+$t \in \T^\kappa$ with $A$ and $A^\sigma$ invertible,
+$(A^{-1})^\ddelta = -(A^\sigma)^{-1} A^\ddelta A^{-1} = -A^{-1} A^\ddelta (A^\sigma)^{-1}$, and
+$(AB^{-1})^\ddelta = (A^\ddelta - A B^{-1} B^\ddelta)(B^\sigma)^{-1}
+= (A^\ddelta - (AB^{-1})^\sigma B^\ddelta) B^{-1}$; $(A^*)^\ddelta = (A^\ddelta)^*$.
+\end{theorem}
+\begin{proof}
+\leanok
+Entrywise sums and products. For the inverse, $A^{-1} = (\det A)^{-1}\operatorname{adj} A$ is
+$\ddelta$-differentiable since its entries are polynomials in the entries of $A$ divided by
+$\det A$; differentiate $A A^{-1} = I$ and use uniqueness of the derivative on $\T^\kappa$.
+\end{proof}
+
+\begin{definition}[Definition 5.5, regressive matrices]
+\label{def:5_5}
+\lean{BPCh5.IsMRegressive}
+\leanok
+$A$ is regressive if it is rd-continuous and $I + \mu(t) A(t)$ is invertible for all
+$t \in \T^\kappa$.
+\end{definition}
+
+\begin{theorem}[Exercises 5.6 and 5.7]
+\label{thm:5_6}
+\lean{BPCh5.isUnit_one_add_smul_iff, BPCh5.isMRegressive_iff_eigenvalues,
+  BPCh5.det_one_add_smul_fin_two, BPCh5.isMRegressive_fin_two_iff}
+\uses{def:5_5}
+$A$ is regressive iff it is rd-continuous and $1 + \mu(t)\lambda \ne 0$ for every eigenvalue
+$\lambda$ of $A(t)$, $t \in \T^\kappa$. A $2 \times 2$ matrix-valued $A$ is regressive iff it is rd-continuous and
+$\operatorname{tr} A + \mu \det A$ is regressive.
+\end{theorem}
+\begin{proof}
+\leanok
+$(I + cA)v = 0$ with $v \ne 0$ iff $Av = -c^{-1}v$. For $2 \times 2$,
+$\det(I + \mu A) = 1 + \mu(\operatorname{tr} A + \mu \det A)$.
+\end{proof}
+
+\section{Existence and uniqueness}
+
+\begin{theorem}[Theorem 5.8, existence and uniqueness]
+\label{thm:5_8}
+\lean{BPCh5.IsVSolution, BPCh5.existsUnique_vSolution, BPCh5.IsVSolution.eq_of_eq,
+  BPCh5.IsMSolution, BPCh5.existsUnique_mSolution, BPCh5.IsMSolution.eq_of_eq,
+  BPCh5.IsRegressiveOp, BPCh5.IsSolution, BPCh5.existsUnique_isSolution,
+  BPCh5.IntSol, BPCh5.IntSol.eq_zero_fwd, BPCh5.IntSol.eq_zero_bwd, BPCh5.exists_intSol,
+  BPCh5.exists_isSolution}
+\uses{def:5_5}
+For regressive $A$, rd-continuous $f$, $t_0 \in \T$ and $y_0 \in \mathbb{K}^n$, the problem
+$y^\ddelta = A(t) y + f(t)$, $y(t_0) = y_0$ has a unique solution on $\T$. The same holds for
+the matrix problem $Y^\ddelta = A(t) Y$, $Y(t_0) = Y_0$.
+\end{theorem}
+\begin{proof}
+\leanok
+The book cites Theorem 8.20; we prove the statement for $y^\ddelta = A(t) y + f(t)$ with values in
+any finite-dimensional normed space $E$ and $A(t)$ a continuous linear operator on $E$ such that
+$I + \mu(t) A(t)$ is injective. Forward uniqueness: local Gronwall estimates and induction on
+$\T$. Backward uniqueness: induction to the left, using injectivity of $I + \mu A$ at
+left-scattered points. Forward existence: Picard iteration in the weighted norm
+$\sup \|y(t)\|/e_{2K}(t, t_0)$. Backward existence: for $a < t_0$ the map from data at $a$ to data at
+$t_0$ is linear and injective, hence onto. The vector and matrix problems are the cases
+$E = \mathbb{K}^n$ and $E = \mathbb{K}^{n \times m}$.
+\end{proof}
+
+\section{Circle plus and circle minus}
+
+\begin{definition}[Definitions 5.10 and 5.14]
+\label{def:5_10}
+\lean{BPCh5.mCirclePlus, BPCh5.mCircleMinus, BPCh5.mCircleSub}
+\leanok
+$A \oplus B = A + B + \mu A B$, $\ominus A = -(I + \mu A)^{-1} A$,
+$A \ominus B = A \oplus (\ominus B)$.
+\end{definition}
+
+\begin{theorem}[Exercise 5.11, Lemma 5.12, Exercise 5.13, Exercise 5.15, Exercise 5.17]
+\label{thm:5_12}
+\lean{BPCh5.mCircleMinus_eq, BPCh5.one_add_mu_smul_mCirclePlus,
+  BPCh5.one_add_mu_smul_mCircleMinus, BPCh5.IsMRegressive.mCirclePlus,
+  BPCh5.IsMRegressive.mCircleMinus, BPCh5.mCirclePlus_mCircleMinus,
+  BPCh5.mCircleMinus_mCirclePlus_self, BPCh5.zero_mCirclePlus, BPCh5.mCirclePlus_zero,
+  BPCh5.mCirclePlus_assoc, BPCh5.mCircleSub_self, BPCh5.mCircleSub_eq,
+  BPCh5.IsMRegressive.mCircleSub, BPCh5.mCircleMinus_mCircleMinus,
+  BPCh5.mCircleMinus_mCirclePlus, BPCh5.IsMRegressive.conjTranspose,
+  BPCh5.mCircleMinus_conjTranspose, BPCh5.mCirclePlus_conjTranspose}
+\uses{def:5_10}
+$\ominus A = -A(I + \mu A)^{-1}$; $I + \mu(A \oplus B) = (I + \mu A)(I + \mu B)$; regressive matrices
+form a group under $\oplus$ with identity $0$ and inverse $\ominus A$; $A \ominus A = 0$,
+$A \ominus B = (A - B)(I + \mu B)^{-1}$, $\ominus(\ominus A) = A$,
+$\ominus(A \oplus B) = (\ominus B) \oplus (\ominus A)$; $A^*$ is regressive,
+$(\ominus A)^* = \ominus A^*$ and $A^* \oplus B^* = (B \oplus A)^*$.
+\end{theorem}
+\begin{proof}
+\leanok
+Matrix algebra, using that $A$ commutes with $(I + \mu A)^{-1}$.
+\end{proof}
+
+\section{The matrix exponential}
+
+\begin{definition}[Definition 5.18]
+\label{def:5_18}
+\lean{BPCh5.mExp, BPCh5.mExp_spec, BPCh5.isMSolution_mExp, BPCh5.eq_mExp}
+\uses{thm:5_8}
+\leanok
+For regressive $A$ and $s \in \T$, $e_A(\cdot, s)$ is the unique solution of
+$Y^\ddelta = A(t) Y$, $Y(s) = I$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.21, Exercise 5.22]
+\label{thm:5_21}
+\lean{BPCh5.mExp_zero, BPCh5.mExp_self, BPCh5.mExp_sigma, BPCh5.isUnit_mExp,
+  BPCh5.mExp_inv_eq, BPCh5.mExp_eq_inv, BPCh5.mExp_swap, BPCh5.mExp_mul_mExp,
+  BPCh5.mExp_mCirclePlus}
+\uses{def:5_18, thm:5_12, thm:5_3}
+$e_0 = I$, $e_A(t, t) = I$; $e_A(\sigma(t), s) = (I + \mu A) e_A(t, s)$;
+$e_A^{-1}(t, s) = e_{\ominus A^*}^*(t, s)$; $e_A(t, s) = e_A^{-1}(s, t) = e_{\ominus A^*}^*(s, t)$;
+$e_A(t, s) e_A(s, r) = e_A(t, r)$; $e_A(t, s) e_B(t, s) = e_{A \oplus B}(t, s)$ if $e_A(t, s)$ and
+$B(t)$ commute.
+\end{theorem}
+\begin{proof}
+\leanok
+Each identity says that two matrix functions solve the same initial value problem.
+Invertibility of $e_A(t, s)$ follows from the semigroup property.
+\end{proof}
+
+\begin{theorem}[Theorem 5.23]
+\label{thm:5_23}
+\lean{BPCh5.hasMDerivAt_mExp_left, BPCh5.deltaIntegral_mExp_sigma_mul}
+\uses{thm:5_21}
+$[e_A(c, \cdot)]^\ddelta = -[e_A(c, \cdot)]^\sigma A$, so
+$\int_a^b e_A(c, \sigma(t)) A(t) \,\ddelta t = e_A(c, a) - e_A(c, b)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$e_A(c, t) = e_A^{-1}(t, c)$ and Theorem 5.3 (iv).
+\end{proof}
+
+\begin{theorem}[Theorem 5.24, variation of constants]
+\label{thm:5_24}
+\lean{BPCh5.variationOfConstants, BPCh5.variationOfConstants_eq,
+  BPCh5.variationOfConstants_isVSolution, BPCh5.eq_variationOfConstants}
+\uses{thm:5_23, thm:5_8}
+The unique solution of $y^\ddelta = A(t) y + f(t)$, $y(t_0) = y_0$ is
+$y(t) = e_A(t, t_0) y_0 + \int_{t_0}^t e_A(t, \sigma(\tau)) f(\tau) \,\ddelta\tau$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $y(t) = e_A(t, t_0)[y_0 + \int_{t_0}^t e_A(t_0, \sigma(\tau)) f(\tau)\,\ddelta\tau]$ and use the
+product rule.
+\end{proof}
+
+\begin{theorem}[Theorem 5.25, Corollary 5.26]
+\label{thm:5_25}
+\lean{BPCh5.mExp_comm_of_hasMDerivAt, BPCh5.mExp_comm_const, BPCh5.mExp_comm_self}
+\uses{thm:5_21}
+If $C^\ddelta = AC - C^\sigma A$, then $C(t) e_A(t, s) = e_A(t, s) C(s)$. In particular a constant
+$C$ commuting with $A$ commutes with $e_A$, and a constant $A$ commutes with $e_A$.
+\end{theorem}
+\begin{proof}
+\leanok
+$F(t) = C(t) e_A(t, s) - e_A(t, s) C(s)$ solves $F^\ddelta = AF$, $F(s) = 0$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.27, the adjoint equation]
+\label{thm:5_27}
+\lean{BPCh5.IsAdjSolution, BPCh5.adjointVOC, BPCh5.isAdjSolution_iff,
+  BPCh5.adjointVOC_isSolution, BPCh5.eq_adjointVOC}
+\uses{thm:5_24, thm:5_12}
+The unique solution of $x^\ddelta = -A^*(t) x^\sigma + f(t)$, $x(t_0) = x_0$ is
+$x(t) = e_{\ominus A^*}(t, t_0) x_0 + \int_{t_0}^t e_{\ominus A^*}(t, \tau) f(\tau)\,\ddelta\tau$.
+\end{theorem}
+\begin{proof}
+\leanok
+With $x^\sigma = x + \mu x^\ddelta$ the equation is equivalent to
+$x^\ddelta = (\ominus A^*) x + (I + \mu A^*)^{-1} f$; apply Theorem 5.24 and
+$e_{\ominus A^*}(t, \sigma(\tau)) (I + \mu(\tau) A^*(\tau))^{-1} = e_{\ominus A^*}(t, \tau)$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.28, Liouville's formula]
+\label{thm:5_28}
+\lean{BPCh5.hasDeltaDerivAt_det_fin_two, BPCh5.liouville, BPCh5.liouville_real}
+\uses{thm:5_6, thm:5_8}
+For a regressive $2 \times 2$ matrix-valued $A$ and a solution $X$ of $X^\ddelta = A(t) X$,
+$\det X(t) = e_{\operatorname{tr} A + \mu \det A}(t, t_0) \det X(t_0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$(\det X)^\ddelta = (\operatorname{tr} A + \mu \det A)\det X$ by the product rule and
+$X^\sigma = X + \mu A X$; then uniqueness for scalar first order equations. (Exercise 5.29,
+the $n \times n$ case, is not formalized.)
+\end{proof}
+
+\chapter{Constant coefficients (\S 5.2)}
+
+\begin{theorem}[Theorem 5.30]
+\label{thm:5_30}
+\lean{BPCh5.isRegressive_of_eigen, BPCh5.eigen_isVSolution}
+\uses{thm:5_6}
+If $A$ is a constant regressive matrix and $(\lambda_0, \xi)$ an eigenpair of $A$, then
+$\lambda_0$ is regressive and $x(t) = e_{\lambda_0}(t, t_0)\xi$ solves $x^\ddelta = Ax$.
+\end{theorem}
+\begin{proof}
+\leanok
+$x^\ddelta = \lambda_0 e_{\lambda_0}(t, t_0)\xi = e_{\lambda_0}(t, t_0) A\xi = Ax$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.32]
+\label{thm:5_32}
+\lean{BPCh5.IsVSolution.re, BPCh5.IsVSolution.im}
+\uses{thm:5_8}
+If $A$ is real and $x = u + iv$ solves $x^\ddelta = A(t) x$, then so do $u$ and $v$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\operatorname{Re}$ and $\operatorname{Im}$ are real-linear and commute with $\ddelta$-derivatives.
+\end{proof}
+
+\begin{theorem}[Theorem 5.35, the Putzer algorithm]
+\label{thm:5_35}
+\lean{BPCh5.putzerP, BPCh5.putzerB, BPCh5.putzerE, BPCh5.putzerP_eq_aeval, BPCh5.putzerP_N,
+  BPCh5.det_one_add_smul_putzerB, BPCh5.exists_putzer_r, BPCh5.putzer}
+\uses{thm:5_21, thm:5_8}
+Let $A$ be a constant regressive $n \times n$ matrix with eigenvalues $\lambda_1, \ldots, \lambda_n$
+(with multiplicity). Let $P_0 = I$, $P_{k+1} = (A - \lambda_{k+1} I) P_k$, and let $r$ solve
+$r^\ddelta = B r$, $r(t_0) = e_1$, where $B$ has $\lambda_1, \ldots, \lambda_n$ on the diagonal and $1$
+on the subdiagonal. Then $e_A(t, t_0) = \sum_{i=0}^{n-1} r_{i+1}(t) P_i$.
+\end{theorem}
+\begin{proof}
+\leanok
+$B$ is lower triangular, so $\det(I + \mu B) = \prod (1 + \mu \lambda_i) \ne 0$ and $r$ exists.
+$P_n = 0$ by the Cayley--Hamilton theorem. With $A P_i = P_{i+1} + \lambda_{i+1} P_i$,
+$X = \sum r_{i+1} P_i$ satisfies $X^\ddelta = AX$ and $X(t_0) = I$.
+\end{proof}
