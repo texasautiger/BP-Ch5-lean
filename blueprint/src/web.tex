@@ -1,0 +1,28 @@
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://texasautiger.github.io/BP-Ch5-lean}
+\github{https://github.com/texasautiger/BP-Ch5-lean}
+\dochome{https://texasautiger.github.io/BP-Ch5-lean/docs}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{Bohner--Peterson, Chapter 5: Linear Systems and Higher Order Equations --- Lean 4 Blueprint}
+\author{John M. Davis}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

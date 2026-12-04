@@ -1,0 +1,98 @@
+# Formalization notes
+
+Places where the Lean statements deliberately differ from, or had to be reconstructed for,
+the text of Bohner & Peterson, *Dynamic Equations on Time Scales* (2001), Chapter 5.
+Each entry names the Lean declaration that carries the decision. These notes will feed the
+`notes` field of the AFTS entry.
+
+The scaffold was written from a text extract of the book in which many displayed formulas are
+lost or garbled; reconstructed formulas should be compared with the printed page.
+
+This first part covers Sections 5.1 and 5.2. Sections 5.3 (self-adjoint matrix equations),
+5.4 (asymptotic behavior) and 5.5 (higher order linear equations) will follow.
+
+## Setting
+
+1. **Scalars.** Matrices have entries in any `RCLike` field `𝕂` (`ℝ` or `ℂ`); `A*` is the
+   conjugate transpose `Aᴴ`. Chapter 3 used `ℂ` and Chapter 4 used `ℝ`; Chapter 5 needs both
+   (complex eigenvalues in §5.2, real systems in Theorem 5.32).
+
+2. **Matrix derivatives (Definition 5.1).** `BPCh5.HasMDerivAt` is the entrywise
+   `Δ`-derivative, so it does not depend on a choice of matrix norm. `BPCh5.hasMDerivAt_iff`
+   identifies it with the `Δ`-derivative of `TimeScales` for the entrywise sup norm
+   (`open scoped Matrix.Norms.Elementwise`), which is used wherever integrals of matrix-valued
+   functions appear.
+
+3. **Theorem 5.8** (`BPCh5.existsUnique_vSolution`, `BPCh5.existsUnique_mSolution`). The book
+   cites Theorem 8.20. It is proved here directly, as in Chapter 4, for `y^Δ = A(t) y + f(t)`
+   with values in a finite-dimensional normed space `E` and `A(t)` a continuous linear operator
+   with `I + μ(t) A(t)` injective on `T^κ` (`BPCh5.existsUnique_isSolution`): forward and
+   backward uniqueness by local estimates and induction on `T`, forward existence by Picard
+   iteration with the weight `e_{2K}(t, a)`, backward existence by linear algebra (an injective
+   linear map of a finite-dimensional space is onto), then gluing. The vector and matrix
+   equations are the cases `E = n → 𝕂` and `E = Matrix n m 𝕂`.
+
+4. **Initial points.** Solutions are required to satisfy the equation on `T^κ` and the
+   initial point may be any `t₀ ∈ T` (Chapter 4 needed `t₀ ∈ T^κ` because the second order
+   equation has a derivative condition at `t₀`; Theorem 5.8 does not).
+
+## Section 5.1
+
+5. **Theorem 5.3 (iv), (v)** (`BPCh5.HasMDerivAt.inv`, `.inv'`, `.mul_inv`, `.mul_inv'`).
+   The book states these "if `A A^σ` is invertible" and treats differentiability of `A⁻¹` as
+   given. We prove it from `A⁻¹ = (det A)⁻¹ adj A` (entries of `adj A` and `det A` are
+   polynomials in the entries of `A`), and derive the formulas from the product rule and
+   uniqueness of the `Δ`-derivative, so they are stated at points of `T^κ`.
+
+6. **Exercise 5.7** is formalized for `2 × 2` matrices (`BPCh5.isMRegressive_fin_two_iff`).
+   The `3 × 3` and `4 × 4` cases are not formalized.
+
+7. **`A ⊖ B` (Exercise 5.15).** `A ⊖ B = (A - B)(I + μB)⁻¹` needs `I + μ(t) B(t)` invertible
+   (`BPCh5.mCircleSub_eq`); this holds on `T^κ` for regressive `B` and wherever `μ(t) = 0`.
+   We also prove `⊖(A ⊕ B) = (⊖B) ⊕ (⊖A)` (`BPCh5.mCircleMinus_mCirclePlus`); the order
+   matters because `⊕` is not commutative for matrices.
+
+8. **Exercise 5.17 (iii) is false as printed.** The book asks to show `A* ⊕ B* = (A ⊕ B)*`.
+   Since `(A ⊕ B)* = A* + B* + μ B* A*`, the correct identity is `A* ⊕ B* = (B ⊕ A)*`
+   (`BPCh5.mCirclePlus_conjTranspose`). Counterexample to the printed version: `T = ℤ`,
+   `A = E₁₂`, `B = E₂₁` (constant), where `A* B* = E₂₂` but `B* A* = E₁₁`. Parts (i) and (ii)
+   are `BPCh5.IsMRegressive.conjTranspose` and `BPCh5.mCircleMinus_conjTranspose`.
+
+9. **Definition 5.18** (`BPCh5.mExp`). `e_A(t, s)` is the solution of `Y^Δ = A(t) Y`,
+   `Y(s) = I` chosen by `Classical.choose`, and `0` if no solution exists; all theorems assume
+   `A` regressive and `s ∈ T`, where it is the unique solution.
+
+10. **Invertibility of `e_A`** (`BPCh5.isUnit_mExp`). The proof of Theorem 5.21 (iii) in the
+    book uses that `e_A(t, s)` is invertible without proving it. We prove (v) first, by
+    uniqueness at `s`, and get `e_A(t, s) e_A(s, t) = I` from it; (iii) and (iv) then follow.
+
+11. **Theorem 5.24 and Theorem 5.27** are split into existence (the formula solves the
+    problem) and uniqueness (every solution is given by the formula). For Theorem 5.27 the
+    adjoint equation `x^Δ = -A*(t) x^σ + f(t)` is rewritten pointwise as
+    `x^Δ = (⊖A*)(t) x + (I + μ A*)⁻¹ f(t)` (`BPCh5.isAdjSolution_iff`), and the integral in
+    (5.9) is matched to (5.6) by `e_{⊖A*}(t, σ(τ)) (I + μ(τ) A*(τ))⁻¹ = e_{⊖A*}(t, τ)`
+    (`BPCh5.adjointVOC_eq`).
+
+12. **Theorem 5.28 (Liouville's formula)** is formalized for `2 × 2` matrices, as stated in
+    the book, in a complex version (`BPCh5.liouville`, using `TimeScale.deltaExp`) and a real
+    version (`BPCh5.liouville_real`, using `TimeScale.deltaExpReal`). Exercise 5.29 (the
+    `n × n` case) is not formalized.
+
+## Section 5.2
+
+13. **Theorem 5.30** (`BPCh5.eigen_isVSolution`) is stated for complex matrices, with the
+    regressivity of the eigenvalue `λ₀` proved from that of `A` (`BPCh5.isRegressive_of_eigen`,
+    via Exercise 5.6).
+
+14. **Theorem 5.32** (`BPCh5.IsVSolution.re`, `.im`) is stated for homogeneous systems
+    `x^Δ = A(t) x` with `A` real and `x` complex, as in the book.
+
+15. **Theorem 5.35 (Putzer)** (`BPCh5.putzer`). The eigenvalues are given as `l : Fin n → ℂ`
+    with `charpoly A = ∏ (X - lᵢ)`, and indices start at `0`: `P₀ = I`,
+    `P_{k+1} = (A - l_k I) P_k` (`BPCh5.putzerP`), and `e_A(t, t₀) = ∑ᵢ rᵢ(t) Pᵢ`. That
+    `P_n = 0` is the Cayley–Hamilton theorem (`BPCh5.putzerP_N`). We also prove that the
+    initial value problem (5.15) for `r` has a solution (`BPCh5.exists_putzer_r`): its
+    coefficient matrix is lower triangular, so it is regressive when the `lᵢ` are.
+
+16. **Not formalized.** Examples 5.9, 5.19, 5.31, 5.33, 5.36 and Exercises 5.20, 5.34, 5.37
+    (illustrations on particular time scales and numerical computations).
