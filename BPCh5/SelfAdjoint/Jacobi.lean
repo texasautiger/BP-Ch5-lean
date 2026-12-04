@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: John M. Davis
 -/
 import BPCh5.SelfAdjoint.FocalPoints
+import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # Jacobi's condition (Bohner & Peterson, §5.3, 5.56–5.57)
@@ -34,6 +35,7 @@ section Build
 
 variable {m k : Type*} [Fintype m] [Fintype k]
 
+omit [Fintype m] [Fintype k] in
 theorem hasMDerivAt_affine (W C : Matrix m k 𝕂) : HasMDerivAt T (fun s ↦ s • W + C) W t :=
   fun i j ↦ by
     intro ε hε
@@ -49,6 +51,7 @@ theorem IsInMD.isRdContinuous_mDeriv (hyp : SAHyp T P Q) {X : ℝ → Matrix n m
     continuousWithinAt_of_continuousOn_kappa hX.continuousOn_quasi ht)).congr
     (fun _ ht ↦ inv_mul_quasi hyp ht)
 
+omit [Fintype n] [DecidableEq n] in
 /-- A single smooth piece. -/
 theorem IsPiecewiseC1rdM.single {u u' v v' : ℝ → Matrix n Unit 𝕂} {c e : ℝ} (hc : c ∈ T)
     (he : e ∈ T) (hce : c ≤ e) (hrd : T.IsRdContinuous v')
@@ -62,6 +65,7 @@ theorem IsPiecewiseC1rdM.single {u u' v v' : ℝ → Matrix n Unit 𝕂} {c e : 
   · obtain rfl : i = 0 := by omega
     exact ⟨hrd, hd, by simpa using huv, by simpa using hu'v⟩
 
+omit [Fintype n] [DecidableEq n] in
 /-- Concatenation of `C¹_prd` functions. -/
 theorem IsPiecewiseC1rdM.append {u u' : ℝ → Matrix n Unit 𝕂} {a c e : ℝ}
     (h₁ : IsPiecewiseC1rdM T u u' a c) (h₂ : IsPiecewiseC1rdM T u u' c e) :
@@ -97,6 +101,7 @@ theorem IsPiecewiseC1rdM.append {u u' : ℝ → Matrix n Unit 𝕂} {a c e : ℝ
       rw [hτ2 i h, hτ2 (i + 1) (by omega), show i + 1 - N₁ = i - N₁ + 1 by omega]
       exact hp₂ _ (by omega)
 
+omit [DecidableEq n] in
 /-- The zero piece. -/
 theorem IsPiecewiseC1rdM.zero {u u' : ℝ → Matrix n Unit 𝕂} {c e : ℝ} (hc : c ∈ T) (he : e ∈ T)
     (hce : c ≤ e) (hu : ∀ s ∈ T, c ≤ s → s ≤ e → u s = 0)
@@ -221,6 +226,7 @@ theorem deltaIntegral_zero' (c e : ℝ) (hce : c ≤ e) : T.deltaIntegral (fun _
   rw [T.deltaIntegral_of_le _ hce]
   simp
 
+omit [DecidableEq n] in
 theorem quadIntegrand_eq_zero {u u' : ℝ → Matrix n Unit 𝕂} {s : ℝ} (h1 : u' s = 0)
     (h2 : u (T.σ s) = 0) : quadIntegrand T P Q u u' s = 0 := by
   simp [quadIntegrand, h1, h2]
@@ -339,7 +345,7 @@ theorem exists_cutoff_jump (hyp : SAHyp T P Q) {x : ℝ → Matrix n Unit 𝕂}
     deltaIntegral_quad_solution hyp hx ha hcκ hac, hxa, smul_eq_mul, hq, hσx, hW]
   simp only [quasi, conjTranspose_neg, conjTranspose_smul, star_trivial, Matrix.neg_mul,
     Matrix.mul_neg, neg_neg, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_add, Matrix.add_apply,
-    smul_neg, Matrix.neg_apply, map_neg, Matrix.smul_apply, map_add, RCLike.smul_re, conjTranspose_zero, Matrix.zero_mul,
+    smul_neg, Matrix.neg_apply, Matrix.smul_apply, map_add, RCLike.smul_re, conjTranspose_zero, Matrix.zero_mul,
     Matrix.zero_apply, map_zero, sub_zero, Matrix.mul_assoc]
   field_simp
   ring
@@ -374,11 +380,223 @@ theorem exists_re_quad_nonpos {D : Matrix n n 𝕂} (hH : D.IsHermitian) (h : ¬
     RCLike.conj_eq_iff_im.mp (hH.star_dotProduct_mulVec_comm v v)
   exact RCLike.pos_iff.mpr ⟨h1, him⟩
 
+/-- A Hermitian invertible matrix that is not positive definite has a negative quadratic form
+value. -/
+theorem exists_re_quad_neg {D : Matrix n n 𝕂} (hH : D.IsHermitian) (hU : IsUnit D)
+    (h : ¬D.PosDef) : ∃ w : Matrix n Unit 𝕂, RCLike.re ((wᴴ * D * w) () ()) < 0 := by
+  rw [hH.posDef_iff_eigenvalues_pos] at h
+  simp only [not_forall, not_lt] at h
+  obtain ⟨i, hi⟩ := h
+  have hne : hH.eigenvalues i ≠ 0 := by
+    intro h0
+    rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero, hH.det_eq_prod_eigenvalues] at hU
+    exact hU (Finset.prod_eq_zero (Finset.mem_univ i) (by simp [h0]))
+  refine ⟨Matrix.of fun j _ ↦ hH.eigenvectorBasis i j, ?_⟩
+  rw [quad_entry_eq]
+  have e := hH.eigenvalues_eq i
+  simp only [of_apply]
+  rw [← e]
+  exact lt_of_le_of_ne hi hne
+
+theorem deltaIntegral_le_mul {f : ℝ → ℝ} {c e C : ℝ} (hc : c ∈ T) (he : e ∈ T) (hce : c ≤ e)
+    (hf : IntegrableOn f (Ico c e) T.deltaMeasure) (h : ∀ t ∈ T, c ≤ t → t < e → f t ≤ C) :
+    T.deltaIntegral f c e ≤ (e - c) * C := by
+  rw [T.deltaIntegral_of_le f hce]
+  have hfin := T.deltaMeasure_Ico_lt_top hc he
+  have hC : IntegrableOn (fun _ ↦ C) (Ico c e) T.deltaMeasure := integrableOn_const hfin.ne
+  calc ∫ t in Ico c e, f t ∂T.deltaMeasure ≤ ∫ _ in Ico c e, C ∂T.deltaMeasure := by
+        refine setIntegral_mono_ae_restrict hf hC ?_
+        filter_upwards [ae_restrict_of_ae T.ae_mem_deltaMeasure, ae_restrict_mem measurableSet_Ico]
+          with t ht htI
+        exact h t ht htI.1 htI.2
+    _ = (e - c) * C := by
+        rw [setIntegral_const, smul_eq_mul, measureReal_def, T.deltaMeasure_Ico hc he,
+          ENNReal.toReal_ofReal (sub_nonneg.mpr hce)]
+
+omit [DecidableEq n] in
+theorem quadIntegrand_smul (h h' : ℝ → ℝ) (w : Matrix n Unit 𝕂) (r : ℝ) :
+    quadIntegrand T P Q (fun s ↦ h s • w) (fun s ↦ h' s • w) r =
+      h' r ^ 2 * RCLike.re ((wᴴ * P r * w) () ()) -
+        h (T.σ r) ^ 2 * RCLike.re ((wᴴ * Q r * w) () ()) := by
+  simp only [quadIntegrand, conjTranspose_smul, star_trivial, Matrix.smul_mul, Matrix.mul_smul,
+    smul_smul, Matrix.sub_apply, Matrix.smul_apply, map_sub, RCLike.smul_re]
+  ring
+
 /-- **Legendre's condition**: if `ℱ > 0`, then `P(t₀) > 0` at every right-dense `t₀ ∈ [a, b)`. -/
 theorem IsPosDefFunctional.posDef_P (hyp : SAHyp T P Q) {a b : ℝ} (ha : a ∈ T)
     (hb : b ∈ T.kappa) (hF : IsPosDefFunctional T P Q a b) {t₀ : ℝ} (ht₀ : t₀ ∈ T)
     (hσ : T.σ t₀ = t₀) (h1 : a ≤ t₀) (h2 : t₀ < b) : (P t₀).PosDef := by
-  sorry
+  classical
+  have hbT := T.kappa_subset hb
+  by_contra hnpd
+  obtain ⟨w, hw⟩ := exists_re_quad_neg (hyp.hermitian_P t₀ ht₀) (hyp.isUnit_P t₀ ht₀) hnpd
+  set gP : ℝ → ℝ := fun r ↦ RCLike.re ((wᴴ * P r * w) () ()) with hgP
+  set gQ : ℝ → ℝ := fun r ↦ RCLike.re ((wᴴ * Q r * w) () ()) with hgQ
+  set ν := -gP t₀ with hν
+  have hνpos : 0 < ν := by simp only [hν, hgP]; linarith
+  have hcP : ContinuousWithinAt gP (T : Set ℝ) t₀ :=
+    continuous_reEntry.continuousAt.comp_continuousWithinAt
+      ((continuousWithinAt_const.matrix_mul'
+        (hyp.rdContinuous_P.continuousWithinAt_of_sigma_eq t₀ ht₀ hσ)).matrix_mul'
+        continuousWithinAt_const)
+  have hcQ : ContinuousWithinAt gQ (T : Set ℝ) t₀ :=
+    continuous_reEntry.continuousAt.comp_continuousWithinAt
+      ((continuousWithinAt_const.matrix_mul'
+        (hyp.rdContinuous_Q.continuousWithinAt_of_sigma_eq t₀ ht₀ hσ)).matrix_mul'
+        continuousWithinAt_const)
+  set M := |gQ t₀| + 1 with hM
+  have hMpos : 0 < M := by positivity
+  have hev : ∀ᶠ r in 𝓝[(T : Set ℝ)] t₀, gP r < -ν / 2 ∧ |gQ r| < M :=
+    (hcP.tendsto.eventually_lt_const (by linarith : gP t₀ < -ν / 2)).and
+      ((continuous_abs.continuousAt.comp_continuousWithinAt hcQ).tendsto.eventually_lt_const
+        (by simp [hM] : |gQ t₀| < M))
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp hev)
+  set δ' := min δ (min (b - t₀) (min 1 (ν / (2 * M)))) with hδ'
+  have hδ'pos : 0 < δ' := lt_min hδ (lt_min (by linarith) (lt_min one_pos (by positivity)))
+  have hδ'δ : δ' ≤ δ := min_le_left _ _
+  have hδ'b : δ' ≤ b - t₀ := (min_le_right _ _).trans (min_le_left _ _)
+  have hδ'1 : δ' ≤ 1 := ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_left _ _)
+  have hδ'ν : δ' ≤ ν / (2 * M) :=
+    ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_right _ _)
+  -- points of `T` just to the right of `t₀`
+  have hrd : T.IsRightDense t₀ := ⟨ht₀, hσ, b, hbT, h2⟩
+  have hne := (T.isRightDense_iff_nhdsWithin_Ioi_neBot ht₀).mp hrd
+  have hexists : ∀ s, t₀ < s → ∃ r ∈ T, t₀ < r ∧ r < s := fun s hs ↦ by
+    have e1 : ∀ᶠ r in 𝓝[(T : Set ℝ) ∩ Ioi t₀] t₀, r ∈ (T : Set ℝ) ∩ Ioi t₀ := self_mem_nhdsWithin
+    have e2 : ∀ᶠ r in 𝓝[(T : Set ℝ) ∩ Ioi t₀] t₀, r < s := nhdsWithin_le_nhds (Iio_mem_nhds hs)
+    obtain ⟨r, hr, hrs⟩ := (e1.and e2).exists
+    exact ⟨r, hr.1, hr.2, hrs⟩
+  obtain ⟨e, heT, hte, heδ⟩ := hexists (t₀ + δ') (by linarith)
+  obtain ⟨c, hcT, htc, hce⟩ := hexists e hte
+  have heb : e ≤ b := by linarith
+  have hbnd : ∀ r ∈ T, t₀ ≤ r → r < e → gP r < -ν / 2 ∧ |gQ r| < M := fun r hr hr1 hr2 ↦
+    hball (by rw [Real.dist_eq, abs_of_nonneg (by linarith)]; linarith) hr
+  -- the test function `u = h w`
+  set k := (c - t₀) / (e - c) with hk
+  have hk0 : 0 < k := div_pos (by linarith) (by linarith)
+  have hke : k * (e - c) = c - t₀ := by rw [hk]; field_simp
+  set h : ℝ → ℝ := fun r ↦
+    if r ≤ t₀ then 0 else if r ≤ c then r - t₀ else if r ≤ e then k * (e - r) else 0 with hh
+  set h' : ℝ → ℝ := fun r ↦
+    if r < t₀ then 0 else if r < c then 1 else if r < e then -k else 0 with hh'
+  have hA : ∀ r, r ≤ t₀ → h r = 0 := fun r hr ↦ by simp [hh, hr]
+  have hB : ∀ r, t₀ ≤ r → r ≤ c → h r = r - t₀ := fun r hr1 hr2 ↦ by
+    rcases hr1.eq_or_lt with hr1 | hr1
+    · simp [hh, ← hr1]
+    · simp [hh, not_le.mpr hr1, hr2]
+  have hC : ∀ r, c ≤ r → r ≤ e → h r = k * (e - r) := fun r hr1 hr2 ↦ by
+    rcases hr1.eq_or_lt with hr1 | hr1
+    · rw [← hr1, hB c htc.le le_rfl, hke]
+    · simp [hh, not_le.mpr (htc.trans hr1), not_le.mpr hr1, hr2]
+  have hD : ∀ r, e ≤ r → h r = 0 := fun r hr ↦ by
+    rcases hr.eq_or_lt with hr | hr
+    · rw [← hr, hC e hce.le le_rfl, sub_self, mul_zero]
+    · simp [hh, not_le.mpr ((htc.trans hce).trans hr), not_le.mpr (hce.trans hr), not_le.mpr hr]
+  have hbd : ∀ r, 0 ≤ h r ∧ h r ≤ c - t₀ := fun r ↦ by
+    rcases le_or_gt r t₀ with hr | hr
+    · rw [hA r hr]; constructor <;> linarith
+    rcases le_or_gt r c with hr' | hr'
+    · rw [hB r hr.le hr']; constructor <;> linarith
+    rcases le_or_gt r e with hr'' | hr''
+    · rw [hC r hr'.le hr'']
+      constructor
+      · exact mul_nonneg hk0.le (by linarith)
+      · rw [← hke]; exact mul_le_mul_of_nonneg_left (by linarith) hk0.le
+    · rw [hD r hr''.le]; constructor <;> linarith
+  have hA' : ∀ r, r < t₀ → h' r = 0 := fun r hr ↦ by simp [hh', hr]
+  have hB' : ∀ r, t₀ ≤ r → r < c → h' r = 1 := fun r hr1 hr2 ↦ by
+    simp [hh', not_lt.mpr hr1, hr2]
+  have hC' : ∀ r, c ≤ r → r < e → h' r = -k := fun r hr1 hr2 ↦ by
+    simp [hh', not_lt.mpr (htc.le.trans hr1), not_lt.mpr hr1, hr2]
+  have hD' : ∀ r, e ≤ r → h' r = 0 := fun r hr ↦ by
+    simp [hh', not_lt.mpr ((htc.trans hce).le.trans hr), not_lt.mpr (hce.le.trans hr),
+      not_lt.mpr hr]
+  set u : ℝ → Matrix n Unit 𝕂 := fun r ↦ h r • w with hu
+  set u' : ℝ → Matrix n Unit 𝕂 := fun r ↦ h' r • w with hu'
+  have hpw : IsPiecewiseC1rdM T u u' a b := by
+    refine (((IsPiecewiseC1rdM.zero ha ht₀ h1 (fun r _ _ hr ↦ by simp [hu, hA r hr])
+      (fun r _ _ hr ↦ by simp [hu', hA' r hr])).append
+      (IsPiecewiseC1rdM.single ht₀ hcT htc.le (isRdContinuous_const T w)
+        (fun r _ ↦ hasMDerivAt_affine w ((-t₀) • w))
+        (fun r _ hr1 hr2 ↦ by simp only [hu]; rw [hB r hr1 hr2, sub_eq_add_neg, add_smul])
+        (fun r _ hr1 hr2 ↦ by simp [hu', hB' r hr1 hr2]))).append
+      (IsPiecewiseC1rdM.single hcT heT hce.le (isRdContinuous_const T ((-k) • w))
+        (fun r _ ↦ hasMDerivAt_affine ((-k) • w) ((k * e) • w))
+        (fun r _ hr1 hr2 ↦ by
+          simp only [hu]
+          rw [hC r hr1 hr2, smul_smul, ← add_smul]
+          congr 1
+          ring)
+        (fun r _ hr1 hr2 ↦ by simp [hu', hC' r hr1 hr2]))).append
+      (IsPiecewiseC1rdM.zero heT hbT heb (fun r _ hr _ ↦ by simp [hu, hD r hr])
+        (fun r _ hr _ ↦ by simp [hu', hD' r hr]))
+  have hadm : IsAdmissibleM T a b u u' :=
+    ⟨hpw, by simp [hu, hA a h1], by simp [hu, hD b heb]⟩
+  have hfi := hpw.integrableOn_quad hyp
+  have hq : ∀ r, quadIntegrand T P Q u u' r = h' r ^ 2 * gP r - h (T.σ r) ^ 2 * gQ r :=
+    fun r ↦ quadIntegrand_smul h h' w r
+  have hQb : ∀ r ∈ T, t₀ ≤ r → r < e → -(h (T.σ r) ^ 2 * gQ r) ≤ (c - t₀) ^ 2 * M :=
+    fun r hr hr1 hr2 ↦ by
+      have hb' := hbd (T.σ r)
+      have hg := (hbnd r hr hr1 hr2).2
+      have hsq : h (T.σ r) ^ 2 ≤ (c - t₀) ^ 2 := pow_le_pow_left₀ hb'.1 hb'.2 2
+      have habs : -(gQ r) ≤ M := by linarith [neg_abs_le (gQ r), abs_nonneg (gQ r)]
+      nlinarith [sq_nonneg (h (T.σ r)), abs_nonneg (gQ r), neg_abs_le (gQ r)]
+  -- the four pieces
+  have I1 : T.deltaIntegral (quadIntegrand T P Q u u') a t₀ ≤ (t₀ - a) * 0 :=
+    deltaIntegral_le_mul ha ht₀ h1 (hfi.mono_set (Ico_subset_Ico_right h2.le))
+      (fun r hr hr1 hr2 ↦ by
+        rw [hq, hA' r hr2, hA _ (T.sigma_le_of_lt ht₀ hr2)]
+        simp)
+  have I2 : T.deltaIntegral (quadIntegrand T P Q u u') t₀ c ≤
+      (c - t₀) * (-ν / 2 + (c - t₀) ^ 2 * M) :=
+    deltaIntegral_le_mul ht₀ hcT htc.le
+      (hfi.mono_set (Ico_subset_Ico h1 (hce.le.trans heb)))
+      (fun r hr hr1 hr2 ↦ by
+        rw [hq, hB' r hr1 hr2]
+        have := (hbnd r hr hr1 (hr2.trans hce)).1
+        have := hQb r hr hr1 (hr2.trans hce)
+        linarith)
+  have I3 : T.deltaIntegral (quadIntegrand T P Q u u') c e ≤ (e - c) * ((c - t₀) ^ 2 * M) :=
+    deltaIntegral_le_mul hcT heT hce.le
+      (hfi.mono_set (Ico_subset_Ico (h1.trans htc.le) heb))
+      (fun r hr hr1 hr2 ↦ by
+        rw [hq, hC' r hr1 hr2]
+        have h1' := (hbnd r hr (htc.le.trans hr1) hr2).1
+        have := hQb r hr (htc.le.trans hr1) hr2
+        have : (-k) ^ 2 * gP r ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (by linarith)
+        linarith)
+  have I4 : T.deltaIntegral (quadIntegrand T P Q u u') e b ≤ (b - e) * 0 :=
+    deltaIntegral_le_mul heT hbT heb (hfi.mono_set (Ico_subset_Ico_left
+      ((h1.trans htc.le).trans hce.le)))
+      (fun r hr hr1 _ ↦ by
+        rw [hq, hD' r hr1, hD _ (hr1.trans (T.le_sigma r))]
+        simp)
+  have hac : a ≤ c := h1.trans htc.le
+  have hae : a ≤ e := hac.trans hce.le
+  have s1 := (deltaIntegral_add_adjacent_of_integrableOn hae heb
+    (hfi.mono_set (Ico_subset_Ico_right heb)) (hfi.mono_set (Ico_subset_Ico_left hae))).2
+  have s2 := (deltaIntegral_add_adjacent_of_integrableOn hac hce.le
+    (hfi.mono_set (Ico_subset_Ico_right (hce.le.trans heb)))
+    (hfi.mono_set (Ico_subset_Ico hac heb))).2
+  have s3 := (deltaIntegral_add_adjacent_of_integrableOn h1 htc.le
+    (hfi.mono_set (Ico_subset_Ico_right (htc.le.trans (hce.le.trans heb))))
+    (hfi.mono_set (Ico_subset_Ico h1 (hce.le.trans heb)))).2
+  have hFle : quadFunctionalM T P Q a b u u' < 0 := by
+    rw [quadFunctionalM, ← s1, ← s2, ← s3]
+    have hprod : (c - t₀) * (e - t₀) * M < ν / 2 := by
+      have hct : c - t₀ < δ' := by linarith
+      have het : e - t₀ < δ' := by linarith
+      have h3 : (c - t₀) * (e - t₀) < δ' * δ' :=
+        mul_lt_mul'' hct het (by linarith) (by linarith)
+      have h4 : δ' * δ' * M ≤ 1 * (ν / (2 * M)) * M :=
+        mul_le_mul_of_nonneg_right (mul_le_mul hδ'1 hδ'ν hδ'pos.le zero_le_one) hMpos.le
+      have h5 : 1 * (ν / (2 * M)) * M = ν / 2 := by field_simp
+      have h6 : (c - t₀) * (e - t₀) * M < δ' * δ' * M := mul_lt_mul_of_pos_right h3 hMpos
+      linarith
+    have hct0 : 0 < c - t₀ := by linarith
+    nlinarith
+  linarith [(hF u u' hadm).1]
 
 /-- **Theorem 5.57**, second half: `ℱ > 0` implies disconjugacy. -/
 theorem isDisconjugateM_of_isPosDefFunctional (hyp : SAHyp T P Q) {a b : ℝ} (ha : a ∈ T)
@@ -445,6 +663,12 @@ theorem isDisconjugateM_of_isPosDefFunctional (hyp : SAHyp T P Q) {a b : ℝ} (h
       (hU₁.mul ((isUnit_nonsing_inv_iff).mpr hU₂)).mul
         ((isUnit_nonsing_inv_iff).mpr (hyp.isUnit_P t₀ ht₀))
     exact hw (eq_zero_of_isUnit_mul_eq_zero hDu hz)
+
+/-- **Theorem 5.57** (Jacobi's condition). `ℱ > 0` iff (5.17) is disconjugate on `[a, b]`. -/
+theorem jacobi (hyp : SAHyp T P Q) {a b : ℝ} (ha : a ∈ T) (hb : b ∈ T.kappa) (hab : a < b) :
+    IsPosDefFunctional T P Q a b ↔ IsDisconjugateM T P Q a b :=
+  ⟨isDisconjugateM_of_isPosDefFunctional hyp ha hb hab,
+    isPosDefFunctional_of_isDisconjugateM hyp ha hb hab⟩
 
 end Necessity
 
