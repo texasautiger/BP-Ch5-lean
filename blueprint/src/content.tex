@@ -458,3 +458,130 @@ on $\T^{\kappa^2}$.
 \leanok
 Product rule and $(P u^\ddelta)^\ddelta = -Q u^\sigma$.
 \end{proof}
+
+\begin{definition}[Definition 5.52, quadratic functional]
+\label{def:5_52}
+\lean{BPCh5.IsPiecewiseC1rdM, BPCh5.IsAdmissibleM, BPCh5.quadIntegrand, BPCh5.quadFunctionalM,
+  BPCh5.IsPosDefFunctional}
+\leanok
+\uses{def:5_38}
+For $u \in \mathrm{C}^1_{\mathrm{prd}}$ with $u(a) = u(b) = 0$,
+$\mathcal{F}(u) = \int_a^b \{(u^\ddelta)^* P u^\ddelta - (u^\sigma)^* Q u^\sigma\}(t)\,\Delta t$.
+$\mathcal{F}$ is positive definite if $\mathcal{F}(u) > 0$ for every such $u \neq 0$.
+\end{definition}
+
+\begin{theorem}[Picone's identity, integrated]
+\label{thm:picone_integral}
+\lean{BPCh5.picone_integral, BPCh5.picone_rem_zero, BPCh5.picone_piece}
+\uses{thm:5_51, def:5_52}
+If $X$ is prepared and invertible on $[c, e]$, $W(X, Y) = I$ and $u \in \mathrm{C}^1_{\mathrm{prd}}([c, e])$,
+then $\mathcal{F}_c^e(u) = G(e) - G(c) + \int_c^e z^* D z\,\Delta t$. If moreover $D \geq 0$ and
+$z^* D z = 0$ a.e.\ for $\alpha = 0$, then $X^{-1} u$ is constant on $[c, e]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Integrate Picone's identity on each smooth piece and telescope.
+\end{proof}
+
+\begin{lemma}[Lemma 5.53]
+\label{lem:5_53_int}
+\lean{BPCh5.deltaIntegral_quad_solution}
+\uses{lem:5_53}
+For a solution $x$, $\int_c^e \{(x^\ddelta)^* P x^\ddelta - (x^\sigma)^* Q x^\sigma\}\,\Delta t
+= x^* P x^\ddelta\,|_c^e$.
+\end{lemma}
+\begin{proof}
+\leanok
+Fundamental theorem of calculus.
+\end{proof}
+
+\begin{definition}[Definition 5.54]
+\label{def:5_54}
+\lean{BPCh5.HasNoFocalPoints}
+\leanok
+\uses{def:5_43}
+$X$ has no focal points in $(a, b]$ if $X$ is invertible on $(a, b]$ and
+$D = X (X^\sigma)^{-1} P^{-1} \geq 0$ on $[a, b)$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.55]
+\label{thm:5_55}
+\lean{BPCh5.isPosDefFunctional_of_noFocalPoints, BPCh5.mul_conjTranspose_sub_eq_one,
+  BPCh5.piconeG_neg_quasi, BPCh5.jump_identity}
+\uses{thm:picone_integral, def:5_54}
+If $X, Y$ are normalized conjoined bases and $X$ has no focal points in $(a, b]$, then
+$\mathcal{F} > 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Right-scattered $a$: split off $[a, \sigma(a))$ and use
+$P\mu^{-1} - Q\mu - (P X^\ddelta X^{-1})^\sigma = \mu^{-1} P X (X^\sigma)^{-1}$. Right-dense $a$:
+Picone's identity on $[c, b]$ with $\alpha = -(P X^\ddelta)^* u(c)$ and $c \to a^+$.
+\end{proof}
+
+\begin{definition}[Definition 5.56]
+\label{def:5_56}
+\lean{BPCh5.IsDisconjugateM}
+\leanok
+\uses{def:5_39}
+(5.17) is disconjugate on $[a, b]$ if the principal solution $X$ at $a$ is invertible on
+$(a, b]$ and $X (X^\sigma)^{-1} P^{-1} > 0$ on $(a, b)$.
+\end{definition}
+
+\begin{lemma}[Legendre's condition]
+\label{lem:legendre}
+\lean{BPCh5.IsPosDefFunctional.posDef_P, BPCh5.exists_re_quad_neg}
+\uses{def:5_52}
+If $\mathcal{F} > 0$, then $P(t_0) > 0$ at every right-dense $t_0 \in [a, b)$.
+\end{lemma}
+\begin{proof}
+\leanok
+A tent test function supported in $[t_0, e]$ makes $\mathcal{F}$ negative.
+\end{proof}
+
+\begin{theorem}[Theorem 5.57, Jacobi's condition]
+\label{thm:5_57}
+\lean{BPCh5.jacobi, BPCh5.isPosDefFunctional_of_isDisconjugateM,
+  BPCh5.isDisconjugateM_of_isPosDefFunctional, BPCh5.isNormalizedConjoinedBases_principalSol,
+  BPCh5.exists_cutoff_zero, BPCh5.exists_cutoff_jump}
+\uses{thm:5_55, def:5_56, lem:legendre, lem:5_53_int}
+$\mathcal{F} > 0$ if and only if (5.17) is disconjugate on $[a, b]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Sufficiency: Theorem 5.55 with the principal and associated solutions. Necessity: cut-off test
+functions built from the principal solution, and Legendre's condition at right-dense points.
+\end{proof}
+
+\begin{definition}[Definition 5.58]
+\label{def:5_58}
+\lean{BPCh5.IsBasisAt}
+\leanok
+\uses{def:5_38}
+$X$ is a basis if $\operatorname{rank} \begin{pmatrix} X(a) \\ P(a) X^\ddelta(a) \end{pmatrix} = n$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.59, Sturm's separation theorem]
+\label{thm:5_59}
+\lean{BPCh5.isDisconjugateM_of_conjoinedBasis, BPCh5.IsBasisAt.isUnit_K}
+\uses{def:5_58, thm:5_55, thm:5_57}
+If some conjoined basis of (5.17) has no focal points in $(a, b]$, then (5.17) is disconjugate
+on $[a, b]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Construct $Y$ with $W(X, Y) = I$ from $K = X^* X + (P X^\ddelta)^* (P X^\ddelta)$ at $a$, then
+apply Theorems 5.55 and 5.57.
+\end{proof}
+
+\begin{theorem}[Theorem 5.60, Sturm's comparison theorem]
+\label{thm:5_60}
+\lean{BPCh5.sturm_comparison, BPCh5.IsPosDefFunctional.mono}
+\uses{thm:5_57}
+If $\tilde P \leq P$ and $\tilde Q \geq Q$ on $\T$ and $(\tilde P X^\ddelta)^\ddelta + \tilde Q X^\sigma = 0$
+is disconjugate on $[a, b]$, then so is (5.17).
+\end{theorem}
+\begin{proof}
+\leanok
+$\mathcal{F}(u) \geq \tilde{\mathcal{F}}(u)$; apply Jacobi's condition twice.
+\end{proof}
