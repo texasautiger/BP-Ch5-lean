@@ -138,6 +138,11 @@ BPCh5.RM
 BPCh5.IsRiccatiSol
 BPCh5.IsInMD.add_smul_quasi_mul_inv
 BPCh5.inv_mul_mul_inv_comm
+BPCh5.IsPrepared.hasMDerivAt_quasi_mul_inv
+BPCh5.IsPrepared.RM_eq_zero
 BPCh5.IsPrepared.isRiccatiSol
 BPCh5.exists_isPrepared_of_isRiccatiSol
 BPCh5.exists_isPrepared_posDef_iff
+BPCh5.picone
+BPCh5.picone_alg
+BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi

@@ -8,8 +8,8 @@ Each entry names the Lean declaration that carries the decision. These notes wil
 The scaffold was written from a text extract of the book in which many displayed formulas are
 lost or garbled; reconstructed formulas should be compared with the printed page.
 
-So far this covers Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.50. The rest of
-Section 5.3 (Picone's identity, Jacobi's condition, Sturmian theory, oscillation), Section 5.4
+So far this covers Sections 5.1 and 5.2 and Section 5.3 through Theorem 5.51 and Lemma 5.53. The
+rest of Section 5.3 (Jacobi's condition, Sturmian theory, oscillation), Section 5.4
 (asymptotic behavior) and Section 5.5 (higher order linear equations) will follow.
 
 ## Setting
@@ -148,3 +148,20 @@ Section 5.3 (Picone's identity, Jacobi's condition, Sturmian theory, oscillation
 
 26. **Theorem 5.50** (`BPCh5.exists_isPrepared_posDef_iff`) follows from (5.23)
     `P + μ P X^Δ X⁻¹ = P X^σ X⁻¹` (`BPCh5.IsInMD.add_smul_quasi_mul_inv`) and Lemma 5.48.
+
+## Section 5.3 (Theorem 5.51 and Lemma 5.53)
+
+27. **Theorem 5.51 (Picone's identity)** (`BPCh5.picone`). The book takes `α ∈ ℝⁿ`, `u : T → ℝⁿ`
+    and the term `2 α* X⁻¹ u`. Over `𝕂 = ℂ` this term must be `α* X⁻¹ u + u* (X⁻¹)* α` (twice the
+    real part), which is what we use; for real data the two agree. The identity holds for
+    `n × m`-matrix-valued `u` and `α`. It is stated at `t ∈ T^{κ²}` (the book says `T^κ`), since
+    `Z^Δ` needs `(P X^Δ)^Δ`, and it only uses that `X` is prepared, `Y ∈ 𝔻`, `W(X, Y)(t) = I`
+    and `X(t)`, `X(σ(t))` are invertible (the book assumes normalized conjoined bases with `X`
+    invertible on `T^κ`). The proof is organized around `D = (P + μZ)⁻¹` (by (5.23)) and the
+    identity `P u^Δ - Z u = (P + μZ) u^Δ - Z u^σ` (`BPCh5.picone_alg`), instead of the book's
+    term-by-term computation.
+
+28. **Lemma 5.53** is formalized in pointwise form,
+    `(u* P u^Δ)^Δ = (u^Δ)* P u^Δ - (u^σ)* Q u^σ` on `T^{κ²}`
+    (`BPCh5.IsSASolution.hasMDerivAt_conjTranspose_mul_quasi`). The integral form will come with
+    the quadratic functional (Definition 5.52).
