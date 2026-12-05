@@ -1244,3 +1244,73 @@ For solutions of regressive (5.85), $W^\Delta = -\left(\sum_{i=1}^n (-\mu)^{i-1}
 Theorem~\ref{thm:5_109} with the $q_k$ of Theorem~\ref{thm:5_99}.
 \end{proof}
 
+\begin{theorem}[Theorem 5.95]
+\label{thm:5_95}
+\lean{BPCh5.derivCoeff, BPCh5.sum_derivCoeff, BPCh5.hasDeltaDerivAt_lOp,
+  BPCh5.regSum_derivCoeff, BPCh5.IsHRegressive.deriv}
+\leanok
+\uses{thm:5_91}
+If $p_i^\Delta \in C_{rd}$ and (5.85) is regressive, then $(Ly)^\Delta = 0$ is regressive.
+\end{theorem}
+\begin{proof}
+\leanok
+$(Ly)^\Delta = y^{\Delta^{n+1}} + \sum \hat p_i y^{\Delta^{n+1-i}}$ and
+$1 + \sum (-\mu)^i \hat p_i = 1 + \sum (-\mu)^i p_i$.
+\end{proof}
+
+\begin{definition}[Definition 5.114]
+\label{def:5_114}
+\lean{BPCh5.cauchyChain, BPCh5.isCauchyChain}
+\leanok
+\uses{cor:5_90}
+The Cauchy function $y(t, s)$ solves $Ly = 0$ with $y^{\Delta^i}(\sigma(s), s) = 0$, $i \le n-2$,
+and $y^{\Delta^{n-1}}(\sigma(s), s) = 1$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.116]
+\label{thm:5_116}
+\lean{BPCh5.lOp_sum, BPCh5.isHSolution_sum, BPCh5.det_updateRow_last, BPCh5.cauchyChain_eq}
+\leanok
+\uses{def:5_114, cor:5_111}
+For a fundamental system, $y(t, s) = W(\sigma(s), t) / W(\sigma(s))$.
+\end{theorem}
+\begin{proof}
+\leanok
+The right side is a linear combination of the $y_j$ with the initial values of the Cauchy
+function.
+\end{proof}
+
+\begin{theorem}[Theorem 5.119, Variation of Constants]
+\label{thm:5_119}
+\lean{BPCh5.IsHSolutionF, BPCh5.deltaIntegral_apply, BPCh5.IsVSolution.isHSolutionF,
+  BPCh5.IsHSolutionF.isVSolution, BPCh5.variationOfConstants_higher, BPCh5.IsHSolutionF.eq_of_eq}
+\leanok
+\uses{def:5_114}
+The solution of $Ly = f(t)$, $y^{\Delta^i}(t_0) = 0$, is
+$y(t) = \int_{t_0}^t y(t, s) f(s) \Delta s$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem 5.24 for the system with forcing $(0, \dots, 0, f)$.
+\end{proof}
+
+\begin{definition}[Definition 5.121]
+\label{def:5_121}
+\lean{BPCh5.HasGZ, BPCh5.isLeftScattered_of_gz}
+\leanok
+$y$ has a generalized zero of order at least $k$ at $t$ if (5.93) or (5.94) holds; in the case
+(5.94), $t$ is left-scattered.
+\end{definition}
+
+\begin{lemma}[Lemma 5.122, Exercise 5.123]
+\label{lem:5_122}
+\lean{BPCh5.chain_rho, BPCh5.gz_rho_iff}
+\leanok
+\uses{def:5_121}
+(5.94) holds iff (5.95) holds.
+\end{lemma}
+\begin{proof}
+\leanok
+$y^{\Delta^{k-1}}(\rho(t)) = (-1)^{k-1} y(\rho(t)) / \mu(\rho(t))^{k-1}$.
+\end{proof}
+
