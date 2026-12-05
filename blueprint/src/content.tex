@@ -318,6 +318,38 @@ $P_n = 0$ by the Cayley--Hamilton theorem. With $A P_i = P_{i+1} + \lambda_{i+1}
 $X = \sum r_{i+1} P_i$ satisfies $X^\ddelta = AX$ and $X(t_0) = I$.
 \end{proof}
 
+\begin{lemma}[Putzer's algorithm for $2 \times 2$ matrices]
+\label{lem:5_35_two}
+\lean{BPCh5.mExp_of_distinct, BPCh5.putzerF, BPCh5.isRdContinuous_inv_one_add,
+  BPCh5.mExp_of_double, BPCh5.eq_sum_of_isVSolution, BPCh5.isMRegressive_of_det,
+  BPCh5.one_add_mu_mul_ne_zero_of_nonneg, BPCh5.one_add_mu_mul_I_ne_zero, BPCh5.eq_sum_eigen,
+  BPCh5.isRegressive_const_of_nonneg}
+\leanok
+\uses{thm:5_30, thm:5_35}
+If $(A - \lambda_1 I)(A - \lambda_2 I) = 0$ with $\lambda_1 \ne \lambda_2$, then
+$e_A = e_{\lambda_1} I + \frac{e_{\lambda_2} - e_{\lambda_1}}{\lambda_2 - \lambda_1}(A - \lambda_1 I)$.
+If $(A - \lambda I)^2 = 0$, then $e_A = e_\lambda (I + f (A - \lambda I))$ with
+$f(t) = \int_{t_0}^t \frac{\Delta s}{1 + \lambda \mu(s)}$. If $n$ eigenvectors are linearly
+independent, every solution of $x^\ddelta = A x$ is $\sum_k c_k e_{\lambda_k}(t, t_0) \xi_k$.
+\end{lemma}
+
+\begin{example}[Examples 5.31, 5.33, 5.36, Exercises 5.34, 5.37]
+\label{ex:5_31}
+\lean{BPCh5.matEx531, BPCh5.isMRegressive_ex531, BPCh5.ex531, BPCh5.matEx534_i,
+  BPCh5.isMRegressive_ex534_i, BPCh5.ex534_i, BPCh5.matEx534_ii, BPCh5.isMRegressive_ex534_ii,
+  BPCh5.ex534_ii, BPCh5.matEx534_iii, BPCh5.isMRegressive_ex534_iii, BPCh5.ex534_iii,
+  BPCh5.matEx534_iv, BPCh5.isMRegressive_ex534_iv, BPCh5.ex534_iv, BPCh5.matEx533,
+  BPCh5.isMRegressive_ex533, BPCh5.isMRegressive_ex533_complex,
+  BPCh5.isVSolution_ex533_complex, BPCh5.ex533, BPCh5.matEx536, BPCh5.isMRegressive_ex536,
+  BPCh5.ex536, BPCh5.putzerF_reals, BPCh5.putzerF_integers, BPCh5.matEx537_i,
+  BPCh5.matEx537_ii, BPCh5.matEx537_iii, BPCh5.ex537_i, BPCh5.ex537_ii, BPCh5.ex537_iii}
+\leanok
+\uses{lem:5_35_two, thm:5_32}
+The general solutions of (5.12), (5.13) and the systems of Exercise 5.34, and $e_A$ for (5.16)
+and the matrices of Exercise 5.37. For (5.16), $f(t, t_0) = t - t_0$ on $\R$ and
+$(t - t_0)/4$ on $\mathbb{Z}$.
+\end{example}
+
 \chapter{Self-adjoint matrix equations (\S 5.3)}
 
 Throughout this chapter $P$ and $Q$ are rd-continuous Hermitian $n \times n$-matrix-valued
