@@ -314,3 +314,17 @@ BPCh5.HasGZ
 BPCh5.isLeftScattered_of_gz
 BPCh5.chain_rho
 BPCh5.gz_rho_iff
+BPCh5.chain_iterate_sigma_eq_zero
+BPCh5.IsGZList
+BPCh5.HasGZsOn
+BPCh5.pos_mul_of_not_hasGZ
+BPCh5.pos_mul_of_not_hasGZ_Ioo
+BPCh5.le_of_deriv_nonneg
+BPCh5.lt_of_deriv_pos
+BPCh5.HasGZ.mono
+BPCh5.HasGZ.deriv
+BPCh5.exists_gz_deriv_of_gz_one
+BPCh5.exists_gz_deriv_of_zero
+BPCh5.exists_gz_deriv_of_gz
+BPCh5.rolle_list
+BPCh5.rolle
