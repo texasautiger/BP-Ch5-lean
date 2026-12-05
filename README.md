@@ -34,16 +34,20 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Asymptotic/Dichotomy.lean` | §5.4 | Lemma 5.72, Theorem 5.73 (bounded solutions of perturbed systems), Remark 5.74 |
 | `BPCh5/Asymptotic/Levinson.lean` | §5.4 | Exercise 5.75, Theorem 5.76 (Levinson's perturbation lemma), Remarks 5.77, 5.78 |
 | `BPCh5/Asymptotic/Transform.lean` | §5.4 | Lemma 5.79, Theorems 5.80, 5.81, 5.83 (preliminary transformations; Hölder estimates) |
+| `BPCh5/Asymptotic/HartmanWintner.lean` | §5.4 | Theorem 5.83 with the explicit `Q` (product rule, (5.74), `Q → 0`) |
+| `BPCh5/Asymptotic/DichotomyExamples.lean` | §5.4 | Examples 5.85, 5.86 (sufficient conditions for the dichotomy condition) |
 | `BPCh5/Higher/Basic.lean` | §5.5 | Lemma 5.88, Definition 5.89, Corollary 5.90, Theorems 5.91, 5.97, 5.99 |
 | `BPCh5/Higher/Wronskian.lean` | §5.5 | Definitions 5.100, 5.104, Theorems 5.101, 5.103, 5.105, 5.108, 5.109, Corollaries 5.107, 5.110, 5.111 |
 | `BPCh5/Higher/Cauchy.lean` | §5.5 | Theorem 5.95, Definition 5.114 (Cauchy function), Theorems 5.116, 5.119 (variation of constants) |
 | `BPCh5/Higher/GeneralizedZeros.lean` | §5.5 | Definition 5.121, Lemma 5.122, Exercise 5.123 |
+| `BPCh5/Higher/Leading.lean` | §5.5 | Definition 5.94, Theorem 5.95 with a leading coefficient, Corollary 5.96 |
+| `BPCh5/Higher/Examples.lean` | §5.5 | Example 5.92, Exercise 5.93 (i)–(iii) |
+| `BPCh5/Higher/Exercises.lean` | §5.5 | Exercise 5.102, Example 5.115, Exercises 5.118 (i), 5.120 (i) |
 | `BPCh5/Higher/Rolle.lean` | §5.5 | Lemma 5.124 (one direction), Remark 5.126 (counting GZs), Theorem 5.127 (Rolle's theorem) |
 
-**Status:** Sections 5.1 through 5.4 are written in Lean and proved, except Examples 5.85–5.87
-and part of Theorem 5.83 (see notes 61 and 62); there is no `sorry`, and every theorem uses only
-the standard axioms. Section 5.5 is formalized through Rolle's Theorem 5.127, except the examples
-and exercises listed in note 68.
+**Status:** Chapter 5 is written in Lean and proved, except Example 5.87 and the §5.5 exercises
+listed in note 68 (unreadable in our copy of the text, or open-ended computations). There is no
+`sorry`, and every theorem uses only the standard axioms.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Build

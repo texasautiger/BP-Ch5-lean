@@ -416,15 +416,16 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     * `BPCh5.tendsto_holder_Ico` and `BPCh5.tendsto_holder_Ici` are the Hölder estimates
       (Theorem 6.13, from Mathlib) that give `q_ij → 0` under (5.70) with (5.71), resp. (5.72),
       for a general kernel `K(t, τ)` in place of `w_ji(t) / w_ji(σ(τ))`.
-    The product-rule computation showing that the explicit `q_ij` solve (5.74) is not formalized;
-    (5.74) is a hypothesis of the reduction theorem. In case (5.72) the book's estimate also uses
+    The product-rule computation showing that the explicit `q_ij` solve (5.74) is
+    `BPCh5.hasMDerivAt_qMat`, and the full theorem with the book's explicit `Q` is
+    `BPCh5.hartmanWintner` (note 77). In case (5.72) the book's estimate also uses
     a bound on `∫_t^∞ |w_ji(t) / w_ji(σ(τ))|^q Δτ` that is uniform in `t`; (5.72) only says each of
     these integrals is finite, so `tendsto_holder_Ici` assumes a uniform bound `C`.
 
-62. **Examples 5.85–5.87** are not formalized. Examples 5.85 and 5.86 give sufficient conditions
-    for the dichotomy condition (5.61) on `ℝ`, `ℤ`, and isolated time scales; Example 5.87 is a
-    worked q-difference computation whose asymptotic claims rely on Theorem 5.76 applied to
-    explicit scalar equations.
+62. **Examples 5.85 and 5.86** are formalized in a form that covers every time scale (note 76).
+    **Example 5.87** (a worked q-difference computation whose asymptotic claims rely on
+    Theorem 5.76 applied to explicit scalar equations) is not formalized; its formulas are also
+    badly garbled in our copy of the text.
 
 ## §5.5 Higher order linear dynamic equations
 
@@ -453,12 +454,11 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     Corollary 5.110 (`BPCh5.abel`) gives `W^Δ = -(∑_{i=1}^n (-μ)^{i-1} p_i) W`; the exponent is
     regressive because `1 + μ` times it is (5.87).
 
-68. **Not formalized in §5.5:** Example 5.92; Exercises 5.93, 5.102, 5.106, 5.112, 5.113, 5.117
-    (proved as Theorem 5.116), 5.118, 5.120, 5.125; Definition 5.94 (equations with a leading
-    coefficient `p₀`) and Corollary 5.96; Example 5.115; the formula in Lemma 5.124 and its
-    converse direction (the book states the lemma without proof, and its text is garbled in our
-    copy). Lemma 5.124's forward direction, Remark 5.126 and Rolle's Theorem 5.127 are formalized;
-    see note 72.
+68. **Not formalized in §5.5:** Exercise 5.93 (iv), Exercise 5.106 and Exercise 5.113 (their
+    formulas are unreadable in our copy of the text); Exercise 5.112 and parts (ii) of
+    Exercises 5.118 and 5.120 (open-ended computations: solve Abel's equation on `ℝ` and `ℤ`, and
+    find explicit solutions of `y^{ΔΔΔ} - y^Δ = 0` and `= 2`); the formula in Lemma 5.124 and its
+    converse direction (note 75). Everything else in §5.5 is formalized; see notes 72–75.
 
 69. **Theorem 5.95** (`BPCh5.IsHRegressive.deriv`) is stated for the monic equation (5.85). The
     coefficients of `(L y)^Δ` are `â_k = a_k^Δ + a_{k-1}^σ` (`BPCh5.derivCoeff`), and the
@@ -495,3 +495,40 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
       `y(σ^{m-2}(t)) = 0` from Lemma 5.124 (`BPCh5.chain_iterate_sigma_eq_zero`). For `m = 1`,
       steps (iii) and (iv) give a GZ of `y^Δ` in `[t, s)` (`BPCh5.exists_gz_deriv_of_gz_one`);
       the book's condition `r < ρ(s)` is not needed.
+
+73. **Definition 5.94** (`BPCh5.IsPRegressive`) requires the leading coefficient `p₀ ≠ 0` on all of
+    `T` (the book says `T^κ`), so that the leading coefficient `p₀^σ` of `(L y)^Δ` is nonzero on
+    `T` as well. Theorem 5.95 is proved for equations with a leading coefficient
+    (`BPCh5.IsPRegressive.deriv`); the book's proof only treats `p₀ = 1`. The key identity is
+    `∑_{k=0}^{n+1} (-μ)^{n+1-k} ĉ_k = ∑_{j=0}^n (-μ)^{n-j} c_j` (`BPCh5.pSum_derivCoeff`).
+    Corollary 5.96 (`BPCh5.isPRegressive_iterate`) only needs `u_i ≠ 0` on `T`; multiplying an
+    equation by a nonvanishing function does not change regressivity, whatever its regularity.
+
+74. **Exercises with explicit answers.** Exercise 5.93: (i) `y^{ΔΔ} = y` is not regressive on `ℤ`
+    (`1 + (-1)^2 (-1) = 0`); (ii) `y^{ΔΔ} = y^σ` is regressive on every time scale (the
+    expression in (5.87) equals `1`); (iii) on `2^ℕ₀`, `∑_{k=0}^n t^k y^{Δ^{n-k}} = 0` is
+    regressive iff `n` is even (at `t = 1`, (5.87) is `∑_{i=0}^n (-1)^i`). Exercise 5.102 (i) is
+    proved for any number `m` of exponentials, `W = ∏ e_{λ_k} ∏_{i<j} (λ_j - λ_i)`; (ii)
+    `W(h₀, …, h_{m-1}) = 1`. Example 5.115 and Exercise 5.120 (i) are proved for every order.
+    These use complex-valued functions, like `e_λ` and `h_k` in TimeScales and BPCh3.
+
+75. **Lemma 5.124.** Only the forward direction is formalized
+    (`BPCh5.chain_iterate_sigma_eq_zero`). The converse as we read it ("`y(σ^i(t)) = 0` for
+    `0 ≤ i ≤ j` implies `y^{Δ^i}(t) = 0`") is false at right-dense points: on `ℝ`, `y(t) = 0`
+    does not give `y'(t) = 0`. The statement is garbled in our copy of the text, so the book may
+    have an extra hypothesis there.
+
+76. **Examples 5.85 and 5.86.** `BPCh5.levinsonDichotomy_of_sep` proves that the separation
+    condition (5.75), with `f_k = ξ_μ(λ_k)` the cylinder transformation, implies the dichotomy
+    condition (5.61) on every time scale. This covers `ℝ` (`f_k = λ_k`), `ℤ` (`f_k = log(1 + λ_k)`)
+    and isolated time scales (`f_k = log(1 + μ λ_k) / μ`) at once. The separation constant may
+    depend on the pair `(i, j)`. The key facts are `|e_p(t, s)| = exp ∫_s^t Re ξ_μ(p)`
+    (`BPCh5.norm_deltaExp`) and `Re ξ_μ(p ⊖ q) = Re ξ_μ(p) - Re ξ_μ(q)`. Condition (5.76) is
+    proved on `ℤ` (`BPCh5.exists_levinsonDichotomy_integers_of_tendsto`); since (5.76) is a
+    statement about limits, it gives (5.61) only from some `t₁ ≥ t₀` on. We do not formalize
+    (5.76) on general isolated time scales: there the separation `(log|a_i| - log|a_j|) / μ` can
+    tend to `0` if `μ` is unbounded, so an extra bound on `μ` would be needed.
+
+77. **Theorem 5.83 in full** (`BPCh5.hartmanWintner`). The pairs satisfying (5.71) are given by a
+    predicate `A`. For pairs satisfying (5.72), we assume that `g_ij` is integrable on `[t₀, ∞)`, so
+    that `q_ij(t) = -w_ji(t) ∫_t^∞ g_ij` is defined. We also keep the uniform bound of note 61.
