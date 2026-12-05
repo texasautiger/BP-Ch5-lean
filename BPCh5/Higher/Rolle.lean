@@ -21,7 +21,8 @@ such a list with all `t_i ∈ [a, b]`, all `k_i ≤ n`, and `k₁ + ⋯ + k_r �
 ## Main statements
 
 * `BPCh5.HasGZ.deriv`: step (i) of the proof of Theorem 5.127.
-* `BPCh5.chain_iterate_sigma_eq_zero`: the direction of Lemma 5.124 that the proof uses.
+* `BPCh5.chain_iterate_sigma_eq_zero`: the direction of Lemma 5.124 that the proof uses (the full
+  lemma is in `BPCh5/Higher/RolleLemma.lean`).
 * `BPCh5.pos_mul_of_not_hasGZ`: `y^Δ` has constant sign on an interval without GZs of `y^Δ`.
 * `BPCh5.exists_gz_deriv_of_gz_one`, `BPCh5.exists_gz_deriv_of_zero`,
   `BPCh5.exists_gz_deriv_of_gz`: step (ii) (through steps (iii) and (iv)).

@@ -511,11 +511,8 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     `W(h₀, …, h_{m-1}) = 1`. Example 5.115 and Exercise 5.120 (i) are proved for every order.
     These use complex-valued functions, like `e_λ` and `h_k` in TimeScales and BPCh3.
 
-75. **Lemma 5.124.** Only the forward direction is formalized
-    (`BPCh5.chain_iterate_sigma_eq_zero`). The converse as we read it ("`y(σ^i(t)) = 0` for
-    `0 ≤ i ≤ j` implies `y^{Δ^i}(t) = 0`") is false at right-dense points: on `ℝ`, `y(t) = 0`
-    does not give `y'(t) = 0`. The statement is garbled in our copy of the text, so the book may
-    have an extra hypothesis there.
+75. **Lemma 5.124.** The forward direction used by Rolle's theorem is
+    `BPCh5.chain_iterate_sigma_eq_zero`. The full lemma is note 84.
 
 76. **Examples 5.85 and 5.86.** `BPCh5.levinsonDichotomy_of_sep` proves that the separation
     condition (5.75), with `f_k = ξ_μ(λ_k)` the cylinder transformation, implies the dichotomy
@@ -597,7 +594,17 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
       `sin₂ = Im e_{2i}(·, t₀)`. In Example 5.31 and Exercise 5.34 the solutions are complex,
       which covers the real ones.
     * *Example 5.36* on `ℝ` and `ℤ`: `f(t, t₀) = t - t₀` (`BPCh5.putzerF_reals`) and
-      `f(t, t₀) = (t - t₀)/4` (`BPCh5.putzerF_integers`). For Exercise 5.37 we give `e_A` on any
-      time scale. The cases `ℝ` and `ℤ` follow by substituting `e_λ(t, t₀) = exp(λ(t - t₀))`
-      (`TimeScale.reals_deltaExp_const`) and `(1 + λ)^{t - t₀}`
-      (`TimeScale.integers_deltaExp_const`).
+      `f(t, t₀) = (t - t₀)/4` (`BPCh5.putzerF_integers`). Exercise 5.37 is proved on any time scale
+      and then on `ℝ` (`e_λ(t, t₀) = exp(λ(t - t₀))`) and `ℤ` (`e_λ(t, t₀) = (1 + λ)^{t - t₀}`,
+      `f(t, t₀) = (t - t₀)/(1 + λ)`), for example `BPCh5.ex537_ii_integers`; so is (5.16)
+      (`BPCh5.ex536_reals`, `BPCh5.ex536_integers`).
+
+84. **Lemma 5.124** (`BPCh5/Higher/RolleLemma.lean`). The second condition is garbled in our copy.
+    An earlier reading ("`y(σ^i(t)) = 0` for `i ≤ j`") makes the converse false at right-dense
+    points. We read it as the anti-diagonal `y^{Δ^{j-i}}(σ^i(t)) = 0` for `0 ≤ i ≤ j`, which fits
+    the product formula the book states "in this case". With this reading both directions hold at
+    every point of `T` (`BPCh5.chain_eq_zero_iff_antidiag`), and so does the product formula
+    `y^{Δ^{j+1-l}}(σ^l(t)) = ∏_{i<l} μ(σ^i(t)) y^{Δ^{j+1}}(t)`
+    (`BPCh5.chain_iterate_sigma_eq_prod`).
+    We state it for `t ∈ T` rather than `T^{κ^j}`. At the maximum of `T`, `σ(t) = t` and `μ(t) = 0`,
+    and `f(σ(t)) = f(t) + μ(t) f^Δ(t)` still holds (`BPCh5.chain_sigma_eq`).
