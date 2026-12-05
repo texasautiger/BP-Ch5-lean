@@ -455,9 +455,10 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
 
 68. **Not formalized in §5.5:** Example 5.92; Exercises 5.93, 5.102, 5.106, 5.112, 5.113, 5.117
     (proved as Theorem 5.116), 5.118, 5.120, 5.125; Definition 5.94 (equations with a leading
-    coefficient `p₀`) and Corollary 5.96; Example 5.115; Lemma 5.124, Remark 5.126 and Rolle's
-    Theorem 5.127. The book states Lemma 5.124 without proof, and its text is garbled in our
-    copy. Rolle's theorem relies on the informal multiplicity count of Remark 5.126.
+    coefficient `p₀`) and Corollary 5.96; Example 5.115; the formula in Lemma 5.124 and its
+    converse direction (the book states the lemma without proof, and its text is garbled in our
+    copy). Lemma 5.124's forward direction, Remark 5.126 and Rolle's Theorem 5.127 are formalized;
+    see note 72.
 
 69. **Theorem 5.95** (`BPCh5.IsHRegressive.deriv`) is stated for the monic equation (5.85). The
     coefficients of `(L y)^Δ` are `â_k = a_k^Δ + a_{k-1}^σ` (`BPCh5.derivCoeff`), and the
@@ -475,3 +476,22 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     Exercise 5.123 together are `BPCh5.gz_rho_iff`; the case `ρ(t) = t` is handled separately (both
     conditions then fail, except when `k = 1`, where they coincide).
 
+72. **Rolle's theorem** (`BPCh5.rolle`).
+    * *Counting.* Remark 5.126 is made precise as a list `[(t₁, k₁), …, (t_r, k_r)]` with GZs of
+      order at least `k_i ≥ 1` at `t_i ∈ T` and `σ^{k_i - 1}(t_i) < t_{i+1}`
+      (`BPCh5.IsGZList`); `y` has at least `N` GZs on `[a, b]` if such a list with points in
+      `[a, b]` has `k₁ + ⋯ + k_r ≥ N` (`BPCh5.HasGZsOn`). The orders are bounded by the number `n`
+      of derivatives available, and `T` is any time scale containing the points (the book takes
+      `T = [a, b]`).
+    * *Hypotheses.* We assume `y` is twice `Δ`-differentiable (`n ≥ 2`), so that `y^Δ` is
+      continuous. The book's proof uses that `y^Δ` has constant sign on an interval without GZs
+      of `y^Δ` (`BPCh5.pos_mul_of_not_hasGZ`, proved by the induction principle), which needs this.
+    * *A gap in step (ii).* The book reduces step (ii) to steps (iii) and (iv) on `[r, s)` with
+      `r = σ^{m-1}(t)`. When `σ^{m-2}(t)` is right-dense, `r = σ^{m-2}(t)`, so a GZ of `y^Δ` found
+      at `r` would repeat the order `m - 1` GZ of `y^Δ` at `t` (for example, `T = ℝ`, `m = 2`:
+      the book's argument allows the zero of `y'` to be `t` itself). We prove instead that if
+      `y(L) = 0`, `σ(L) < s` and `y` has a GZ at `s`, then `y^Δ` has a GZ in the open interval
+      `(L, s)` (`BPCh5.exists_gz_deriv_of_zero`), applied with `L = σ^{m-2}(t)`; this uses only
+      `y(σ^{m-2}(t)) = 0` from Lemma 5.124 (`BPCh5.chain_iterate_sigma_eq_zero`). For `m = 1`,
+      steps (iii) and (iv) give a GZ of `y^Δ` in `[t, s)` (`BPCh5.exists_gz_deriv_of_gz_one`);
+      the book's condition `r < ρ(s)` is not needed.

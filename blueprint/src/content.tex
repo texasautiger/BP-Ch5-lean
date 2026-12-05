@@ -1314,3 +1314,66 @@ $y$ has a generalized zero of order at least $k$ at $t$ if (5.93) or (5.94) hold
 $y^{\Delta^{k-1}}(\rho(t)) = (-1)^{k-1} y(\rho(t)) / \mu(\rho(t))^{k-1}$.
 \end{proof}
 
+\begin{lemma}[Lemma 5.124, one direction]
+\label{lem:5_124}
+\lean{BPCh5.chain_iterate_sigma_eq_zero}
+\leanok
+If $y^{\Delta^i}(t) = 0$ for $i < k$, then $y^{\Delta^i}(\sigma^j(t)) = 0$ whenever $i + j < k$.
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on $j$ using $f(\sigma(\tau)) = f(\tau) + \mu(\tau) f^\Delta(\tau)$.
+\end{proof}
+
+\begin{definition}[Remark 5.126]
+\label{def:5_126}
+\lean{BPCh5.IsGZList, BPCh5.HasGZsOn}
+\leanok
+\uses{def:5_121}
+$y$ has at least $N$ GZs on $[a, b]$, counting multiplicities, if there are $t_1 < \dots < t_r$ in
+$[a, b]$ and $k_i \ge 1$ with a GZ of order at least $k_i$ at $t_i$,
+$\sigma^{k_i - 1}(t_i) < t_{i+1}$, and $k_1 + \dots + k_r \ge N$.
+\end{definition}
+
+\begin{lemma}[Sign constancy]
+\label{lem:5_127_sign}
+\lean{BPCh5.pos_mul_of_not_hasGZ, BPCh5.pos_mul_of_not_hasGZ_Ioo, BPCh5.le_of_deriv_nonneg,
+  BPCh5.lt_of_deriv_pos}
+\leanok
+\uses{def:5_121}
+A continuous $w$ with no GZ in $[b, s)$ has the sign of $w(b)$ there. If $f^\Delta \ge 0$
+(resp.\ $> 0$) on $[r, x)$ then $f(r) \le f(x)$ (resp.\ $<$).
+\end{lemma}
+\begin{proof}
+\leanok
+Induction principle; $\Delta$-integral and the derivative at a right-dense point.
+\end{proof}
+
+\begin{lemma}[Steps (i)--(iv) of the proof of Theorem 5.127]
+\label{lem:5_127_steps}
+\lean{BPCh5.HasGZ.mono, BPCh5.HasGZ.deriv, BPCh5.exists_gz_deriv_of_gz_one,
+  BPCh5.exists_gz_deriv_of_zero, BPCh5.exists_gz_deriv_of_gz}
+\leanok
+\uses{lem:5_124, lem:5_127_sign}
+(i) A GZ of $y$ of order at least $m$ at $t$ is a GZ of $y^\Delta$ of order at least $m - 1$.
+(ii) If moreover $y$ has a GZ at $s$ with $\sigma^{m-1}(t) < s$, then $y^\Delta$ has a GZ in
+$[t, s)$ if $m = 1$ and in $(\sigma^{m-2}(t), s)$ if $m \ge 2$.
+\end{lemma}
+\begin{proof}
+\leanok
+Steps (iii) and (iv); for $m \ge 2$ only $y(\sigma^{m-2}(t)) = 0$ is used (note 72).
+\end{proof}
+
+\begin{theorem}[Theorem 5.127, Rolle's Theorem]
+\label{thm:5_127}
+\lean{BPCh5.rolle_list, BPCh5.rolle}
+\leanok
+\uses{def:5_126, lem:5_127_steps}
+If $y$ has at least $N$ GZs on $[a, b]$, counting multiplicities, then $y^\Delta$ has at least
+$N - 1$ GZs on $[a, b]$, counting multiplicities.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on the list of GZs.
+\end{proof}
+
