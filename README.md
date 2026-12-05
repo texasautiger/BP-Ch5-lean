@@ -19,7 +19,10 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Matrix/Systems.lean` | §5.1 | Theorem 5.8 (existence and uniqueness), the matrix equation (5.3) |
 | `BPCh5/Matrix/Exponential.lean` | §5.1 | Definition 5.18, Theorems 5.21, 5.23–5.25, 5.27, Corollary 5.26, Exercise 5.22 |
 | `BPCh5/Matrix/Liouville.lean` | §5.1 | Theorem 5.28 (Liouville's formula) |
+| `BPCh5/Matrix/LiouvilleN.lean` | §5.1 | Exercise 5.29 (Liouville's formula for `n × n` matrices) |
+| `BPCh5/Matrix/RegressiveExamples.lean` | §5.1 | Exercise 5.7 (`n × n`), Examples 5.9, 5.19, Exercise 5.20 |
 | `BPCh5/ConstantCoeff.lean` | §5.2 | Theorems 5.30, 5.32, 5.35 (Putzer algorithm) |
+| `BPCh5/ConstantCoeffExamples.lean` | §5.2 | Examples 5.31, 5.33, 5.36, Exercises 5.34, 5.37 |
 | `BPCh5/SelfAdjoint/Basic.lean` | §5.3 | Definitions 5.38, 5.39, the system (5.18), existence and uniqueness |
 | `BPCh5/SelfAdjoint/Wronskian.lean` | §5.3 | Definitions 5.40, 5.43, Theorems 5.41, 5.44, Corollary 5.42, Exercise 5.45, Lemmas 5.47, 5.48 |
 | `BPCh5/SelfAdjoint/Riccati.lean` | §5.3 | Theorems 5.49, 5.50 (Riccati equation) |
