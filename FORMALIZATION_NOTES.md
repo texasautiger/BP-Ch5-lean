@@ -453,7 +453,25 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     Corollary 5.110 (`BPCh5.abel`) gives `W^Δ = -(∑_{i=1}^n (-μ)^{i-1} p_i) W`; the exponent is
     regressive because `1 + μ` times it is (5.87).
 
-68. **Not yet formalized in §5.5:** Example 5.92, Exercises 5.93, 5.102, 5.106, 5.112, 5.113,
-    Definition 5.94, Theorem 5.95 and Corollary 5.96, and Definition 5.114 onward (Cauchy function,
-    variation of constants, generalized zeros, Rolle's theorem).
+68. **Not formalized in §5.5:** Example 5.92; Exercises 5.93, 5.102, 5.106, 5.112, 5.113, 5.117
+    (proved as Theorem 5.116), 5.118, 5.120, 5.125; Definition 5.94 (equations with a leading
+    coefficient `p₀`) and Corollary 5.96; Example 5.115; Lemma 5.124, Remark 5.126 and Rolle's
+    Theorem 5.127. The book states Lemma 5.124 without proof, and its text is garbled in our
+    copy. Rolle's theorem relies on the informal multiplicity count of Remark 5.126.
+
+69. **Theorem 5.95** (`BPCh5.IsHRegressive.deriv`) is stated for the monic equation (5.85). The
+    coefficients of `(L y)^Δ` are `â_k = a_k^Δ + a_{k-1}^σ` (`BPCh5.derivCoeff`), and the
+    computation `1 + ∑ (-μ)^k â_k = 1 + ∑ (-μ)^k a_k` is `BPCh5.regSum_derivCoeff`.
+
+70. **Cauchy function.** `BPCh5.cauchyChain` defines `y(t, s)` (with its `t`-derivatives) as the
+    last column of `e_A(t, σ(s))`, so it exists for every `s ∈ T` without choice.
+    Theorem 5.116 (`BPCh5.cauchyChain_eq`) is proved for every derivative order: the formula is a
+    linear combination of the `y_j` with the right initial values at `σ(s)`.
+    Theorem 5.119 (`BPCh5.variationOfConstants_higher`) is derived from the variation of constants
+    formula for systems (Theorem 5.24) with forcing `(0, …, 0, f)`, rather than by
+    differentiating under the integral.
+
+71. **Generalized zeros** (`BPCh5.HasGZ`) are for real-valued functions. Lemma 5.122 and
+    Exercise 5.123 together are `BPCh5.gz_rho_iff`; the case `ρ(t) = t` is handled separately (both
+    conditions then fail, except when `k = 1`, where they coincide).
 

@@ -36,11 +36,13 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Asymptotic/Transform.lean` | §5.4 | Lemma 5.79, Theorems 5.80, 5.81, 5.83 (preliminary transformations; Hölder estimates) |
 | `BPCh5/Higher/Basic.lean` | §5.5 | Lemma 5.88, Definition 5.89, Corollary 5.90, Theorems 5.91, 5.97, 5.99 |
 | `BPCh5/Higher/Wronskian.lean` | §5.5 | Definitions 5.100, 5.104, Theorems 5.101, 5.103, 5.105, 5.108, 5.109, Corollaries 5.107, 5.110, 5.111 |
+| `BPCh5/Higher/Cauchy.lean` | §5.5 | Theorem 5.95, Definition 5.114 (Cauchy function), Theorems 5.116, 5.119 (variation of constants) |
+| `BPCh5/Higher/GeneralizedZeros.lean` | §5.5 | Definition 5.121, Lemma 5.122, Exercise 5.123 |
 
 **Status:** Sections 5.1 through 5.4 are written in Lean and proved, except Examples 5.85–5.87
 and part of Theorem 5.83 (see notes 61 and 62); there is no `sorry`, and every theorem uses only
-the standard axioms. Section 5.5 is formalized through Corollary 5.111 (see note 68); the rest
-is in progress.
+the standard axioms. Section 5.5 is formalized through Exercise 5.123; Rolle's theorem and the
+examples and exercises listed in note 68 are not formalized.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Build
