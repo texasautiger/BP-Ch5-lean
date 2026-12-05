@@ -100,6 +100,16 @@ BPCh5.IsMRegressive.liouvilleCoeff
 BPCh5.liouville_n
 BPCh5.liouville_n_complex
 BPCh5.liouvilleCoeff_fin_two
+BPCh5.isMRegressive_iff_liouvilleCoeff
+BPCh5.isMRegressive_reals_iff
+BPCh5.isRdContinuous_integers
+BPCh5.isMRegressive_integers_iff
+BPCh5.mExp_integers_const
+BPCh5.qProdMat
+BPCh5.mExp_qNumbers_const
+BPCh5.entryCLM
+BPCh5.hasDerivAt_exp_entry
+BPCh5.mExp_reals_const
 BPCh5.isRegressive_of_eigen
 BPCh5.eigen_isVSolution
 BPCh5.IsVSolution.re

@@ -44,8 +44,8 @@ behavior) and Section 5.5 (higher order linear equations) will follow.
    polynomials in the entries of `A`), and derive the formulas from the product rule and
    uniqueness of the `Δ`-derivative, so they are stated at points of `T^κ`.
 
-6. **Exercise 5.7** is formalized for `2 × 2` matrices (`BPCh5.isMRegressive_fin_two_iff`).
-   The `3 × 3` and `4 × 4` cases are not formalized.
+6. **Exercise 5.7** is formalized for `2 × 2` matrices (`BPCh5.isMRegressive_fin_two_iff`) and
+   for `n × n` matrices (`BPCh5.isMRegressive_iff_liouvilleCoeff`, note 82).
 
 7. **`A ⊖ B` (Exercise 5.15).** `A ⊖ B = (A - B)(I + μB)⁻¹` needs `I + μ(t) B(t)` invertible
    (`BPCh5.mCircleSub_eq`); this holds on `T^κ` for regressive `B` and wherever `μ(t) = 0`.
@@ -94,8 +94,8 @@ behavior) and Section 5.5 (higher order linear equations) will follow.
     initial value problem (5.15) for `r` has a solution (`BPCh5.exists_putzer_r`): its
     coefficient matrix is lower triangular, so it is regressive when the `lᵢ` are.
 
-16. **Not formalized.** Examples 5.9, 5.19, 5.31, 5.33, 5.36 and Exercises 5.20, 5.34, 5.37
-    (illustrations on particular time scales and numerical computations).
+16. **Not formalized.** Examples 5.31, 5.33, 5.36 and Exercises 5.34, 5.37 (numerical
+    computations for particular matrices). Examples 5.9, 5.19 and Exercise 5.20 are note 82.
 
 ## Section 5.3 (through Theorem 5.50)
 
@@ -566,3 +566,17 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     determinants of rd-continuous matrices, it is rd-continuous, so no case split on `μ` is
     needed. For `n = 2`, `p = tr A + μ det A` (`BPCh5.liouvilleCoeff_fin_two`), which is
     Theorem 5.28.
+
+82. **§5.1 examples** (`BPCh5/Matrix/RegressiveExamples.lean`).
+    * *Exercise 5.7, `n × n`.* An rd-continuous `A` is regressive iff the scalar function `p` of
+      Liouville's formula (note 81) is regressive, because `1 + μ p = det(I + μ A)`. The book asks
+      for characterizations case by case; `p = ∑_k det M_k` gives all of them at once, and for
+      `n = 2` it is `tr A + μ det A`.
+    * *Example 5.9.* On `ℤ` the condition is stated as "`A(t) v = -v` implies `v = 0`", which is
+      "`-1` is not an eigenvalue". We also prove that every function is rd-continuous on `ℤ`.
+    * *Example 5.19.* On `ℝ`, `e_A(t, t₀) = exp(A (t - t₀))` with Mathlib's `NormedSpace.exp`. The
+      derivative of `exp` is taken in the `L^∞` operator norm, then read off entrywise. On `ℤ`,
+      `e_A(t₀ + k, t₀) = (I + A)^k` for `k ∈ ℕ`.
+    * *Exercise 5.20.* We prove it for any `q > 1` (the book has `q = 2`):
+      `e_A(q^k, 1) = (I + (q - 1) q^{k-1} A) ⋯ (I + (q - 1) A)` (`BPCh5.qProdMat`), with the
+      factors in this order. They commute, since all are polynomials in `A`.

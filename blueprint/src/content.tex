@@ -246,6 +246,36 @@ $i < k$ from $I + \mu A$, row $k$ from $A$ and the others from $I$, since
 $X^\sigma = (I + \mu A) X$. Telescoping over the rows gives $1 + \mu p = \det(I + \mu A)$.
 \end{proof}
 
+\begin{theorem}[Exercise 5.7, $n \times n$]
+\label{ex:5_7_n}
+\lean{BPCh5.isMRegressive_iff_liouvilleCoeff}
+\leanok
+\uses{ex:5_29}
+An rd-continuous $n \times n$ matrix-valued $A$ is regressive iff the scalar function $p$ of
+Exercise 5.29 is regressive.
+\end{theorem}
+
+\begin{example}[Example 5.9]
+\label{ex:5_9}
+\lean{BPCh5.isMRegressive_reals_iff, BPCh5.isRdContinuous_integers,
+  BPCh5.isMRegressive_integers_iff}
+\leanok
+\uses{thm:5_6}
+On $\R$ every rd-continuous $A$ is regressive. On $\mathbb{Z}$ every $A$ is rd-continuous, and
+$A$ is regressive iff $-1$ is never an eigenvalue of $A(t)$.
+\end{example}
+
+\begin{example}[Example 5.19, Exercise 5.20]
+\label{ex:5_19}
+\lean{BPCh5.mExp_integers_const, BPCh5.qProdMat, BPCh5.mExp_qNumbers_const, BPCh5.entryCLM,
+  BPCh5.hasDerivAt_exp_entry, BPCh5.mExp_reals_const}
+\leanok
+\uses{def:5_18, thm:5_21}
+For a constant $A$: on $\R$, $e_A(t, t_0) = \exp(A(t - t_0))$; on $\mathbb{Z}$,
+$e_A(t_0 + k, t_0) = (I + A)^k$; on $q^{\mathbb{N}_0}$,
+$e_A(q^k, 1) = (I + (q-1)q^{k-1} A) \cdots (I + (q-1) A)$.
+\end{example}
+
 \chapter{Constant coefficients (\S 5.2)}
 
 \begin{theorem}[Theorem 5.30]

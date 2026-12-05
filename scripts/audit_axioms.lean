@@ -699,3 +699,13 @@ import BPCh5
 #print axioms BPCh5.liouville_n
 #print axioms BPCh5.liouville_n_complex
 #print axioms BPCh5.liouvilleCoeff_fin_two
+#print axioms BPCh5.isMRegressive_iff_liouvilleCoeff
+#print axioms BPCh5.isMRegressive_reals_iff
+#print axioms BPCh5.isRdContinuous_integers
+#print axioms BPCh5.isMRegressive_integers_iff
+#print axioms BPCh5.mExp_integers_const
+#print axioms BPCh5.qProdMat
+#print axioms BPCh5.mExp_qNumbers_const
+#print axioms BPCh5.entryCLM
+#print axioms BPCh5.hasDerivAt_exp_entry
+#print axioms BPCh5.mExp_reals_const
