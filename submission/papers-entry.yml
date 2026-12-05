@@ -39,8 +39,8 @@
       Jacobi's condition fails on $T = [0, 1] \cup \{2\}$. (4) Step (ii) of the proof of Rolle's
       theorem 5.127 has a gap at right-dense points, closed by a new lemma; the second
       condition of Lemma 5.124, garbled in our copy, is read so that both directions hold.
-      (5) The weak Weyl inequality needed in §5.3 is proved for the extreme eigenvalues only, since Weyl's theorem is not in
-      Mathlib. Several formulas lost in the text extract, including condition (5.61) and the
+      (5) The weak Weyl inequality needed in §5.3 is proved for the extreme eigenvalues only,
+      since Weyl's theorem is not in Mathlib. Several formulas lost in the text extract, including condition (5.61) and the
       equations of Exercises 5.93 (iv) and 5.113, were rebuilt from their proofs and uses.
       Liouville's formula is formalized for $n \times n$ matrices (Exercise 5.29), and the
       numerical examples and exercises are formalized on general time scales and on $\mathbb{R}$,
