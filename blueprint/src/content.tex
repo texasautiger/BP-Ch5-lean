@@ -963,3 +963,80 @@ $X(t) = [I + o(1)] e_\Lambda(t)$ as $t \to \infty$.
 \leanok
 Combine the columns from Remark~\ref{rem:5_77}.
 \end{proof}
+
+\begin{lemma}[Lemma 5.79]
+\label{lem:5_79}
+\lean{BPCh5.exists_asymp_of_transform}
+\leanok
+\uses{thm:5_76}
+Let $Q$ be differentiable with $Q(t) \to 0$, and suppose that for large $t$
+$(I + Q^\sigma) \Lambda + S = B (I + Q) - Q^\Delta$. If $\Lambda$ satisfies the dichotomy
+condition and $S$ and $R$ satisfy the growth condition, then $X^\Delta = [B(t) + R(t)] X$ has a
+solution $X(t) = [I + o(1)] e_\Lambda(t, t_0)$.
+\end{lemma}
+\begin{proof}
+\leanok
+The substitution $X = (I + Q) Y$ gives $Y^\Delta = [\Lambda + (I + Q^\sigma)^{-1}(S + R(I + Q))] Y$
+for large $t$. Apply Theorem~\ref{thm:5_76} from a large base point.
+\end{proof}
+
+\begin{theorem}[Theorem 5.80]
+\label{thm:5_80}
+\lean{BPCh5.exists_asymp_of_integral}
+\leanok
+\uses{lem:5_79}
+If $V$ is $\Delta$-integrable on $[t_0, \infty)$, $Q(t) = -\int_t^\infty V(\tau)\Delta\tau$,
+$\Lambda$ satisfies the dichotomy condition, and $\Lambda Q - Q^\sigma \Lambda + V Q$ and $R$
+satisfy the growth condition, then $X^\Delta = [\Lambda + V + R] X$ has a solution
+$X(t) = [I + o(1)] e_\Lambda(t, t_0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:5_79} with $Q^\Delta = V$ and $S = \Lambda Q - Q^\sigma \Lambda + V Q$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.81, Remark 5.82]
+\label{thm:5_81}
+\lean{BPCh5.exists_asymp_of_diagonalizing}
+\leanok
+\uses{lem:5_79}
+If $Q \to 0$, $(A + V)(I + Q) = (I + Q)\Lambda$ for large $t$, $\Lambda$ satisfies the dichotomy
+condition, and $Q^\Delta (I + \mu\Lambda)$ and $R$ satisfy the growth condition, then
+$X^\Delta = [A + V + R] X$ has a solution $X(t) = [I + o(1)] e_\Lambda(t, t_0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:5_79} with $S = -Q^\Delta (I + \mu \Lambda)$.
+\end{proof}
+
+\begin{lemma}[Theorem 5.83, Hölder estimates]
+\label{lem:5_83_holder}
+\lean{BPCh5.norm_setIntegral_mul_le, BPCh5.tendsto_tail_rpow, BPCh5.tendsto_holder_Ico,
+  BPCh5.tendsto_holder_Ici}
+\leanok
+Let $p, q > 1$ with $1/p + 1/q = 1$ and $f \in L^p[t_0, \infty)$. If
+$\int_{t_0}^t |K(t, \tau)|^q \Delta\tau \to 0$, then $\int_{t_0}^t K(t, \tau) f(\tau)\Delta\tau \to 0$.
+If $\int_t^\infty |K(t, \tau)|^q \Delta\tau \le C$ for large $t$, then
+$\int_t^\infty K(t, \tau) f(\tau)\Delta\tau \to 0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Hölder's inequality.
+\end{proof}
+
+\begin{theorem}[Theorem 5.83]
+\label{thm:5_83}
+\lean{BPCh5.exists_asymp_of_holder}
+\leanok
+\uses{lem:5_79, lem:5_83_holder}
+Let $Q \to 0$ solve $Q^\Delta = V - \operatorname{diag} V + \Lambda Q - Q^\sigma \Lambda$ (5.74).
+If $\hat\Lambda = \Lambda + \operatorname{diag} V$ satisfies the dichotomy condition and
+$V Q - Q^\sigma \operatorname{diag} V$ and $R$ satisfy the growth condition with respect to
+$\hat\Lambda$, then $X^\Delta = [\Lambda + V + R] X$ has a solution
+$X(t) = [I + o(1)] e_{\hat\Lambda}(t, t_0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:5_79} with $B = \Lambda + V$ and $S = V Q - Q^\sigma \operatorname{diag} V$.
+\end{proof}
+

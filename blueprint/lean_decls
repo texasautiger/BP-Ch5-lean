@@ -247,3 +247,11 @@ BPCh5.LevinsonDichotomy
 BPCh5.GrowthCondition
 BPCh5.levinson_column
 BPCh5.levinson
+BPCh5.exists_asymp_of_transform
+BPCh5.exists_asymp_of_integral
+BPCh5.exists_asymp_of_diagonalizing
+BPCh5.norm_setIntegral_mul_le
+BPCh5.tendsto_tail_rpow
+BPCh5.tendsto_holder_Ico
+BPCh5.tendsto_holder_Ici
+BPCh5.exists_asymp_of_holder

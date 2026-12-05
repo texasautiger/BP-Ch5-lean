@@ -16,6 +16,8 @@ transformation `x = [I + Q(t)] w` with `Q(t) → 0`.
 * Lemma 5.79: `BPCh5.exists_asymp_of_transform`.
 * Theorem 5.80: `BPCh5.exists_asymp_of_integral`.
 * Theorem 5.81: `BPCh5.exists_asymp_of_diagonalizing`.
+* Theorem 5.83: `BPCh5.exists_asymp_of_holder`, with the Hölder estimates
+  `BPCh5.tendsto_holder_Ico` (case (5.71)) and `BPCh5.tendsto_holder_Ici` (case (5.72)).
 
 ## Implementation notes
 
@@ -78,7 +80,8 @@ theorem norm_inv_one_add_apply_le {N : Matrix n n 𝕂} (h : entrySum N ≤ 1 / 
       rw [hudef, mulVec_mulVec,
         Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp hu), one_mulVec]
     rwa [add_mulVec, one_mulVec] at h2
-  have hk : ‖(Pi.single k (1 : 𝕂) : n → 𝕂)‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun i ↦ by
+  have hk : ‖(Pi.single k (1 : 𝕂) : n → 𝕂)‖ ≤ 1 :=
+    (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun i ↦ by
     by_cases h : i = k <;> simp [h]
   have hNu : ‖N *ᵥ u‖ ≤ 1 / 2 * ‖u‖ :=
     (norm_mulVec_le_sum N u).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
@@ -127,12 +130,13 @@ section Growth
 
 variable {lam : n → ℝ → 𝕂} {t₀ : ℝ}
 
-omit [Fintype n] [DecidableEq n] in
+omit [DecidableEq n] in
 theorem rd_inv_one_add_mu {p : ℝ → 𝕂} (hp : T.IsRegressive p) :
     T.IsRdContinuous (fun τ ↦ (1 + T.μ τ • p τ)⁻¹) :=
   ((isRdContinuous_const T 1).add (T.isRdContinuous_mu.smul hp.circleMinus.rdContinuous)).congr
     fun _ hτ ↦ T.one_add_mu_smul_circleMinus _ (hp.one_add_mu_smul_ne_zero hτ)
 
+set_option linter.unusedFintypeInType false in
 omit [DecidableEq n] in
 /-- The growth integrand `|M_jk| / |1 + μ λ_i|` is integrable on `[a, ∞)` as soon as it is
 dominated there by an integrable function. -/
@@ -166,7 +170,7 @@ theorem norm_mul_apply_div_le' (B A : Matrix n n 𝕂) (c : 𝕂) {α : ℝ}
   rw [mul_div_right_comm, norm_mul, mul_comm]
   exact mul_le_mul_of_nonneg_right (hA a k) (norm_nonneg _)
 
-omit [Fintype n] [DecidableEq n] in
+omit [DecidableEq n] in
 /-- The dichotomy condition (5.61) is inherited by any later initial point. -/
 theorem LevinsonDichotomy.mono (hlam : ∀ k, T.IsRegressive (lam k)) (h : LevinsonDichotomy T lam t₀)
     (ht₀ : t₀ ∈ T) {t₁ : ℝ} (ht₁ : t₁ ∈ T) (h₀₁ : t₀ ≤ t₁) : LevinsonDichotomy T lam t₁ := by
@@ -383,6 +387,122 @@ theorem exists_asymp_of_diagonalizing (hlam : ∀ k, T.IsRegressive (lam k))
     Matrix.mul_smul]
   abel
 
+/-- **Theorem 5.83** (reduction to Lemma 5.79). Let `Q` solve (5.74),
+`Q^Δ = V - diag V + Λ Q - Q^σ Λ`, with `Q(t) → 0`. If `Λ̂ = Λ + diag V` satisfies the dichotomy
+condition and `V Q - Q^σ diag V` and `R` satisfy the growth condition with respect to `Λ̂`, then
+`X^Δ = [Λ(t) + V(t) + R(t)] X` has a solution `X(t) = [I + o(1)] e_{Λ̂}(t, t₀)`. The explicit
+`Q` of the book tends to zero by `tendsto_holder_Ici` / `tendsto_holder_Ico`. -/
+theorem exists_asymp_of_holder {V' R Q : ℝ → Matrix n n 𝕂}
+    (hlam' : ∀ k, T.IsRegressive (fun t ↦ lam k t + V' t k k)) (hV : T.IsRdContinuous V')
+    (hR : T.IsRdContinuous R)
+    (ht₀ : t₀ ∈ T) (hT : ¬BddAbove (T : Set ℝ))
+    (hQ : ∀ t ∈ T, HasMDerivAt T Q (V' t - diagonal (fun k ↦ V' t k k) +
+      diagonal (fun k ↦ lam k t) * Q t - Q (T.σ t) * diagonal (fun k ↦ lam k t)) t)
+    (hQ0 : Tendsto Q (atTop ⊓ 𝓟 (T : Set ℝ)) (𝓝 0))
+    (hdich : LevinsonDichotomy T (fun k t ↦ lam k t + V' t k k) t₀)
+    (hSg : GrowthCondition T (fun k t ↦ lam k t + V' t k k)
+      (fun t ↦ V' t * Q t - Q (T.σ t) * diagonal (fun k ↦ V' t k k)) t₀)
+    (hRg : GrowthCondition T (fun k t ↦ lam k t + V' t k k) R t₀) :
+    ∃ W : ℝ → Matrix n n 𝕂,
+      (∀ᶠ t in atTop ⊓ 𝓟 (T : Set ℝ),
+        HasMDerivAt T (fun r ↦ W r * mExp T (fun r ↦ diagonal fun k ↦ lam k r + V' r k k) r t₀)
+          ((diagonal (fun k ↦ lam k t) + V' t + R t) *
+            (W t * mExp T (fun r ↦ diagonal fun k ↦ lam k r + V' r k k) t t₀)) t) ∧
+      Tendsto W (atTop ⊓ 𝓟 (T : Set ℝ)) (𝓝 1) := by
+  have hQrd : T.IsRdContinuous Q :=
+    IsRdContinuous.of_continuousOn fun t ht ↦ (hQ t ht).continuousWithinAt ht
+  have hD : T.IsRdContinuous (fun t ↦ diagonal fun k ↦ V' t k k) := by
+    rw [isRdContinuous_matrix_iff]
+    intro i j
+    by_cases h : i = j
+    · subst h
+      simpa using isRdContinuous_matrix_iff.mp hV i i
+    · simpa [diagonal_apply_ne _ h] using isRdContinuous_const T (0 : 𝕂)
+  have hS : T.IsRdContinuous
+      (fun t ↦ V' t * Q t - Q (T.σ t) * diagonal (fun k ↦ V' t k k)) :=
+    (hV.mul hQrd).sub (hQrd.sigmaComp.mul hD)
+  have h := exists_asymp_of_transform (B := fun t ↦ diagonal (fun k ↦ lam k t) + V' t)
+    hlam' hR hS ht₀ hT hQ hQ0 (Eventually.of_forall fun t ↦ ?_) hdich hSg hRg
+  · exact h
+  · have hdiag : diagonal (fun k ↦ lam k t + V' t k k) =
+        diagonal (fun k ↦ lam k t) + diagonal (fun k ↦ V' t k k) := by
+      rw [diagonal_add]
+    rw [hdiag]
+    noncomm_ring
+
 end Transform
+
+section Holder
+
+variable {p q : ℝ}
+
+/-- Hölder's inequality (Theorem 6.13) for set `Δ`-integrals. -/
+theorem norm_setIntegral_mul_le (hpq : p.HolderConjugate q) {s : Set ℝ} {f g : ℝ → 𝕂}
+    (hf : MemLp f (ENNReal.ofReal p) (T.deltaMeasure.restrict s))
+    (hg : MemLp g (ENNReal.ofReal q) (T.deltaMeasure.restrict s)) :
+    ‖∫ τ in s, g τ * f τ ∂T.deltaMeasure‖ ≤
+      (∫ τ in s, ‖g τ‖ ^ q ∂T.deltaMeasure) ^ (1 / q) *
+        (∫ τ in s, ‖f τ‖ ^ p ∂T.deltaMeasure) ^ (1 / p) := by
+  refine (norm_integral_le_integral_norm _).trans ?_
+  simp only [norm_mul]
+  exact integral_mul_norm_le_Lp_mul_Lq hpq.symm hg hf
+
+/-- The tail `(∫_t^∞ |f|^p Δτ)^{1/p}` of an `L^p` function tends to zero. -/
+theorem tendsto_tail_rpow (hpq : p.HolderConjugate q) {t₀ : ℝ} {f : ℝ → 𝕂}
+    (hf : MemLp f (ENNReal.ofReal p) (T.deltaMeasure.restrict (Ici t₀))) :
+    Tendsto (fun t ↦ (∫ τ in Ici t, ‖f τ‖ ^ p ∂T.deltaMeasure) ^ (1 / p)) atTop (𝓝 0) := by
+  have hp : 0 < p := hpq.pos
+  have hi : IntegrableOn (fun τ ↦ ‖f τ‖ ^ p) (Ici t₀) T.deltaMeasure := by
+    have := hf.integrable_norm_rpow (by simpa using hp) ENNReal.ofReal_ne_top
+    rwa [ENNReal.toReal_ofReal hp.le] at this
+  have h := tendsto_deltaIntegralIci (T := T) hi
+  have h' := ((Real.continuousAt_rpow_const 0 (1 / p) (Or.inr (by positivity))).tendsto).comp h
+  rw [Real.zero_rpow (by positivity)] at h'
+  exact h'
+
+/-- **Theorem 5.83, `Q → 0`, case (5.72).** If `f ∈ L^p[t₀, ∞)` and the kernel satisfies
+`∫_t^∞ |K(t, τ)|^q Δτ ≤ C` for large `t`, then `∫_t^∞ K(t, τ) f(τ) Δτ → 0`. -/
+theorem tendsto_holder_Ici (hpq : p.HolderConjugate q) {t₀ C : ℝ} {f : ℝ → 𝕂}
+    {K : ℝ → ℝ → 𝕂} (hf : MemLp f (ENNReal.ofReal p) (T.deltaMeasure.restrict (Ici t₀)))
+    (hK : ∀ᶠ t in atTop, MemLp (K t) (ENNReal.ofReal q) (T.deltaMeasure.restrict (Ici t)))
+    (hC : ∀ᶠ t in atTop, ∫ τ in Ici t, ‖K t τ‖ ^ q ∂T.deltaMeasure ≤ C) :
+    Tendsto (fun t ↦ ∫ τ in Ici t, K t τ * f τ ∂T.deltaMeasure) atTop (𝓝 0) := by
+  have hq : 0 < q := hpq.symm.pos
+  have h0 := (tendsto_tail_rpow hpq hf).const_mul (max C 0 ^ (1 / q))
+  rw [mul_zero] at h0
+  refine squeeze_zero_norm' ?_ h0
+  filter_upwards [hK, hC, eventually_ge_atTop t₀] with t hKt hCt ht
+  refine (norm_setIntegral_mul_le hpq
+    (hf.mono_measure (Measure.restrict_mono (Ici_subset_Ici.mpr ht) le_rfl)) hKt).trans ?_
+  gcongr
+  exact hCt.trans (le_max_left _ _)
+
+/-- **Theorem 5.83, `Q → 0`, case (5.71).** If `f ∈ L^p[t₀, ∞)` and the kernel satisfies
+`∫_{t₀}^t |K(t, τ)|^q Δτ → 0`, then `∫_{t₀}^t K(t, τ) f(τ) Δτ → 0`. -/
+theorem tendsto_holder_Ico (hpq : p.HolderConjugate q) {t₀ : ℝ} {f : ℝ → 𝕂}
+    {K : ℝ → ℝ → 𝕂} (hf : MemLp f (ENNReal.ofReal p) (T.deltaMeasure.restrict (Ici t₀)))
+    (hK : ∀ᶠ t in atTop, MemLp (K t) (ENNReal.ofReal q) (T.deltaMeasure.restrict (Ico t₀ t)))
+    (hK0 : Tendsto (fun t ↦ ∫ τ in Ico t₀ t, ‖K t τ‖ ^ q ∂T.deltaMeasure) atTop (𝓝 0)) :
+    Tendsto (fun t ↦ ∫ τ in Ico t₀ t, K t τ * f τ ∂T.deltaMeasure) atTop (𝓝 0) := by
+  have hp : 0 < p := hpq.pos
+  have hq : 0 < q := hpq.symm.pos
+  have h0 : Tendsto (fun t ↦ (∫ τ in Ico t₀ t, ‖K t τ‖ ^ q ∂T.deltaMeasure) ^ (1 / q) *
+      (∫ τ in Ici t₀, ‖f τ‖ ^ p ∂T.deltaMeasure) ^ (1 / p)) atTop (𝓝 0) := by
+    have h := ((Real.continuousAt_rpow_const 0 (1 / q) (Or.inr (by positivity))).tendsto).comp hK0
+    rw [Real.zero_rpow (by positivity)] at h
+    simpa using h.mul_const ((∫ τ in Ici t₀, ‖f τ‖ ^ p ∂T.deltaMeasure) ^ (1 / p))
+  have hi : IntegrableOn (fun τ ↦ ‖f τ‖ ^ p) (Ici t₀) T.deltaMeasure := by
+    have := hf.integrable_norm_rpow (by simpa using hp) ENNReal.ofReal_ne_top
+    rwa [ENNReal.toReal_ofReal hp.le] at this
+  refine squeeze_zero_norm' ?_ h0
+  filter_upwards [hK] with t hKt
+  refine (norm_setIntegral_mul_le hpq
+    (hf.mono_measure (Measure.restrict_mono Ico_subset_Ici_self le_rfl)) hKt).trans ?_
+  gcongr
+  all_goals first
+    | exact ae_of_all _ fun _ ↦ by positivity
+    | exact Ico_subset_Ici_self
+
+end Holder
 
 end BPCh5

@@ -386,3 +386,42 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
 57. **Remark 5.77** (`BPCh5.levinson_column`) assumes all `λ_k` regressive (needed for
     `w_ij = e_{λ_j ⊖ λ_i}` and for `Λ_i` to be regressive), the `i`-th part of (5.60), and
     (5.61) for the pairs `(i, j)`.
+
+58. **Lemma 5.79** (`BPCh5.exists_asymp_of_transform`). The book writes
+    `P = Λ + R̃` in (5.68) with `R̃` satisfying the growth condition. The inverse
+    `(I + Q^σ)⁻¹` exists only for large `t`, so the Lean statement asks instead for a matrix
+    `S` with `(I + Q^σ) Λ + S = B (I + Q) - Q^Δ` for large `t`, where `S = (I + Q^σ) R̃` there,
+    and for the growth condition on `S`; since `Q^σ → 0`, the two growth conditions are
+    equivalent. The system matrix `B` is general (the book takes `B = Λ + V`). In the proof the
+    inverse is replaced by `BPCh5.clampInv`, which is continuous on all matrices and equals
+    `(I + M)⁻¹` when the entries of `M` are small, and Levinson's lemma is applied from a large
+    base point `t₁` (`BPCh5.LevinsonDichotomy.mono`). The solution is therefore asserted only for
+    large `t`, as in note 56.
+
+59. **Theorem 5.80** (`BPCh5.exists_asymp_of_integral`). `Q(t) = -∫_t^∞ V(τ) Δτ` is taken
+    entrywise (`BPCh5.tailInt`), and the integrability of `V` on `[t₀, ∞)` is an explicit
+    hypothesis. The book's growth condition on `ΛQ - Q^σ Λ + VQ` is assumed as stated.
+
+60. **Theorem 5.81** (`BPCh5.exists_asymp_of_diagonalizing`) is formalized in the form of
+    Remark 5.82: `Q` is a hypothesis, with `Q → 0` and `(A + V)(I + Q) = (I + Q) Λ` for large `t`.
+    The book's hypotheses (`V^Δ (I + μΛ)` satisfies the growth condition and `Q^Δ = O(|V^Δ|)`)
+    serve only to show that `Q^Δ (I + μΛ)` satisfies the growth condition, so that is assumed
+    directly.
+
+61. **Theorem 5.83** is split into two parts.
+    * `BPCh5.exists_asymp_of_holder` is the reduction to Lemma 5.79: any `Q` with `Q → 0` that
+      solves (5.74), `Q^Δ = V - diag V + ΛQ - Q^σ Λ`, gives a solution
+      `X(t) = [I + o(1)] e_{Λ + diag V}(t, t₀)` of `X^Δ = (Λ + V + R) X`, using
+      `S = VQ - Q^σ diag V` in Lemma 5.79.
+    * `BPCh5.tendsto_holder_Ico` and `BPCh5.tendsto_holder_Ici` are the Hölder estimates
+      (Theorem 6.13, from Mathlib) that give `q_ij → 0` under (5.70) with (5.71), resp. (5.72),
+      for a general kernel `K(t, τ)` in place of `w_ji(t) / w_ji(σ(τ))`.
+    The product-rule computation showing that the explicit `q_ij` solve (5.74) is not formalized;
+    (5.74) is a hypothesis of the reduction theorem. In case (5.72) the book's estimate also uses
+    a bound on `∫_t^∞ |w_ji(t) / w_ji(σ(τ))|^q Δτ` that is uniform in `t`; (5.72) only says each of
+    these integrals is finite, so `tendsto_holder_Ici` assumes a uniform bound `C`.
+
+62. **Examples 5.85–5.87** are not formalized. Examples 5.85 and 5.86 give sufficient conditions
+    for the dichotomy condition (5.61) on `ℝ`, `ℤ`, and isolated time scales; Example 5.87 is a
+    worked q-difference computation whose asymptotic claims rely on Theorem 5.76 applied to
+    explicit scalar equations.
