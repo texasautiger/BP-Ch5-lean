@@ -1040,6 +1040,65 @@ $X(t) = [I + o(1)] e_{\hat\Lambda}(t, t_0)$.
 Lemma~\ref{lem:5_79} with $B = \Lambda + V$ and $S = V Q - Q^\sigma \operatorname{diag} V$.
 \end{proof}
 
+\begin{lemma}[Theorem 5.83, the explicit $Q$ solves (5.74)]
+\label{lem:5_83_Q}
+\lean{BPCh5.qKernel, BPCh5.isRdContinuous_qKernel, BPCh5.hasDeltaDerivAt_levW_mul,
+  BPCh5.hasDeltaDerivAt_qEntry_Ico, BPCh5.hasDeltaDerivAt_qEntry_Ici, BPCh5.qMat,
+  BPCh5.hasMDerivAt_qMat}
+\leanok
+\uses{thm:5_83}
+With $g_{ij} = v_{ij} / ((1 + \mu \lambda_j) w_{ji}^\sigma)$,
+$q_{ij} = w_{ji} \int_{t_0}^t g_{ij}$ (case (5.71)) and $q_{ij} = -w_{ji} \int_t^\infty g_{ij}$
+(case (5.72)) satisfy $q_{ij}^\Delta = v_{ij} + \lambda_i q_{ij} - \lambda_j q_{ij}^\sigma$, so
+$Q$ solves (5.74).
+\end{lemma}
+\begin{proof}
+\leanok
+Product rule, with $w_{ji}^\Delta = (\lambda_i \ominus \lambda_j) w_{ji}$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.83, full statement]
+\label{thm:5_83_full}
+\lean{BPCh5.qHolderKernel, BPCh5.mul_qKernel, BPCh5.hartmanWintner}
+\leanok
+\uses{thm:5_83, lem:5_83_holder, lem:5_83_Q}
+Under (5.70) and, for each pair, (5.71) or (5.72), the explicit $Q$ tends to $0$ and the
+conclusion of Theorem~\ref{thm:5_83} holds.
+\end{theorem}
+\begin{proof}
+\leanok
+Hölder estimates for $q_{ij}(t) = \int K(t, \tau) f(\tau)$, then Theorem~\ref{thm:5_83}.
+\end{proof}
+
+\begin{lemma}[Examples 5.85, 5.86: preliminaries]
+\label{lem:5_85_pre}
+\lean{BPCh5.sExp_eq_deltaExp, BPCh5.cylRe, BPCh5.isRdContinuous_cylRe, BPCh5.norm_deltaExp,
+  BPCh5.cylRe_circleSub, BPCh5.le_deltaIntegral_of_le, BPCh5.deltaIntegral_le_of_le}
+\leanok
+$|e_p(t, s)| = \exp \int_s^t \operatorname{Re} \xi_\mu(p)$ and
+$\operatorname{Re} \xi_\mu(p \ominus q) = \operatorname{Re} \xi_\mu(p) - \operatorname{Re} \xi_\mu(q)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Definition of $e_p$ and $\operatorname{Re} \log z = \log |z|$.
+\end{proof}
+
+\begin{theorem}[Examples 5.85, 5.86]
+\label{thm:5_85}
+\lean{BPCh5.levinsonDichotomy_of_sep, BPCh5.levinsonDichotomy_reals, BPCh5.cylRe_integers,
+  BPCh5.levinsonDichotomy_integers, BPCh5.exists_sep_of_tendsto,
+  BPCh5.exists_levinsonDichotomy_integers_of_tendsto}
+\leanok
+\uses{lem:5_85_pre}
+The separation condition (5.75) for $f_k = \xi_\mu(\lambda_k)$ implies the dichotomy condition
+(5.61) on any time scale (in particular $\mathbb{R}$, $\mathbb{Z}$ and isolated time scales).
+On $\mathbb{Z}$, (5.76) implies (5.61) from some $t_1$ on.
+\end{theorem}
+\begin{proof}
+\leanok
+$|w_{ij}(s) / w_{ij}(t)| = \exp \int_s^t \operatorname{Re}[f_i - f_j]$.
+\end{proof}
+
 \chapter{Higher order linear dynamic equations (\S 5.5)}
 
 Coefficients are indexed by derivative order: $a_j = p_{n-j}$, so
@@ -1257,6 +1316,73 @@ If $p_i^\Delta \in C_{rd}$ and (5.85) is regressive, then $(Ly)^\Delta = 0$ is r
 $(Ly)^\Delta = y^{\Delta^{n+1}} + \sum \hat p_i y^{\Delta^{n+1-i}}$ and
 $1 + \sum (-\mu)^i \hat p_i = 1 + \sum (-\mu)^i p_i$.
 \end{proof}
+
+\begin{definition}[Definition 5.94]
+\label{def:5_94}
+\lean{BPCh5.pSum, BPCh5.normCoeff, BPCh5.regSum_normCoeff, BPCh5.IsPRegressive,
+  BPCh5.IsHRegressive.congr, BPCh5.isPRegressive_iff}
+\leanok
+\uses{thm:5_91}
+$\sum_{i=0}^n p_i y^{\Delta^{n-i}} = 0$ with $p_0 \ne 0$ is regressive if the normalized
+equation is; equivalently $p_0 + \sum_{i=1}^n (-\mu)^i p_i \ne 0$ on $\mathbb{T}^\kappa$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.95 with a leading coefficient]
+\label{thm:5_95_p}
+\lean{BPCh5.pSum_derivCoeff, BPCh5.IsPRegressive.deriv}
+\leanok
+\uses{def:5_94, thm:5_95}
+If $p_i \in C^1_{rd}$ and (5.88) is regressive, then so is $(Ly)^\Delta = 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\sum (-\mu)^{n+1-k} \hat c_k = \sum (-\mu)^{n-j} c_j$.
+\end{proof}
+
+\begin{corollary}[Corollary 5.96]
+\label{cor:5_96}
+\lean{BPCh5.IsPRegressive.mul_left, BPCh5.isPRegressive_zero, BPCh5.isPRegressive_iterate}
+\leanok
+\uses{thm:5_95_p}
+$L_{n+1} y = u_{n+1} (u_n (\cdots (u_1 y)^\Delta \cdots)^\Delta)^\Delta = 0$ is regressive.
+\end{corollary}
+\begin{proof}
+\leanok
+Induction, applying Theorem~\ref{thm:5_95_p}.
+\end{proof}
+
+\begin{example}[Example 5.92, Exercise 5.93]
+\label{ex:5_92}
+\lean{BPCh5.isHRegressive_reals, BPCh5.isHRegressive_integers_iff,
+  BPCh5.not_isHRegressive_ex93_i, BPCh5.lOp_ex93_ii, BPCh5.isHRegressive_ex93_ii,
+  BPCh5.one_add_sum_pow_sub, BPCh5.isHRegressive_ex93_iii_iff}
+\leanok
+\uses{thm:5_91}
+Every (5.85) is regressive on $\mathbb{R}$; on $\mathbb{Z}$, (5.87) is
+$1 + \sum (-1)^i p_i \ne 0$. $y^{\Delta\Delta} = y$ is not regressive on $\mathbb{Z}$;
+$y^{\Delta\Delta} = y^\sigma$ is regressive on every time scale; on $2^{\mathbb{N}_0}$,
+$\sum_{k=0}^n t^k y^{\Delta^{n-k}} = 0$ is regressive iff $n$ is even.
+\end{example}
+
+\begin{example}[Exercise 5.102]
+\label{ex:5_102}
+\lean{BPCh5.expChain, BPCh5.isDeltaChain_expChain, BPCh5.wronskian_expChain,
+  BPCh5.taylorChain, BPCh5.isDeltaChain_taylorChain, BPCh5.wronskian_taylorChain}
+\leanok
+\uses{def:5_100}
+$W(e_{\lambda_1}, \dots, e_{\lambda_m}) = \prod_k e_{\lambda_k} \prod_{i<j} (\lambda_j - \lambda_i)$ and
+$W(h_0, \dots, h_{m-1}) = 1$.
+\end{example}
+
+\begin{example}[Example 5.115, Exercises 5.118 (i), 5.120 (i)]
+\label{ex:5_115}
+\lean{BPCh5.isHRegressive_zero_coeff, BPCh5.isHSolution_taylorChain, BPCh5.cauchyChain_zero,
+  BPCh5.cauchyChain_ex118_i, BPCh5.eq_taylorMono_of_isHSolutionF_one}
+\leanok
+\uses{def:5_114, thm:5_119}
+The Cauchy function of $y^{\Delta^{n+1}} = 0$ is $h_n(t, \sigma(s))$, and the solution of
+$y^{\Delta^{n+1}} = 1$ with zero initial values at $t_0$ is $h_{n+1}(t, t_0)$.
+\end{example}
 
 \begin{definition}[Definition 5.114]
 \label{def:5_114}
