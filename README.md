@@ -41,12 +41,13 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Higher/Cauchy.lean` | §5.5 | Theorem 5.95, Definition 5.114 (Cauchy function), Theorems 5.116, 5.119 (variation of constants) |
 | `BPCh5/Higher/GeneralizedZeros.lean` | §5.5 | Definition 5.121, Lemma 5.122, Exercise 5.123 |
 | `BPCh5/Higher/Leading.lean` | §5.5 | Definition 5.94, Theorem 5.95 with a leading coefficient, Corollary 5.96 |
-| `BPCh5/Higher/Examples.lean` | §5.5 | Example 5.92, Exercise 5.93 (i)–(iii) |
-| `BPCh5/Higher/Exercises.lean` | §5.5 | Exercise 5.102, Example 5.115, Exercises 5.118 (i), 5.120 (i) |
+| `BPCh5/Higher/Examples.lean` | §5.5 | Example 5.92, Exercises 5.93, 5.113 |
+| `BPCh5/Higher/Exercises.lean` | §5.5 | Exercise 5.102, Example 5.115, Exercises 5.118, 5.120 |
+| `BPCh5/Higher/AbelExamples.lean` | §5.5 | Exercise 5.112 (Abel's formula on `ℝ` and `ℤ`) |
 | `BPCh5/Higher/Rolle.lean` | §5.5 | Lemma 5.124 (one direction), Remark 5.126 (counting GZs), Theorem 5.127 (Rolle's theorem) |
 
-**Status:** Chapter 5 is written in Lean and proved, except Example 5.87 and the §5.5 exercises
-listed in note 68 (unreadable in our copy of the text, or open-ended computations). There is no
+**Status:** Chapter 5 is written in Lean and proved, except Example 5.87, Exercise 5.106, and the
+converse of Lemma 5.124 (notes 62, 68, 75). There is no
 `sorry`, and every theorem uses only the standard axioms.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 

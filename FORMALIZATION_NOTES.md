@@ -454,11 +454,10 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     Corollary 5.110 (`BPCh5.abel`) gives `W^Δ = -(∑_{i=1}^n (-μ)^{i-1} p_i) W`; the exponent is
     regressive because `1 + μ` times it is (5.87).
 
-68. **Not formalized in §5.5:** Exercise 5.93 (iv), Exercise 5.106 and Exercise 5.113 (their
-    formulas are unreadable in our copy of the text); Exercise 5.112 and parts (ii) of
-    Exercises 5.118 and 5.120 (open-ended computations: solve Abel's equation on `ℝ` and `ℤ`, and
-    find explicit solutions of `y^{ΔΔΔ} - y^Δ = 0` and `= 2`); the formula in Lemma 5.124 and its
-    converse direction (note 75). Everything else in §5.5 is formalized; see notes 72–75.
+68. **Not formalized in §5.5:** Exercise 5.106 (the matrices are unreadable in our copy of the
+    text) and the converse direction of Lemma 5.124 (note 75). Exercises 5.93 (iv) and 5.113 are
+    formalized under our reading of their garbled equations (note 78). Everything else in §5.5 is
+    formalized; see notes 72–80.
 
 69. **Theorem 5.95** (`BPCh5.IsHRegressive.deriv`) is stated for the monic equation (5.85). The
     coefficients of `(L y)^Δ` are `â_k = a_k^Δ + a_{k-1}^σ` (`BPCh5.derivCoeff`), and the
@@ -532,3 +531,26 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
 77. **Theorem 5.83 in full** (`BPCh5.hartmanWintner`). The pairs satisfying (5.71) are given by a
     predicate `A`. For pairs satisfying (5.72), we assume that `g_ij` is integrable on `[t₀, ∞)`, so
     that `q_ij(t) = -w_ji(t) ∫_t^∞ g_ij` is defined. We also keep the uniform bound of note 61.
+
+78. **Garbled exercises, reconstructed.** Exercise 5.93 (iv) reads in our copy roughly as
+    "`y^{Δ³} - ?y^{Δ²} + ?y^Δ - y = 0`"; we take it to be `y^{Δ³} - 3y^{Δ²} + 3y^Δ - y = 0`, which
+    is regressive on every time scale since (5.87) is `(1 + μ)³` (`BPCh5.isHRegressive_ex93_iv`).
+    Exercise 5.113 we read as `h² / (2 (cosh h - 1)) y^{ΔΔ} = y + h y^Δ` on `hℤ`. This is the
+    equation that `cosh` and `sinh` actually satisfy there, since
+    `f(t + 2h) + f(t) = 2 cosh h · f(t + h)` for both. The Wronskian of `{cosh, sinh}` is
+    `sinh h / h` (`BPCh5.isFundamentalSystem_ex113`). If John's copy shows a different equation,
+    these two results should be revisited.
+
+79. **Exercises 5.118 (ii) and 5.120 (ii).** `y^{ΔΔΔ} - y^Δ = 0` is regressive iff `μ ≠ 1` on
+    `T^κ` ((5.87) is `1 - μ²`), and the same condition makes `-1` regressive, so `e₋₁` exists. We
+    assume it. Then the Cauchy function is `y(t, s) = cosh₁(t, σ(s)) - 1`
+    (`BPCh5.cauchyChain_ex118_ii_apply`), and the solution of `y^{ΔΔΔ} - y^Δ = 2` with zero initial
+    values is `2 sinh₁(t, t₀) - 2(t - t₀)` (`BPCh5.eq_sinhChain_of_isHSolutionF`). We prove these
+    by checking the candidates and using uniqueness, not by evaluating the integral in
+    Theorem 5.119. On `ℤ` (`μ = 1`) the equation is not regressive.
+
+80. **Exercise 5.112.** On `ℝ` we take the coefficients complex-valued, so the solution of
+    `W' = -p₁ W` can be written with `Complex.exp` (`BPCh5.abel_reals`). On `ℤ`,
+    `W(t + 1) = (1 + ∑_{i=1}^n (-1)^i p_i(t)) W(t)` holds for any `RCLike` field
+    (`BPCh5.abel_integers`, `BPCh5.abel_integers_prod`); the factor is the regressivity expression
+    (5.87) at `μ = 1`.

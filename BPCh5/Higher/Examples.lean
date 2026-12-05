@@ -18,7 +18,11 @@ import TimeScales.Examples
 * Exercise 5.93 (iii): `∑_{k=0}^n t^k y^{Δ^{n-k}} = 0` on `2^ℕ₀` is regressive iff `n` is even
   (`BPCh5.isHRegressive_ex93_iii_iff`).
 
-Exercise 5.93 (iv) is not formalized: its equation is unreadable in our copy of the text.
+* Exercise 5.93 (iv), as we read the garbled equation (`y^{ΔΔΔ} - 3y^{ΔΔ} + 3y^Δ - y = 0`):
+  regressive on every time scale (`BPCh5.isHRegressive_ex93_iv`).
+* Exercise 5.113: on `hℤ`, `{cosh t, sinh t}` is a fundamental system of
+  `h² / (2 (cosh h - 1)) y^{ΔΔ} = y + h y^Δ` (`BPCh5.isFundamentalSystem_ex113`), again as we read
+  the garbled equation.
 -/
 
 open Set Filter Topology
@@ -134,3 +138,112 @@ theorem isHRegressive_ex93_iii_iff :
     rw [hreg k, hgeom _ hs, (he.add_one).neg_pow]
     have : 0 < (((2 : ℝ) ^ k) ^ 2) ^ (n + 1) := by positivity
     linarith
+
+/-- **Exercise 5.93 (iv)** (our reading: `y^{ΔΔΔ} - 3 y^{ΔΔ} + 3 y^Δ - y = 0`, coefficients
+`a₀ = -1`, `a₁ = 3`, `a₂ = -3`). It is regressive on every time scale: (5.87) is `(1 + μ)³`. -/
+theorem isHRegressive_ex93_iv (T : TimeScale) :
+    IsHRegressive T 3 (fun j _ ↦ if j = 0 then (-1 : ℝ) else if j = 1 then 3 else -3) := by
+  refine (isHRegressive_iff fun j ↦ ?_).mpr fun t _ ↦ ?_
+  · exact isRdContinuous_const T _
+  · simp only [regSum, Finset.sum_range_succ, Finset.sum_range_zero]
+    norm_num
+    have := T.mu_nonneg t
+    have h : 1 + (T.μ t) ^ 3 + 3 * (T.μ t) ^ 2 + 3 * T.μ t = (1 + T.μ t) ^ 3 := by ring
+    nlinarith [pow_pos (show 0 < 1 + T.μ t by linarith) 3]
+
+/-! ### Exercise 5.113 -/
+
+section Ex113
+
+variable {h : ℝ} (hh : 0 < h)
+
+/-- Iterated forward difference quotients with step `h`: on `hℤ`, `fdChain h f k = f^{Δ^k}`. -/
+noncomputable def fdChain (h : ℝ) (f : ℝ → ℝ) : ℕ → ℝ → ℝ
+  | 0 => f
+  | k + 1 => fun t ↦ (fdChain h f k (t + h) - fdChain h f k t) / h
+
+theorem kappa_hIntegers : (hIntegers h hh).kappa = (hIntegers h hh : Set ℝ) :=
+  (hIntegers h hh).kappa_eq_self_of_no_max (by
+    rintro _ ⟨n, rfl⟩
+    exact ⟨h * ((n + 1 : ℤ) : ℝ), ⟨n + 1, rfl⟩, by push_cast; linarith⟩)
+
+theorem isDeltaChain_fdChain (f : ℝ → ℝ) (m : ℕ) :
+    IsDeltaChain (hIntegers h hh) (fdChain h f) m := by
+  intro k _ t ht
+  rw [kappa_hIntegers hh] at ht
+  obtain ⟨n, rfl⟩ := ht
+  have := hasDeltaDerivAt_hIntegers hh (fdChain h f k) n
+  convert this using 1
+  simp only [fdChain, smul_eq_mul]
+  field_simp
+
+/-- The constant `c = 2 (cosh h - 1) / h²` of Exercise 5.113. -/
+noncomputable def ex113c (h : ℝ) : ℝ := 2 * (Real.cosh h - 1) / h ^ 2
+
+/-- The coefficients of `y^{ΔΔ} = c (y + h y^Δ)`, i.e. `a₀ = -c`, `a₁ = -c h`. -/
+noncomputable def ex113Coeff (h : ℝ) (j : ℕ) (_ : ℝ) : ℝ :=
+  if j = 0 then -ex113c h else -(ex113c h * h)
+
+theorem ex113Coeff_zero (h t : ℝ) : ex113Coeff h 0 t = -ex113c h := by simp [ex113Coeff]
+
+theorem ex113Coeff_one (h t : ℝ) : ex113Coeff h 1 t = -(ex113c h * h) := by simp [ex113Coeff]
+
+theorem isHRegressive_ex113 : IsHRegressive (hIntegers h hh) 2 (ex113Coeff h) := by
+  have hrd : ∀ j, (hIntegers h hh).IsRdContinuous (ex113Coeff h j) := fun j ↦ by
+    unfold ex113Coeff
+    exact isRdContinuous_const _ _
+  refine (isHRegressive_iff hrd).mpr fun t ht ↦ ?_
+  rw [kappa_hIntegers hh] at ht
+  obtain ⟨n, rfl⟩ := ht
+  simp only [regSum, Finset.sum_range_succ, Finset.sum_range_zero, mu_hIntegers]
+  norm_num [ex113Coeff]
+  ring_nf
+  norm_num
+
+include hh in
+/-- `cosh` and `sinh` satisfy `f(t + 2h) - 2 f(t + h) + f(t) = 2 (cosh h - 1) f(t + h)`. -/
+theorem lOp_ex113 {f : ℝ → ℝ} (hf : ∀ t, f (t + 2 * h) + f t = 2 * Real.cosh h * f (t + h))
+    (t : ℝ) : lOp 2 (ex113Coeff h) (fdChain h f) t = 0 := by
+  have hh0 := hh.ne'
+  simp only [lOp, Finset.sum_range_succ, Finset.sum_range_zero, ex113Coeff, ex113c, fdChain]
+  norm_num
+  have e := hf t
+  rw [show t + h + h = t + 2 * h by ring]
+  field_simp
+  linear_combination e
+
+theorem cosh_add_two_mul (t : ℝ) :
+    Real.cosh (t + 2 * h) + Real.cosh t = 2 * Real.cosh h * Real.cosh (t + h) := by
+  rw [show t + 2 * h = (t + h) + h by ring, show t = (t + h) - h by ring, Real.cosh_add,
+    Real.cosh_sub]
+  ring_nf
+
+theorem sinh_add_two_mul (t : ℝ) :
+    Real.sinh (t + 2 * h) + Real.sinh t = 2 * Real.cosh h * Real.sinh (t + h) := by
+  rw [show t + 2 * h = (t + h) + h by ring, show t = (t + h) - h by ring, Real.sinh_add,
+    Real.sinh_sub]
+  ring_nf
+
+/-- **Exercise 5.113.** On `T = hℤ`, `{cosh t, sinh t}` is a fundamental system of
+`h² / (2 (cosh h - 1)) y^{ΔΔ} = y + h y^Δ` (our reading of the garbled equation; it is
+`y^{ΔΔ} = c (y + h y^Δ)` with `c = 2 (cosh h - 1) / h²`). The Wronskian is `sinh h / h`. -/
+theorem isFundamentalSystem_ex113 :
+    IsFundamentalSystem (hIntegers h hh) 2 (ex113Coeff h)
+      ![fdChain h Real.cosh, fdChain h Real.sinh] := by
+  have hY : ∀ j, IsHSolution (hIntegers h hh) 2 (ex113Coeff h)
+      (![fdChain h Real.cosh, fdChain h Real.sinh] j) := by
+    intro j
+    fin_cases j
+    · exact ⟨isDeltaChain_fdChain hh _ _, fun t _ ↦ lOp_ex113 hh cosh_add_two_mul t⟩
+    · exact ⟨isDeltaChain_fdChain hh _ _, fun t _ ↦ lOp_ex113 hh sinh_add_two_mul t⟩
+  refine ⟨hY, 0, ⟨0, by simp⟩, ?_⟩
+  have hW : wronskian 2 ![fdChain h Real.cosh, fdChain h Real.sinh] 0 = Real.sinh h / h := by
+    simp [wronskian, wronskMat, Matrix.det_fin_two, fdChain]
+  rw [hW]
+  refine div_ne_zero (ne_of_gt ?_) hh.ne'
+  rw [Real.sinh_eq]
+  linarith [Real.exp_lt_exp.mpr (show -h < h by linarith)]
+
+end Ex113
+
+end BPCh5
