@@ -425,3 +425,35 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     for the dichotomy condition (5.61) on `ℝ`, `ℤ`, and isolated time scales; Example 5.87 is a
     worked q-difference computation whose asymptotic claims rely on Theorem 5.76 applied to
     explicit scalar equations.
+
+## §5.5 Higher order linear dynamic equations
+
+63. **Conventions.** The coefficients are over a general `RCLike` field `𝕂`, not just `ℝ`, and
+    are indexed by the order of the derivative they multiply: `a_j = p_{n-j}` in (5.85) and
+    `b_j = q_{n-j}` in (5.89). A function is carried together with its derivatives as a sequence
+    `D : ℕ → ℝ → 𝕂` with `D (k+1) = (D k)^Δ` (`BPCh5.IsDeltaChain`). Each derivative and the
+    equation are required on `T^κ`, where the book uses `T^{κ^k}`; the two agree unless `T` has a
+    left-scattered maximum. Theorems 5.97, 5.99, 5.108–5.110 are stated for order `n + 1 ≥ 1`.
+
+64. **Theorem 5.91** (`BPCh5.det_one_add_smul_companion`) proves the determinant formula
+    `det(I + μA) = 1 + ∑_{i=1}^n (-μ)^i p_i` from the proof. With rd-continuous coefficients this
+    gives an "iff" (`BPCh5.isHRegressive_iff`), not just the "if" stated in the book.
+
+65. **Theorem 5.99** (`BPCh5.qOfP`) writes `∑_{i=k}^n (-μ)^{i-k} p_i` through the recursion
+    `B_0 = a_0`, `B_{j+1} = a_{j+1} - μ B_j` (`BPCh5.bRec`), and the identity
+    `1 + ∑_{i=1}^n (-μ)^i p_i = 1 - μ B_{n-1}` (`BPCh5.regSum_eq_bRec`).
+
+66. **Fundamental systems.** Theorem 5.103, Definition 5.104 and Corollary 5.111 use base points
+    `t₀ ∈ T` (the book uses `T^{κ^{n-1}}`). Corollary 5.111 is proved from
+    `V(t) = e_A(t, t₀) V(t₀)` for the Wronski matrix rather than from Abel's formula, so it does not
+    need the form (5.89).
+
+67. **Abel's formula.** Theorem 5.109 (`BPCh5.abel_qform`) proves `W^Δ = (⊖q₁) W` and
+    `W(t) = e_{⊖q₁}(t, t₀) W(t₀)` on `T` (the book writes `W(t₀) e_{⊖q₁}(t, t₀)`).
+    Corollary 5.110 (`BPCh5.abel`) gives `W^Δ = -(∑_{i=1}^n (-μ)^{i-1} p_i) W`; the exponent is
+    regressive because `1 + μ` times it is (5.87).
+
+68. **Not yet formalized in §5.5:** Example 5.92, Exercises 5.93, 5.102, 5.106, 5.112, 5.113,
+    Definition 5.94, Theorem 5.95 and Corollary 5.96, and Definition 5.114 onward (Cauchy function,
+    variation of constants, generalized zeros, Rolle's theorem).
+
