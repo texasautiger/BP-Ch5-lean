@@ -341,13 +341,16 @@ independent, every solution of $x^\ddelta = A x$ is $\sum_k c_k e_{\lambda_k}(t,
   BPCh5.matEx534_iv, BPCh5.isMRegressive_ex534_iv, BPCh5.ex534_iv, BPCh5.matEx533,
   BPCh5.isMRegressive_ex533, BPCh5.isMRegressive_ex533_complex,
   BPCh5.isVSolution_ex533_complex, BPCh5.ex533, BPCh5.matEx536, BPCh5.isMRegressive_ex536,
-  BPCh5.ex536, BPCh5.putzerF_reals, BPCh5.putzerF_integers, BPCh5.matEx537_i,
+  BPCh5.ex536, BPCh5.putzerF_reals, BPCh5.putzerF_integers, BPCh5.putzerF_integers_eq,
+  BPCh5.ex536_reals, BPCh5.ex536_integers, BPCh5.ex537_i_reals, BPCh5.ex537_i_integers,
+  BPCh5.ex537_ii_reals, BPCh5.ex537_ii_integers, BPCh5.ex537_iii_reals,
+  BPCh5.ex537_iii_integers, BPCh5.matEx537_i,
   BPCh5.matEx537_ii, BPCh5.matEx537_iii, BPCh5.ex537_i, BPCh5.ex537_ii, BPCh5.ex537_iii}
 \leanok
 \uses{lem:5_35_two, thm:5_32}
 The general solutions of (5.12), (5.13) and the systems of Exercise 5.34, and $e_A$ for (5.16)
 and the matrices of Exercise 5.37. For (5.16), $f(t, t_0) = t - t_0$ on $\R$ and
-$(t - t_0)/4$ on $\mathbb{Z}$.
+$(t - t_0)/4$ on $\mathbb{Z}$; $e_A$ for (5.16) and Exercise 5.37 on $\R$ and $\mathbb{Z}$ follow.
 \end{example}
 
 \chapter{Self-adjoint matrix equations (\S 5.3)}
@@ -1575,6 +1578,23 @@ If $y^{\Delta^i}(t) = 0$ for $i < k$, then $y^{\Delta^i}(\sigma^j(t)) = 0$ whene
 \begin{proof}
 \leanok
 Induction on $j$ using $f(\sigma(\tau)) = f(\tau) + \mu(\tau) f^\Delta(\tau)$.
+\end{proof}
+
+\begin{lemma}[Lemma 5.124]
+\label{lem:5_124_full}
+\lean{BPCh5.chain_sigma_eq, BPCh5.chain_eq_zero_iff_antidiag, BPCh5.chain_iterate_sigma_eq_prod}
+\leanok
+\uses{lem:5_124}
+Let $k \le n + 1$ and $t \in \T$. Then $y^{\Delta^i}(t) = 0$ for $0 \le i < k$ if and only if
+$y^{\Delta^{k-1-i}}(\sigma^i(t)) = 0$ for $0 \le i < k$. In this case, if $k \le n$,
+$y^{\Delta^{k-l}}(\sigma^l(t)) = \prod_{i=0}^{l-1} \mu(\sigma^i(t))\, y^{\Delta^k}(t)$ for
+$0 \le l \le k$.
+\end{lemma}
+\begin{proof}
+\leanok
+The converse is a downward induction over the anti-diagonals $a + b = k - 1 - d$ of the table
+$y^{\Delta^a}(\sigma^b(t))$, using $f(\tau) = f(\sigma(\tau)) - \mu(\tau) f^\Delta(\tau)$. The
+product formula is an induction on $l$.
 \end{proof}
 
 \begin{definition}[Remark 5.126]

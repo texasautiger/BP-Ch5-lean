@@ -157,6 +157,15 @@ BPCh5.isMRegressive_ex536
 BPCh5.ex536
 BPCh5.putzerF_reals
 BPCh5.putzerF_integers
+BPCh5.putzerF_integers_eq
+BPCh5.ex536_reals
+BPCh5.ex536_integers
+BPCh5.ex537_i_reals
+BPCh5.ex537_i_integers
+BPCh5.ex537_ii_reals
+BPCh5.ex537_ii_integers
+BPCh5.ex537_iii_reals
+BPCh5.ex537_iii_integers
 BPCh5.matEx537_i
 BPCh5.matEx537_ii
 BPCh5.matEx537_iii
@@ -463,6 +472,9 @@ BPCh5.isLeftScattered_of_gz
 BPCh5.chain_rho
 BPCh5.gz_rho_iff
 BPCh5.chain_iterate_sigma_eq_zero
+BPCh5.chain_sigma_eq
+BPCh5.chain_eq_zero_iff_antidiag
+BPCh5.chain_iterate_sigma_eq_prod
 BPCh5.IsGZList
 BPCh5.HasGZsOn
 BPCh5.pos_mul_of_not_hasGZ

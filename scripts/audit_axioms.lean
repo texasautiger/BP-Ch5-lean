@@ -750,3 +750,15 @@ import BPCh5
 #print axioms BPCh5.ex537_i
 #print axioms BPCh5.ex537_ii
 #print axioms BPCh5.ex537_iii
+#print axioms BPCh5.putzerF_integers_eq
+#print axioms BPCh5.ex536_reals
+#print axioms BPCh5.ex536_integers
+#print axioms BPCh5.ex537_i_reals
+#print axioms BPCh5.ex537_i_integers
+#print axioms BPCh5.ex537_ii_reals
+#print axioms BPCh5.ex537_ii_integers
+#print axioms BPCh5.ex537_iii_reals
+#print axioms BPCh5.ex537_iii_integers
+#print axioms BPCh5.chain_sigma_eq
+#print axioms BPCh5.chain_eq_zero_iff_antidiag
+#print axioms BPCh5.chain_iterate_sigma_eq_prod

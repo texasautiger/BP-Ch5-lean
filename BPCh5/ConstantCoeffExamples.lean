@@ -28,7 +28,8 @@ Exercises 5.34, 5.37)
   `e_{2i}(t, t₀) (1, -3 + 2i)`.
 * Example 5.36 (`BPCh5.ex536`, `BPCh5.putzerF_reals`, `BPCh5.putzerF_integers`) and
   Exercise 5.37 (`BPCh5.ex537_i`, `BPCh5.ex537_ii`, `BPCh5.ex537_iii`): `e_A` by Putzer's
-  algorithm.
+  algorithm. On `ℝ` and `ℤ`: `BPCh5.ex536_reals`, `BPCh5.ex536_integers`, `BPCh5.ex537_i_reals`,
+  …, `BPCh5.ex537_iii_integers`.
 
 The matrices of (5.13) and (5.16) are lost in our copy of the text and are reconstructed from
 the eigenvalues, eigenvectors and `P`-matrices that the text gives.
@@ -495,5 +496,69 @@ theorem ex537_iii {t₀ : ℝ} (ht₀ : t₀ ∈ T) : ∀ t ∈ T, mExp T (fun _
     show (10 : ℂ) - 5 = 5 by norm_num]
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [matEx537_iii, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+
+/-! ### Examples 5.36 and 5.37 on `ℝ` and `ℤ` -/
+
+/-- On `ℤ`, `f(t, t₀) = (t - t₀) / (1 + λ)`. -/
+theorem putzerF_integers_eq (l : ℂ) (m k : ℤ) :
+    putzerF integers l m k = ((k : ℂ) - m) / (1 + l) := by
+  rw [putzerF, integers.deltaIntegral_congr_on (g := fun _ ↦ (1 + l)⁻¹) (fun s hs ↦ by
+      obtain ⟨j, rfl⟩ := hs
+      rw [mu_integers]; simp),
+    integers.deltaIntegral_const (intCast_mem_integers _) (intCast_mem_integers _),
+    Complex.real_smul]
+  push_cast; ring
+
+/-- **Example 5.36** on `ℝ`. -/
+theorem ex536_reals (t₀ t : ℝ) : mExp reals (fun _ ↦ matEx536) t t₀ =
+    Complex.exp (3 * ((t - t₀ : ℝ) : ℂ)) • (1 + ((t : ℂ) - t₀) • !![-1, 1; -1, 1]) := by
+  rw [ex536 (mem_reals _) t (mem_reals _), reals_deltaExp_const, putzerF_reals]
+
+/-- **Example 5.36** on `ℤ`. -/
+theorem ex536_integers (m k : ℤ) : mExp integers (fun _ ↦ matEx536) k m =
+    (4 : ℂ) ^ (k - m) • (1 + (((k : ℂ) - m) / 4) • !![-1, 1; -1, 1]) := by
+  rw [ex536 (intCast_mem_integers _) _ (intCast_mem_integers _),
+    integers_deltaExp_const_zpow (by norm_num), putzerF_integers]
+  norm_num
+
+/-- **Exercise 5.37** (i) on `ℝ`. -/
+theorem ex537_i_reals (t₀ t : ℝ) : mExp reals (fun _ ↦ matEx537_i) t t₀ =
+    Complex.exp ((t - t₀ : ℝ) : ℂ) • 1 + (Complex.exp (2 * ((t - t₀ : ℝ) : ℂ)) -
+      Complex.exp ((t - t₀ : ℝ) : ℂ)) • (matEx537_i - 1) := by
+  rw [ex537_i (mem_reals _) t (mem_reals _), reals_deltaExp_const, reals_deltaExp_const, one_mul]
+
+/-- **Exercise 5.37** (i) on `ℤ`. -/
+theorem ex537_i_integers (m k : ℤ) : mExp integers (fun _ ↦ matEx537_i) k m =
+    (2 : ℂ) ^ (k - m) • 1 + ((3 : ℂ) ^ (k - m) - 2 ^ (k - m)) • (matEx537_i - 1) := by
+  rw [ex537_i (intCast_mem_integers _) _ (intCast_mem_integers _),
+    integers_deltaExp_const_zpow (by norm_num), integers_deltaExp_const_zpow (by norm_num)]
+  norm_num
+
+/-- **Exercise 5.37** (ii) on `ℝ`. -/
+theorem ex537_ii_reals (t₀ t : ℝ) : mExp reals (fun _ ↦ matEx537_ii) t t₀ =
+    Complex.exp (2 * ((t - t₀ : ℝ) : ℂ)) •
+      (1 + ((t : ℂ) - t₀) • (matEx537_ii - (2 : ℂ) • 1)) := by
+  rw [ex537_ii (mem_reals _) t (mem_reals _), reals_deltaExp_const, putzerF_reals]
+
+/-- **Exercise 5.37** (ii) on `ℤ`. -/
+theorem ex537_ii_integers (m k : ℤ) : mExp integers (fun _ ↦ matEx537_ii) k m =
+    (3 : ℂ) ^ (k - m) • (1 + (((k : ℂ) - m) / 3) • (matEx537_ii - (2 : ℂ) • 1)) := by
+  rw [ex537_ii (intCast_mem_integers _) _ (intCast_mem_integers _),
+    integers_deltaExp_const_zpow (by norm_num), putzerF_integers_eq]
+  norm_num
+
+/-- **Exercise 5.37** (iii) on `ℝ`. -/
+theorem ex537_iii_reals (t₀ t : ℝ) : mExp reals (fun _ ↦ matEx537_iii) t t₀ =
+    Complex.exp (5 * ((t - t₀ : ℝ) : ℂ)) • 1 + ((Complex.exp (10 * ((t - t₀ : ℝ) : ℂ)) -
+      Complex.exp (5 * ((t - t₀ : ℝ) : ℂ))) / 5) • (matEx537_iii - (5 : ℂ) • 1) := by
+  rw [ex537_iii (mem_reals _) t (mem_reals _), reals_deltaExp_const, reals_deltaExp_const]
+
+/-- **Exercise 5.37** (iii) on `ℤ`. -/
+theorem ex537_iii_integers (m k : ℤ) : mExp integers (fun _ ↦ matEx537_iii) k m =
+    (6 : ℂ) ^ (k - m) • 1 + (((11 : ℂ) ^ (k - m) - 6 ^ (k - m)) / 5) •
+      (matEx537_iii - (5 : ℂ) • 1) := by
+  rw [ex537_iii (intCast_mem_integers _) _ (intCast_mem_integers _),
+    integers_deltaExp_const_zpow (by norm_num), integers_deltaExp_const_zpow (by norm_num)]
+  norm_num
 
 end BPCh5
