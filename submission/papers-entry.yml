@@ -1,0 +1,56 @@
+# Draft entry for timescales-lean/TimeScales `papers.yml`.
+# Ready to submit. The pinned commit is the last one that changed code or blueprint.
+  - id: AFTS-2026-004            # 001 is registered, 002 (Chapter 3) and 003 (Chapter 4) are open submissions
+    title: "Dynamic Equations on Time Scales, Chapter 5: Linear Systems and Higher Order Equations"
+    authors:
+      - "Martin Bohner"
+      - "Allan Peterson"
+    venue: "Dynamic Equations on Time Scales: An Introduction with Applications, Birkhäuser, Boston, 2001, Chapter 5"
+    year: 2026
+    status: in-review
+    paper_url: "https://link.springer.com/book/10.1007/978-1-4612-0201-1"
+    repo_url: "https://github.com/texasautiger/BP-Ch5-lean"
+    commit: "1eb7006c14ae91851f6e794b87909674cb7dbfaf"
+    blueprint_url: "https://texasautiger.github.io/BP-Ch5-lean/blueprint/"
+    docs_url: "https://texasautiger.github.io/BP-Ch5-lean/docs/"
+    doi: "10.1007/978-1-4612-0201-1"
+    code_license: "Apache-2.0"
+    text_license: "CC-BY-4.0"
+    lean_version: "v4.36.0"
+    timescales_version: "0.1.0"
+    summary: >
+      Lean 4 formalization of Chapter 5 of Bohner and Peterson (Sections 5.1–5.5) for linear
+      dynamic systems $x^\Delta = A(t) x + f(t)$ over $\mathbb{R}$ or $\mathbb{C}$: regressive
+      matrices and the matrix exponential $e_A(t, s)$, existence and uniqueness, variation of
+      constants, Liouville's formula and the Putzer algorithm; self-adjoint matrix equations
+      $(P X^\Delta)^\Delta + Q X^\sigma = 0$ with Wronskians, prepared solutions, the Riccati
+      equation, Picone's identity, the quadratic functional, focal points, Jacobi's condition,
+      Sturm's theorems and oscillation criteria; asymptotic behavior via the dichotomy condition,
+      Levinson's perturbation lemma and the Hartman–Wintner theorem; and higher order linear
+      equations, with regressivity, Wronskians and Abel's formula, Cauchy functions and
+      variation of constants, generalized zeros and Rolle's theorem.
+    notes: >
+      Every stated result is verified with 0 sorrys and standard axioms only (34 Lean
+      modules, about 11,100 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
+      printed text (details in FORMALIZATION_NOTES.md): (1) Exercise 5.17 (iii) is false as
+      printed; the correct identity is $A^* \oplus B^* = (B \oplus A)^*$. (2) The proof of
+      Theorem 5.21 uses invertibility of $e_A(t, s)$ without proving it. (3) Disconjugacy
+      (Definition 5.56) must ask $D > 0$ on $(a, b)$ rather than $(a, b]^\kappa$; otherwise
+      Jacobi's condition fails on $T = [0, 1] \cup \{2\}$. (4) Step (ii) of the proof of Rolle's
+      theorem 5.127 has a gap at right-dense points, closed by a new lemma, and the converse
+      direction of Lemma 5.124 is false at right-dense points. (5) The weak Weyl inequality
+      needed in §5.3 is proved for the extreme eigenvalues only, since Weyl's theorem is not in
+      Mathlib. Several formulas lost in the text extract, including condition (5.61) and the
+      equations of Exercises 5.93 (iv) and 5.113, were rebuilt from their proofs and uses.
+      Liouville's formula is formalized for $2 \times 2$ matrices, as stated in the book.
+      Not formalized: Exercises 5.20, 5.29, 5.34, 5.37 and 5.106, and the numerical
+      Examples 5.9, 5.19, 5.31, 5.33, 5.36 and 5.87.
+    bibtex: |
+      @book{bohner2001dynamic,
+        author    = {Bohner, Martin and Peterson, Allan},
+        title     = {Dynamic Equations on Time Scales: An Introduction with Applications},
+        publisher = {Birkh{\"a}user},
+        address   = {Boston},
+        year      = {2001},
+        doi       = {10.1007/978-1-4612-0201-1}
+      }
