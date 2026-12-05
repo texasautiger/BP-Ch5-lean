@@ -32,6 +32,7 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/SelfAdjoint/Jacobi.lean` | §5.3 | Definition 5.56, Lemma 5.53, Theorem 5.57 (Jacobi's condition), Legendre's condition |
 | `BPCh5/SelfAdjoint/Sturm.lean` | §5.3 | Definition 5.58, Theorems 5.59, 5.60 (Sturm's theorems) |
 | `BPCh5/Matrix/Eigenvalues.lean` | §5.3 | `λ_max`, `λ_min`, Rayleigh bounds, Exercise 5.62 (Weyl's inequalities, extreme cases) |
+| `BPCh5/Matrix/Weyl.lean` | §5.3 | Weyl's inequality (5.25) for every eigenvalue, and `λ_{i+j}(A + B) ≤ λ_i(A) + λ_j(B)` |
 | `BPCh5/SelfAdjoint/Oscillation.lean` | §5.3 | Definition 5.61, Theorems 5.63, 5.66, 5.71, Example 5.64, Exercise 5.67, Corollaries 5.65, 5.68–5.70 |
 | `BPCh5/Asymptotic/IntegralIci.lean` | §5.4 | Auxiliary: `Δ`-integrals over `[t, ∞)` |
 | `BPCh5/Asymptotic/Dichotomy.lean` | §5.4 | Lemma 5.72, Theorem 5.73 (bounded solutions of perturbed systems), Remark 5.74 |
@@ -53,8 +54,7 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 **Status:** every result of Chapter 5 is written in Lean and proved; there is no `sorry`, and every
 theorem uses only the standard axioms, including the numerical examples and exercises. Not
 formalized: Example 5.87 (a q-difference computation whose formulas are badly garbled in our
-copy of the text) and Exercise 5.106 (also unreadable in our copy); see notes 62 and 68. Weyl's
-inequality is proved in the extreme cases the chapter uses (note 39).
+copy of the text) and Exercise 5.106 (also unreadable in our copy); see notes 62 and 68.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Submission

@@ -712,6 +712,25 @@ and $\lambda_{\min}(A - B) \leq \lambda_{\min}(A) - \lambda_{\min}(B)$.
 Evaluate the quadratic form at a unit eigenvector of the appropriate matrix.
 \end{proof}
 
+\begin{theorem}[Weyl's inequality (5.25)]
+\label{thm:weyl}
+\lean{BPCh5.eigEquiv, BPCh5.lamK, BPCh5.lamK_antitone,
+  Matrix.IsHermitian.eigenvalues_eq_eigenvalues₀, Matrix.IsHermitian.eigenvalues₀_mul_le,
+  Matrix.IsHermitian.le_eigenvalues₀_mul, BPCh5.card_gt_add_card_lt, BPCh5.lamK_add_le_of_forall,
+  BPCh5.lamK_mono, BPCh5.card_val_lt_le, BPCh5.card_lt_val_le, BPCh5.lamK_add_le_add,
+  BPCh5.lamK_zero, BPCh5.lamK_last, BPCh5.lamK_add_lamMin_le, BPCh5.lamK_add_le_lamMax}
+\leanok
+\uses{lem:rayleigh}
+Let $\lambda_0(M) \ge \dots \ge \lambda_{n-1}(M)$ be the eigenvalues of the Hermitian part of $M$.
+Then $\lambda_k(A) + \lambda_{\min}(B) \le \lambda_k(A + B) \le \lambda_k(A) + \lambda_{\max}(B)$
+for every $k$, and $\lambda_{i+j}(A + B) \le \lambda_i(A) + \lambda_j(B)$ for $i + j < n$.
+\end{theorem}
+\begin{proof}
+\leanok
+Fewer than $n$ homogeneous linear conditions have a nonzero solution $v$. Choose the conditions so
+that $v$ lies in the right spans of eigenvectors, and compare Rayleigh quotients at $v$.
+\end{proof}
+
 \begin{definition}[Definition 5.61]
 \label{def:5_61}
 \lean{BPCh5.IsNonoscillatory, BPCh5.IsOscillatory}
