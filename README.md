@@ -33,10 +33,11 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Asymptotic/IntegralIci.lean` | §5.4 | Auxiliary: `Δ`-integrals over `[t, ∞)` |
 | `BPCh5/Asymptotic/Dichotomy.lean` | §5.4 | Lemma 5.72, Theorem 5.73 (bounded solutions of perturbed systems), Remark 5.74 |
 | `BPCh5/Asymptotic/Levinson.lean` | §5.4 | Exercise 5.75, Theorem 5.76 (Levinson's perturbation lemma), Remarks 5.77, 5.78 |
+| `BPCh5/Asymptotic/Transform.lean` | §5.4 | Lemma 5.79, Theorems 5.80, 5.81, 5.83 (preliminary transformations; Hölder estimates) |
 
-**Status:** Sections 5.1, 5.2 and 5.3, and Section 5.4 through Remark 5.78, are written in
-Lean and proved; there is no `sorry`, and every theorem uses only the standard axioms. The rest
-of Section 5.4 (Lemma 5.79 onward) and Section 5.5 are in progress.
+**Status:** Sections 5.1 through 5.4 are written in Lean and proved, except Examples 5.85–5.87
+and part of Theorem 5.83 (see notes 61 and 62); there is no `sorry`, and every theorem uses only
+the standard axioms. Section 5.5 is in progress.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Build
