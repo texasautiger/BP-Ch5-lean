@@ -247,8 +247,9 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     not needed, and are not defined.
 
 39. **Exercise 5.62 and Weyl's inequality (5.25).** Both displays are lost in the text extract.
-    Weyl's theorem is not in Mathlib. The book only uses its extreme cases, which are proved
-    from the Rayleigh bounds: `λ_max(A) + λ_min(B) ≤ λ_max(A + B) ≤ λ_max(A) + λ_max(B)`,
+    The book only uses the extreme cases, which are proved from the Rayleigh bounds (Weyl's
+    inequality for every eigenvalue is note 85):
+    `λ_max(A) + λ_min(B) ≤ λ_max(A + B) ≤ λ_max(A) + λ_max(B)`,
     `λ_min(A) + λ_min(B) ≤ λ_min(A + B) ≤ λ_min(A) + λ_max(B)` and
     `λ_min(A - B) ≤ λ_min(A) - λ_min(B)` (the form quoted in the proof of Corollary 5.69).
 
@@ -608,3 +609,13 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     (`BPCh5.chain_iterate_sigma_eq_prod`).
     We state it for `t ∈ T` rather than `T^{κ^j}`. At the maximum of `T`, `σ(t) = t` and `μ(t) = 0`,
     and `f(σ(t)) = f(t) + μ(t) f^Δ(t)` still holds (`BPCh5.chain_sigma_eq`).
+
+85. **Weyl's inequality (5.25)** (`BPCh5/Matrix/Weyl.lean`). Weyl's theorem is not in Mathlib.
+    We read (5.25) as the cited [Horn–Johnson, Theorem 4.3.1]:
+    `λ_k(A) + λ_min(B) ≤ λ_k(A + B) ≤ λ_k(A) + λ_max(B)` (`BPCh5.lamK_add_lamMin_le`,
+    `BPCh5.lamK_add_le_lamMax`). We also prove the general form
+    `λ_{i+j}(A + B) ≤ λ_i(A) + λ_j(B)` (`BPCh5.lamK_add_le_add`). Here `λ_k(M)` (`BPCh5.lamK`) is
+    the `k`-th largest eigenvalue of the Hermitian part of `M`, counted from `0`, using Mathlib's
+    sorted `Matrix.IsHermitian.eigenvalues₀`. It agrees with `λ_max` and `λ_min` at the ends
+    (`BPCh5.lamK_zero`, `BPCh5.lamK_last`). The proofs replace Courant–Fischer with one dimension
+    count: fewer than `n` linear conditions on `v ∈ 𝕂ⁿ` have a nonzero solution.
