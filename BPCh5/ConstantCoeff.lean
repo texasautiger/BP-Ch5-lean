@@ -25,7 +25,8 @@ We study `x^Δ = A x` (5.11) with a constant regressive matrix `A`.
 In the Putzer algorithm the eigenvalues `λ₁, …, λₙ` (with multiplicity) are given as
 `l : Fin n → ℂ` with `charpoly A = ∏ (X - λᵢ)`, and the `P`-matrices are indexed from `0`:
 `P₀ = I`, `P_{k+1} = (A - λ_{k+1} I) P_k` (`BPCh5.putzerP`, with the eigenvalues indexed from
-`0`). The numerical Examples 5.31, 5.33, 5.36 and Exercises 5.34, 5.37 are not formalized.
+`0`). The numerical Examples 5.31, 5.33, 5.36 and Exercises 5.34, 5.37 are in
+`BPCh5/ConstantCoeffExamples.lean`.
 -/
 
 open Set Filter Topology Matrix Polynomial

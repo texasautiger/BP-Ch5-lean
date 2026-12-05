@@ -94,8 +94,8 @@ behavior) and Section 5.5 (higher order linear equations) will follow.
     initial value problem (5.15) for `r` has a solution (`BPCh5.exists_putzer_r`): its
     coefficient matrix is lower triangular, so it is regressive when the `lᵢ` are.
 
-16. **Not formalized.** Examples 5.31, 5.33, 5.36 and Exercises 5.34, 5.37 (numerical
-    computations for particular matrices). Examples 5.9, 5.19 and Exercise 5.20 are note 82.
+16. **Examples and exercises of §5.1–5.2.** Examples 5.9, 5.19 and Exercise 5.20 are note 82;
+    Examples 5.31, 5.33, 5.36 and Exercises 5.34, 5.37 are note 83.
 
 ## Section 5.3 (through Theorem 5.50)
 
@@ -580,3 +580,24 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     * *Exercise 5.20.* We prove it for any `q > 1` (the book has `q = 2`):
       `e_A(q^k, 1) = (I + (q - 1) q^{k-1} A) ⋯ (I + (q - 1) A)` (`BPCh5.qProdMat`), with the
       factors in this order. They commute, since all are polynomials in `A`.
+
+83. **§5.2 examples** (`BPCh5/ConstantCoeffExamples.lean`).
+    * *Tools.* Putzer's algorithm for `2 × 2` matrices, stated for any `n` whenever
+      `(A - λ₁)(A - λ₂) = 0` (`BPCh5.mExp_of_distinct`) or `(A - λ)² = 0`
+      (`BPCh5.mExp_of_double`), and "independent eigenvectors give all solutions"
+      (`BPCh5.eq_sum_eigen`).
+    * *Regressivity.* Each example assumes exactly what the book's argument needs: for a negative
+      real eigenvalue `λ`, that `λ` is regressive (`1 + λμ ≠ 0`). Nonnegative and purely
+      imaginary eigenvalues are regressive on every time scale.
+    * *Reconstructed matrices.* The matrices of (5.13) and (5.16) are lost in our copy. We use
+      `(3, 1; -13, -3)` for (5.13), which has eigenvalues `±2i` and eigenvector `(1, -3 + 2i)`, and
+      `(2, 1; -1, 4)` for (5.16), which has `A - 3I = (-1, 1; -1, 1)`. Both match the eigendata the
+      text gives.
+    * *Example 5.33* is stated for real solutions, with `cos₂ = Re e_{2i}(·, t₀)` and
+      `sin₂ = Im e_{2i}(·, t₀)`. In Example 5.31 and Exercise 5.34 the solutions are complex,
+      which covers the real ones.
+    * *Example 5.36* on `ℝ` and `ℤ`: `f(t, t₀) = t - t₀` (`BPCh5.putzerF_reals`) and
+      `f(t, t₀) = (t - t₀)/4` (`BPCh5.putzerF_integers`). For Exercise 5.37 we give `e_A` on any
+      time scale. The cases `ℝ` and `ℤ` follow by substituting `e_λ(t, t₀) = exp(λ(t - t₀))`
+      (`TimeScale.reals_deltaExp_const`) and `(1 + λ)^{t - t₀}`
+      (`TimeScale.integers_deltaExp_const`).

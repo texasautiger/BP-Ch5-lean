@@ -10,6 +10,7 @@ import BPCh5.Matrix.LiouvilleN
 import BPCh5.Matrix.RegressiveExamples
 import BPCh5.Matrix.Eigenvalues
 import BPCh5.ConstantCoeff
+import BPCh5.ConstantCoeffExamples
 import BPCh5.SelfAdjoint.Basic
 import BPCh5.SelfAdjoint.Wronskian
 import BPCh5.SelfAdjoint.Riccati
