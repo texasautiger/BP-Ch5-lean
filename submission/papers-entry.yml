@@ -10,7 +10,7 @@
     status: in-review
     paper_url: "https://link.springer.com/book/10.1007/978-1-4612-0201-1"
     repo_url: "https://github.com/texasautiger/BP-Ch5-lean"
-    commit: "1eb7006c14ae91851f6e794b87909674cb7dbfaf"
+    commit: "8ec4bce6b2643344bb81cae131d34f8f2056a1b9"
     blueprint_url: "https://texasautiger.github.io/BP-Ch5-lean/blueprint/"
     docs_url: "https://texasautiger.github.io/BP-Ch5-lean/docs/"
     doi: "10.1007/978-1-4612-0201-1"
@@ -30,8 +30,8 @@
       equations, with regressivity, Wronskians and Abel's formula, Cauchy functions and
       variation of constants, generalized zeros and Rolle's theorem.
     notes: >
-      Every stated result is verified with 0 sorrys and standard axioms only (34 Lean
-      modules, about 11,100 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
+      Every stated result is verified with 0 sorrys and standard axioms only (37 Lean
+      modules, about 12,000 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
       printed text (details in FORMALIZATION_NOTES.md): (1) Exercise 5.17 (iii) is false as
       printed; the correct identity is $A^* \oplus B^* = (B \oplus A)^*$. (2) The proof of
       Theorem 5.21 uses invertibility of $e_A(t, s)$ without proving it. (3) Disconjugacy
@@ -42,9 +42,9 @@
       needed in §5.3 is proved for the extreme eigenvalues only, since Weyl's theorem is not in
       Mathlib. Several formulas lost in the text extract, including condition (5.61) and the
       equations of Exercises 5.93 (iv) and 5.113, were rebuilt from their proofs and uses.
-      Liouville's formula is formalized for $2 \times 2$ matrices, as stated in the book.
-      Not formalized: Exercises 5.20, 5.29, 5.34, 5.37 and 5.106, and the numerical
-      Examples 5.9, 5.19, 5.31, 5.33, 5.36 and 5.87.
+      Liouville's formula is formalized for $n \times n$ matrices (Exercise 5.29), and the
+      numerical examples and exercises are formalized on general time scales and on $\mathbb{R}$,
+      $\mathbb{Z}$ and $q^{\mathbb{N}_0}$. Not formalized: Example 5.87 and Exercise 5.106.
     bibtex: |
       @book{bohner2001dynamic,
         author    = {Bohner, Martin and Peterson, Allan},

@@ -50,12 +50,11 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Higher/Rolle.lean` | §5.5 | Lemma 5.124 (one direction), Remark 5.126 (counting GZs), Theorem 5.127 (Rolle's theorem) |
 
 **Status:** every result of Chapter 5 is written in Lean and proved; there is no `sorry`, and every
-theorem uses only the standard axioms. Not formalized: the numerical Examples 5.9, 5.19, 5.31,
-5.33, 5.36 and 5.87, Exercises 5.20, 5.34 and 5.37 (computations on particular time scales),
-Exercise 5.29 (Liouville's formula for `n × n` matrices; the book's Theorem 5.28 is `2 × 2`),
-Exercise 5.106 (unreadable in our copy of the text), and the converse of Lemma 5.124, which is false
-at right-dense points (notes 16, 62, 68, 75). Weyl's inequality is proved in the extreme cases the
-chapter uses (note 39).
+theorem uses only the standard axioms, including the numerical examples and exercises. Not
+formalized: Example 5.87 (a q-difference computation whose formulas are badly garbled in our
+copy of the text), Exercise 5.106 (also unreadable in our copy), and the converse of Lemma 5.124,
+which is false at right-dense points (notes 62, 68, 75). Weyl's inequality is proved in the extreme
+cases the chapter uses (note 39).
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Submission
