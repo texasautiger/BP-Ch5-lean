@@ -76,7 +76,7 @@ behavior) and Section 5.5 (higher order linear equations) will follow.
 12. **Theorem 5.28 (Liouville's formula)** is formalized for `2 × 2` matrices, as stated in
     the book, in a complex version (`BPCh5.liouville`, using `TimeScale.deltaExp`) and a real
     version (`BPCh5.liouville_real`, using `TimeScale.deltaExpReal`). Exercise 5.29 (the
-    `n × n` case) is not formalized.
+    `n × n` case) is note 81.
 
 ## Section 5.2
 
@@ -554,3 +554,15 @@ Throughout, `sup T = ∞` is the hypothesis `hT : ∀ t, ∃ s ∈ T, t < s`, as
     `W(t + 1) = (1 + ∑_{i=1}^n (-1)^i p_i(t)) W(t)` holds for any `RCLike` field
     (`BPCh5.abel_integers`, `BPCh5.abel_integers_prod`); the factor is the regressivity expression
     (5.87) at `μ = 1`.
+
+81. **Exercise 5.29 (Liouville's formula for `n × n`)** (`BPCh5.liouville_n`,
+    `BPCh5.liouville_n_complex`). The book asks for `n = 3, 4` and then general `n` by
+    induction; we prove general `n` directly. For a solution of `X^Δ = A(t) X`,
+    `(det X)^Δ = p det X` with `p = ∑_k det M_k`, where `M_k` has rows `i < k` from `I + μA`,
+    row `k` from `A`, and rows `i > k` from `I`. This follows from Theorem 5.105: the `k`-th matrix
+    there is `M_k X`, because `X^σ = (I + μA) X` (`BPCh5.hasDeltaDerivAt_det_of_isMSolution`).
+    Telescoping over the rows gives `1 + μ p = det(I + μA)`, so `p` is regressive when `A` is,
+    `p = tr A` where `μ = 0`, and `p = (det(I + μA) - 1)/μ` where `μ > 0`. Since `p` is a sum of
+    determinants of rd-continuous matrices, it is rd-continuous, so no case split on `μ` is
+    needed. For `n = 2`, `p = tr A + μ det A` (`BPCh5.liouvilleCoeff_fin_two`), which is
+    Theorem 5.28.

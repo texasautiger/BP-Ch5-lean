@@ -224,8 +224,26 @@ $\det X(t) = e_{\operatorname{tr} A + \mu \det A}(t, t_0) \det X(t_0)$.
 \begin{proof}
 \leanok
 $(\det X)^\ddelta = (\operatorname{tr} A + \mu \det A)\det X$ by the product rule and
-$X^\sigma = X + \mu A X$; then uniqueness for scalar first order equations. (Exercise 5.29,
-the $n \times n$ case, is not formalized.)
+$X^\sigma = X + \mu A X$; then uniqueness for scalar first order equations.
+\end{proof}
+
+\begin{theorem}[Exercise 5.29, Liouville's formula for $n \times n$ matrices]
+\label{ex:5_29}
+\lean{BPCh5.liouvilleMat, BPCh5.liouvilleAux, BPCh5.liouvilleSum, BPCh5.det_liouvilleAux_succ,
+  BPCh5.one_add_smul_liouvilleCoeff, BPCh5.liouvilleSum_zero, BPCh5.liouvilleSum_fin_two,
+  BPCh5.liouvilleCoeff, BPCh5.liouvilleCoeff_of_mu_eq_zero, BPCh5.liouvilleCoeff_of_mu_ne_zero,
+  BPCh5.hasDeltaDerivAt_det_of_isMSolution, BPCh5.IsMRegressive.liouvilleCoeff,
+  BPCh5.liouville_n, BPCh5.liouville_n_complex, BPCh5.liouvilleCoeff_fin_two}
+\uses{thm:5_28, thm:5_105}
+For a regressive $n \times n$ matrix-valued $A$ and a solution $X$ of $X^\ddelta = A(t) X$,
+$\det X(t) = e_p(t, t_0) \det X(t_0)$, where $p = \operatorname{tr} A$ where $\mu = 0$ and
+$p = (\det(I + \mu A) - 1)/\mu$ where $\mu > 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem 5.105, $(\det X)^\ddelta = \sum_k \det(M_k X) = p \det X$, where $M_k$ has rows
+$i < k$ from $I + \mu A$, row $k$ from $A$ and the others from $I$, since
+$X^\sigma = (I + \mu A) X$. Telescoping over the rows gives $1 + \mu p = \det(I + \mu A)$.
 \end{proof}
 
 \chapter{Constant coefficients (\S 5.2)}
