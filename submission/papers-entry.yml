@@ -10,7 +10,7 @@
     status: in-review
     paper_url: "https://link.springer.com/book/10.1007/978-1-4612-0201-1"
     repo_url: "https://github.com/texasautiger/BP-Ch5-lean"
-    commit: "8ec4bce6b2643344bb81cae131d34f8f2056a1b9"
+    commit: "04ec0f0d2324293a5ffd664d26aff4384a58b20c"
     blueprint_url: "https://texasautiger.github.io/BP-Ch5-lean/blueprint/"
     docs_url: "https://texasautiger.github.io/BP-Ch5-lean/docs/"
     doi: "10.1007/978-1-4612-0201-1"
@@ -30,15 +30,15 @@
       equations, with regressivity, Wronskians and Abel's formula, Cauchy functions and
       variation of constants, generalized zeros and Rolle's theorem.
     notes: >
-      Every stated result is verified with 0 sorrys and standard axioms only (37 Lean
-      modules, about 12,000 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
+      Every stated result is verified with 0 sorrys and standard axioms only (38 Lean
+      modules, about 12,100 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
       printed text (details in FORMALIZATION_NOTES.md): (1) Exercise 5.17 (iii) is false as
       printed; the correct identity is $A^* \oplus B^* = (B \oplus A)^*$. (2) The proof of
       Theorem 5.21 uses invertibility of $e_A(t, s)$ without proving it. (3) Disconjugacy
       (Definition 5.56) must ask $D > 0$ on $(a, b)$ rather than $(a, b]^\kappa$; otherwise
       Jacobi's condition fails on $T = [0, 1] \cup \{2\}$. (4) Step (ii) of the proof of Rolle's
-      theorem 5.127 has a gap at right-dense points, closed by a new lemma, and the converse
-      direction of Lemma 5.124 is false at right-dense points. (5) The weak Weyl inequality
+      theorem 5.127 has a gap at right-dense points, closed by a new lemma; the second
+      condition of Lemma 5.124, garbled in our copy, is read so that both directions hold. (5) The weak Weyl inequality
       needed in §5.3 is proved for the extreme eigenvalues only, since Weyl's theorem is not in
       Mathlib. Several formulas lost in the text extract, including condition (5.61) and the
       equations of Exercises 5.93 (iv) and 5.113, were rebuilt from their proofs and uses.

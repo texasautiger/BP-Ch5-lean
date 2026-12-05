@@ -53,9 +53,8 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 **Status:** every result of Chapter 5 is written in Lean and proved; there is no `sorry`, and every
 theorem uses only the standard axioms, including the numerical examples and exercises. Not
 formalized: Example 5.87 (a q-difference computation whose formulas are badly garbled in our
-copy of the text), Exercise 5.106 (also unreadable in our copy), and the converse of Lemma 5.124,
-which is false at right-dense points (notes 62, 68, 75). Weyl's inequality is proved in the extreme
-cases the chapter uses (note 39).
+copy of the text) and Exercise 5.106 (also unreadable in our copy); see notes 62 and 68. Weyl's
+inequality is proved in the extreme cases the chapter uses (note 39).
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Submission
