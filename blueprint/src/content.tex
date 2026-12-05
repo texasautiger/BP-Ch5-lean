@@ -1384,6 +1384,52 @@ The Cauchy function of $y^{\Delta^{n+1}} = 0$ is $h_n(t, \sigma(s))$, and the so
 $y^{\Delta^{n+1}} = 1$ with zero initial values at $t_0$ is $h_{n+1}(t, t_0)$.
 \end{example}
 
+\begin{example}[Exercise 5.93 (iv)]
+\label{ex:5_93_iv}
+\lean{BPCh5.isHRegressive_ex93_iv}
+\leanok
+\uses{thm:5_91}
+Reading the garbled equation as $y^{\Delta^3} - 3y^{\Delta^2} + 3y^\Delta - y = 0$, it is regressive
+on every time scale: (5.87) is $(1 + \mu)^3$.
+\end{example}
+
+\begin{example}[Exercise 5.112]
+\label{ex:5_112}
+\lean{BPCh5.bRec_zero_left, BPCh5.abel_reals, BPCh5.abel_integers, BPCh5.abel_integers_prod}
+\leanok
+\uses{cor:5_110}
+On $\mathbb{R}$, $W' = -p_1 W$ and $W(t) = \exp\bigl(-\int_{t_0}^t p_1\bigr) W(t_0)$. On
+$\mathbb{Z}$, $W(t+1) = \bigl(1 + \sum_{i=1}^n (-1)^i p_i(t)\bigr) W(t)$, so $W(t_0 + k)$ is the
+product of these factors times $W(t_0)$.
+\end{example}
+
+\begin{example}[Exercise 5.113]
+\label{ex:5_113}
+\lean{BPCh5.fdChain, BPCh5.kappa_hIntegers, BPCh5.isDeltaChain_fdChain, BPCh5.ex113c,
+  BPCh5.ex113Coeff, BPCh5.ex113Coeff_zero, BPCh5.ex113Coeff_one, BPCh5.isHRegressive_ex113,
+  BPCh5.lOp_ex113, BPCh5.cosh_add_two_mul, BPCh5.sinh_add_two_mul,
+  BPCh5.isFundamentalSystem_ex113}
+\leanok
+\uses{def:5_104, cor:5_111}
+On $h\mathbb{Z}$, $\{\cosh t, \sinh t\}$ is a fundamental system of
+$\frac{h^2}{2(\cosh h - 1)} y^{\Delta\Delta} = y + h y^\Delta$ (our reading of the garbled
+equation); the Wronskian is $\sinh h / h$.
+\end{example}
+
+\begin{example}[Exercises 5.118 (ii), 5.120 (ii)]
+\label{ex:5_118_ii}
+\lean{BPCh5.combChain, BPCh5.isRegressive_one, BPCh5.isRegressive_neg_one,
+  BPCh5.isDeltaChain_combChain, BPCh5.ex118Coeff, BPCh5.isHRegressive_ex118, BPCh5.lOp_combChain,
+  BPCh5.coshChain, BPCh5.isHSolution_coshChain, BPCh5.cauchyChain_ex118_ii,
+  BPCh5.cauchyChain_ex118_ii_apply, BPCh5.sinhChain, BPCh5.eq_sinhChain_of_isHSolutionF}
+\leanok
+\uses{def:5_114, thm:5_119}
+If $\mu \ne 1$, the Cauchy function of $y^{\Delta^3} - y^\Delta = 0$ is
+$\frac12 (e_1(t, \sigma(s)) + e_{-1}(t, \sigma(s))) - 1$, and the solution of
+$y^{\Delta^3} - y^\Delta = 2$ with zero initial values at $t_0$ is
+$e_1(t, t_0) - e_{-1}(t, t_0) - 2(t - t_0)$.
+\end{example}
+
 \begin{definition}[Definition 5.114]
 \label{def:5_114}
 \lean{BPCh5.cauchyChain, BPCh5.isCauchyChain}

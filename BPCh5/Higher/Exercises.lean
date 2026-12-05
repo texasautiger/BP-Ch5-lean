@@ -22,6 +22,10 @@ and the Taylor monomials `h_k(t, s)` (`BPCh3.taylorMono`).
   (`BPCh5.cauchyChain_zero`); Exercise 5.118 (i) is the case `n = 2`.
 * Exercise 5.120 (i), for any order: the solution of `y^{Δ^{n+1}} = 1` with zero initial values
   at `t₀` is `h_{n+1}(t, t₀)` (`BPCh5.eq_taylorMono_of_isHSolutionF_one`).
+* Exercise 5.118 (ii): if `μ ≠ 1`, the Cauchy function of `y^{ΔΔΔ} - y^Δ = 0` is
+  `(e₁(t, σ(s)) + e₋₁(t, σ(s))) / 2 - 1` (`BPCh5.cauchyChain_ex118_ii_apply`).
+* Exercise 5.120 (ii): if `μ ≠ 1`, the solution of `y^{ΔΔΔ} - y^Δ = 2` with zero initial values
+  at `t₀` is `e₁(t, t₀) - e₋₁(t, t₀) - 2(t - t₀)` (`BPCh5.eq_sinhChain_of_isHSolutionF`).
 -/
 
 open Set Filter Topology BPCh3
@@ -53,7 +57,8 @@ theorem wronskian_expChain {m : ℕ} (l : Fin m → ℂ) (t₀ t : ℝ) :
     wronskian m (fun j ↦ expChain T (l j) t₀) t =
       (∏ j, T.deltaExp (fun _ ↦ l j) t t₀) * ∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (l j - l i) := by
   have hM : wronskMat m (fun j ↦ expChain T (l j) t₀) t =
-      Matrix.transpose (Matrix.vandermonde l) * Matrix.diagonal fun j ↦ T.deltaExp (fun _ ↦ l j) t t₀ := by
+      Matrix.transpose (Matrix.vandermonde l) *
+        Matrix.diagonal fun j ↦ T.deltaExp (fun _ ↦ l j) t t₀ := by
     ext i j
     simp [wronskMat, expChain, Matrix.vandermonde, Matrix.mul_diagonal]
   rw [wronskian, hM, Matrix.det_mul, Matrix.det_transpose, Matrix.det_vandermonde,
@@ -141,5 +146,134 @@ theorem eq_taylorMono_of_isHSolutionF_one (n : ℕ) {t₀ : ℝ} (ht₀ : t₀ �
   have e : n + 1 - k = (n - k) + 1 := by omega
   simp only [taylorChain, show k ≤ n + 1 by omega, ↓reduceIte]
   rw [e, taylorMono_succ_self]
+
+/-! ### `y^{ΔΔΔ} - y^Δ = 0` and `= 2` (Exercises 5.118 (ii), 5.120 (ii)) -/
+
+section Hyperbolic
+
+/-- The chain `α_k e₁(·, s) + β_k e₋₁(·, s) + γ_k h₁(·, s) + δ_k`. -/
+noncomputable def combChain (T : TimeScale) (s : ℝ) (α β γ δ : ℕ → ℂ) (k : ℕ) (t : ℝ) : ℂ :=
+  α k * T.deltaExp (fun _ ↦ 1) t s + β k * T.deltaExp (fun _ ↦ -1) t s +
+    γ k * taylorMono T 1 t s + δ k
+
+theorem isRegressive_one (T : TimeScale) : T.IsRegressive (fun _ ↦ (1 : ℂ)) where
+  rdContinuous := isRdContinuous_const T _
+  regressive t _ := by
+    have := T.mu_nonneg t
+    intro h
+    have h' := congrArg Complex.re h
+    simp at h'
+    linarith
+
+theorem isRegressive_neg_one (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) :
+    T.IsRegressive (fun _ ↦ (-1 : ℂ)) where
+  rdContinuous := isRdContinuous_const T _
+  regressive t ht := by
+    intro h
+    have h' := congrArg Complex.re h
+    simp at h'
+    exact hμ t ht (by linarith)
+
+/-- `combChain` is a chain of derivatives as soon as the coefficients follow
+`e₁^Δ = e₁`, `e₋₁^Δ = -e₋₁`, `h₁^Δ = 1`. -/
+theorem isDeltaChain_combChain (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) {s : ℝ} (hs : s ∈ T)
+    {α β γ δ : ℕ → ℂ} {m : ℕ}
+    (h : ∀ k < m, α (k + 1) = α k ∧ β (k + 1) = -β k ∧ γ (k + 1) = 0 ∧ δ (k + 1) = γ k) :
+    IsDeltaChain T (combChain T s α β γ δ) m := by
+  intro k hk t ht
+  obtain ⟨h1, h2, h3, h4⟩ := h k hk
+  have tT := T.kappa_subset ht
+  have hd := ((((T.hasDeltaDerivAt_deltaExp (isRegressive_one T) hs tT).const_mul (α k)).add
+    ((T.hasDeltaDerivAt_deltaExp (isRegressive_neg_one hμ) hs tT).const_mul (β k))).add
+    ((hasDeltaDerivAt_taylorMono (T := T) 0 hs ht).const_mul (γ k))).add
+    (hasDeltaDerivAt_const T (δ k) t)
+  convert hd using 1
+  · rfl
+  · simp only [combChain, h1, h2, h3, h4, taylorMono_zero_apply]
+    ring
+
+/-- The coefficients of `y^{ΔΔΔ} - y^Δ = 0`: `a₁ = -1`, `a₀ = a₂ = 0`. -/
+def ex118Coeff (j : ℕ) (_ : ℝ) : ℂ := if j = 1 then -1 else 0
+
+/-- `y^{ΔΔΔ} - y^Δ = 0` is regressive iff `μ ≠ 1` (here (5.87) is `1 - μ²`). -/
+theorem isHRegressive_ex118 (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) : IsHRegressive T 3 ex118Coeff := by
+  refine (isHRegressive_iff fun j ↦ ?_).mpr fun t ht ↦ ?_
+  · by_cases hj : j = 1
+    · rw [show ex118Coeff j = fun _ ↦ (-1 : ℂ) from funext fun _ ↦ by simp [ex118Coeff, hj]]
+      exact isRdContinuous_const T _
+    · rw [show ex118Coeff j = fun _ ↦ (0 : ℂ) from funext fun _ ↦ by simp [ex118Coeff, hj]]
+      exact isRdContinuous_const T _
+  · simp only [regSum, Finset.sum_range_succ, Finset.sum_range_zero, ex118Coeff]
+    norm_num
+    intro h
+    have h' := congrArg Complex.re h
+    simp only [pow_two, Complex.add_re, Complex.one_re, Complex.neg_re, Complex.mul_re,
+      Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, Complex.zero_re] at h'
+    have := T.mu_nonneg t
+    have h1 : (1 - T.μ t) * (1 + T.μ t) = 0 := by linear_combination h'
+    rcases mul_eq_zero.mp h1 with h1 | h1
+    · exact hμ t ht (by linarith)
+    · linarith
+
+theorem lOp_combChain (s : ℝ) (α β γ δ : ℕ → ℂ) (t : ℝ) :
+    lOp 3 ex118Coeff (combChain T s α β γ δ) t =
+      combChain T s α β γ δ 3 t - combChain T s α β γ δ 1 t := by
+  simp only [lOp, ex118Coeff, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num
+  ring
+
+/-- The chain of `cosh₁(·, s) - 1 = (e₁(·, s) + e₋₁(·, s)) / 2 - 1`. -/
+noncomputable def coshChain (T : TimeScale) (s : ℝ) : ℕ → ℝ → ℂ :=
+  combChain T s (fun _ ↦ 1 / 2) (fun k ↦ (-1) ^ k / 2) 0 fun k ↦ if k = 0 then -1 else 0
+
+theorem isHSolution_coshChain (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) {s : ℝ} (hs : s ∈ T) :
+    IsHSolution T 3 ex118Coeff (coshChain T s) := by
+  refine ⟨isDeltaChain_combChain hμ hs fun k _ ↦ ⟨rfl, by ring, rfl, by simp⟩, fun t _ ↦ ?_⟩
+  rw [coshChain, lOp_combChain, combChain, combChain]
+  norm_num
+
+/-- **Exercise 5.118 (ii).** If `μ ≠ 1` on `T^κ`, the Cauchy function of `y^{ΔΔΔ} - y^Δ = 0` is
+`y(t, s) = cosh₁(t, σ(s)) - 1 = (e₁(t, σ(s)) + e₋₁(t, σ(s))) / 2 - 1` (with its derivatives). -/
+theorem cauchyChain_ex118_ii (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) {s : ℝ} (hs : s ∈ T) :
+    ∀ k < 3, ∀ t ∈ T, cauchyChain T 2 ex118Coeff s k t = coshChain T (T.σ s) k t := by
+  have hσ := T.sigma_mem hs
+  obtain ⟨hY, hY0⟩ := isCauchyChain (isHRegressive_ex118 hμ) hs
+  refine IsHSolution.eq_of_eq (isHRegressive_ex118 hμ) hY (isHSolution_coshChain hμ hσ) hσ
+    fun k hk ↦ ?_
+  rw [hY0 k hk]
+  simp only [coshChain, combChain, deltaExp_self, taylorMono_succ_self, Pi.zero_apply]
+  interval_cases k <;> norm_num
+
+/-- **Exercise 5.118 (ii)**, the Cauchy function itself. -/
+theorem cauchyChain_ex118_ii_apply (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) {s : ℝ} (hs : s ∈ T) {t : ℝ}
+    (ht : t ∈ T) : cauchyChain T 2 ex118Coeff s 0 t =
+      (T.deltaExp (fun _ ↦ 1) t (T.σ s) + T.deltaExp (fun _ ↦ -1) t (T.σ s)) / 2 - 1 := by
+  rw [cauchyChain_ex118_ii hμ hs 0 (by norm_num) t ht, coshChain, combChain]
+  simp
+  ring
+
+/-- The chain of `2 sinh₁(·, t₀) - 2 h₁(·, t₀) = e₁(·, t₀) - e₋₁(·, t₀) - 2 (t - t₀)`. -/
+noncomputable def sinhChain (T : TimeScale) (t₀ : ℝ) : ℕ → ℝ → ℂ :=
+  combChain T t₀ (fun _ ↦ 1) (fun k ↦ -(-1) ^ k) (fun k ↦ if k = 0 then -2 else 0)
+    fun k ↦ if k = 1 then -2 else 0
+
+/-- **Exercise 5.120 (ii).** If `μ ≠ 1` on `T^κ`, the solution of `y^{ΔΔΔ} - y^Δ = 2`,
+`y(t₀) = y^Δ(t₀) = y^{ΔΔ}(t₀) = 0`, is `y(t) = e₁(t, t₀) - e₋₁(t, t₀) - 2 h₁(t, t₀)`
+(with its derivatives); here `h₁(t, t₀) = t - t₀`. -/
+theorem eq_sinhChain_of_isHSolutionF (hμ : ∀ t ∈ T.kappa, T.μ t ≠ 1) {t₀ : ℝ} (ht₀ : t₀ ∈ T)
+    {D : ℕ → ℝ → ℂ} (hD : IsHSolutionF T 3 ex118Coeff (fun _ ↦ 2) D)
+    (h0 : ∀ k < 3, D k t₀ = 0) : ∀ k < 3, ∀ t ∈ T, D k t = sinhChain T t₀ k t := by
+  have hE : IsHSolutionF T 3 ex118Coeff (fun _ ↦ 2) (sinhChain T t₀) := by
+    refine ⟨isDeltaChain_combChain hμ ht₀ fun k hk ↦ ⟨rfl, by ring, by simp, ?_⟩, fun t _ ↦ ?_⟩
+    · interval_cases k <;> simp
+    · rw [sinhChain, lOp_combChain, combChain, combChain]
+      norm_num
+  refine IsHSolutionF.eq_of_eq (isHRegressive_ex118 hμ) (isRdContinuous_const T 2) hD hE ht₀
+    fun k hk ↦ ?_
+  rw [h0 k hk]
+  simp only [sinhChain, combChain, deltaExp_self, taylorMono_succ_self]
+  interval_cases k <;> norm_num
+
+end Hyperbolic
 
 end BPCh5
