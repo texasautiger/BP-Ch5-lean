@@ -152,6 +152,7 @@ theorem levinsonDichotomy_of_sep {lam : n → ℝ → ℂ} (hlam : ∀ k, T.IsRe
       nlinarith [sub_nonneg.mpr hst]
     exact inv_le_one_of_one_le₀ this
 
+omit [Fintype n] [DecidableEq n] in
 /-- **Example 5.85** (`T = ℝ`). If for each `i ≠ j`, `Re[λ_i - λ_j] ≥ m` on `[t₀, ∞)` or
 `Re[λ_i - λ_j] ≤ -m` there, then (5.61) holds. -/
 theorem levinsonDichotomy_reals {lam : n → ℝ → ℂ} (hlam : ∀ k, reals.IsRegressive (lam k))
@@ -172,6 +173,7 @@ theorem cylRe_integers (p : ℝ → ℂ) (k : ℤ) :
   rw [cylRe, mu_integers, cylinder_of_ne_zero one_ne_zero, Complex.ofReal_one, one_mul, div_one,
     Complex.log_re]
 
+omit [Fintype n] [DecidableEq n] in
 /-- **Example 5.85** (`T = ℤ`, condition (5.75) with `f_k = log(1 + λ_k)`). If for each `i ≠ j`,
 `log|1 + λ_i| - log|1 + λ_j| ≥ m` on `[t₀, ∞)` or `≤ -m` there, then (5.61) holds. -/
 theorem levinsonDichotomy_integers {lam : n → ℝ → ℂ}

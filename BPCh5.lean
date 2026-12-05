@@ -30,3 +30,4 @@ import BPCh5.Higher.Leading
 import BPCh5.Higher.Examples
 import BPCh5.Higher.Exercises
 import BPCh5.Asymptotic.DichotomyExamples
+import BPCh5.Asymptotic.HartmanWintner
