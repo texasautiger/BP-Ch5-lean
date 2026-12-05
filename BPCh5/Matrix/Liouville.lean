@@ -17,7 +17,7 @@ For a regressive `2 × 2`-matrix-valued `A` and a solution `X` of `X^Δ = A(t) X
 * `BPCh5.liouville` (complex matrices, `TimeScale.deltaExp`) and `BPCh5.liouville_real` (real
   matrices, `TimeScale.deltaExpReal`).
 
-Exercise 5.29 (the `n × n` case) is not formalized.
+Exercise 5.29 (the `n × n` case) is in `BPCh5/Matrix/LiouvilleN.lean`.
 -/
 
 open Set Filter Topology Matrix
