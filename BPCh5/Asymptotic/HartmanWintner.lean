@@ -149,4 +149,106 @@ theorem hasMDerivAt_qMat (hlam : ∀ k, T.IsRegressive (lam k)) (ht₀ : t₀ �
   · simpa [qMat, hij, diagonal_mul, mul_diagonal, diagonal_apply_ne _ hij, mul_comm] using
       hasDeltaDerivAt_levW_mul hlam ht₀ i j ht (hF i j hij)
 
+/-! ### Theorem 5.83 -/
+
+section Assembly
+
+variable {p q : ℝ}
+
+/-- The kernel `K(t, τ) = w_ji(t) / w_ji(σ(τ))` of the Hölder estimates in Theorem 5.83. -/
+noncomputable def qHolderKernel (T : TimeScale) (lam : n → ℝ → 𝕂) (t₀ : ℝ) (i j : n)
+    (t τ : ℝ) : 𝕂 :=
+  levW T lam t₀ j i t / levW T lam t₀ j i (T.σ τ)
+
+omit [Fintype n] [DecidableEq n] in
+theorem mul_qKernel (V : ℝ → Matrix n n 𝕂) (i j : n) (t τ : ℝ) :
+    levW T lam t₀ j i t * qKernel T lam t₀ V i j τ =
+      qHolderKernel T lam t₀ i j t τ * (V τ i j / (1 + T.μ τ • lam j τ)) := by
+  simp only [qKernel, qHolderKernel, div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **Theorem 5.83.** Let `p, q > 1` be Hölder conjugate, assume (5.70), and let `A i j` say that
+the pair `(i, j)` satisfies (5.71); the other pairs satisfy (5.72) (with a bound `C` that is
+uniform in `t`, see note 61). Define `Q` as in the book: `q_ii = 0`,
+`q_ij(t) = w_ji(t) ∫_{t₀}^t g_ij` under (5.71) and `q_ij(t) = -w_ji(t) ∫_t^∞ g_ij` under (5.72).
+If `Λ + diag V` satisfies the dichotomy condition and `V Q - Q^σ diag V` and `R` satisfy the growth
+condition with respect to it, then `X^Δ = [Λ(t) + V(t) + R(t)] X` has a solution
+`X(t) = [I + o(1)] e_{Λ + diag V}(t, t₀)`. -/
+theorem hartmanWintner (hpq : p.HolderConjugate q) (hlam : ∀ k, T.IsRegressive (lam k))
+    {V R : ℝ → Matrix n n 𝕂} (hV : T.IsRdContinuous V) (hR : T.IsRdContinuous R)
+    (ht₀ : t₀ ∈ T) (hT : ¬BddAbove (T : Set ℝ))
+    (hlam' : ∀ k, T.IsRegressive (fun t ↦ lam k t + V t k k))
+    (h570 : ∀ i j, i ≠ j → MemLp (fun τ ↦ V τ i j / (1 + T.μ τ • lam j τ)) (ENNReal.ofReal p)
+      (T.deltaMeasure.restrict (Ici t₀)))
+    (A : n → n → Prop) [DecidableRel A]
+    (h571 : ∀ i j, i ≠ j → A i j →
+      (∀ᶠ t in atTop, MemLp (qHolderKernel T lam t₀ i j t) (ENNReal.ofReal q)
+        (T.deltaMeasure.restrict (Ico t₀ t))) ∧
+      Tendsto (fun t ↦ ∫ τ in Ico t₀ t, ‖qHolderKernel T lam t₀ i j t τ‖ ^ q ∂T.deltaMeasure)
+        atTop (𝓝 0))
+    (h572 : ∀ i j, i ≠ j → ¬A i j → ∃ C : ℝ,
+      (∀ᶠ t in atTop, MemLp (qHolderKernel T lam t₀ i j t) (ENNReal.ofReal q)
+        (T.deltaMeasure.restrict (Ici t))) ∧
+      (∀ᶠ t in atTop, ∫ τ in Ici t, ‖qHolderKernel T lam t₀ i j t τ‖ ^ q ∂T.deltaMeasure ≤ C) ∧
+      IntegrableOn (qKernel T lam t₀ V i j) (Ici t₀) T.deltaMeasure)
+    (hdich : LevinsonDichotomy T (fun k t ↦ lam k t + V t k k) t₀)
+    (hSg : GrowthCondition T (fun k t ↦ lam k t + V t k k)
+      (fun t ↦ V t * qMat T lam t₀ (fun i j t ↦ if A i j then
+          T.deltaIntegral (qKernel T lam t₀ V i j) t₀ t
+        else -T.deltaIntegralIci (qKernel T lam t₀ V i j) t) t -
+        qMat T lam t₀ (fun i j t ↦ if A i j then
+          T.deltaIntegral (qKernel T lam t₀ V i j) t₀ t
+        else -T.deltaIntegralIci (qKernel T lam t₀ V i j) t) (T.σ t) *
+          diagonal (fun k ↦ V t k k)) t₀)
+    (hRg : GrowthCondition T (fun k t ↦ lam k t + V t k k) R t₀) :
+    ∃ W : ℝ → Matrix n n 𝕂,
+      (∀ᶠ t in atTop ⊓ 𝓟 (T : Set ℝ),
+        HasMDerivAt T (fun r ↦ W r * mExp T (fun r ↦ diagonal fun k ↦ lam k r + V r k k) r t₀)
+          ((diagonal (fun k ↦ lam k t) + V t + R t) *
+            (W t * mExp T (fun r ↦ diagonal fun k ↦ lam k r + V r k k) t t₀)) t) ∧
+      Tendsto W (atTop ⊓ 𝓟 (T : Set ℝ)) (𝓝 1) := by
+  set F : n → n → ℝ → 𝕂 := fun i j t ↦ if A i j then
+    T.deltaIntegral (qKernel T lam t₀ V i j) t₀ t
+    else -T.deltaIntegralIci (qKernel T lam t₀ V i j) t
+  refine exists_asymp_of_holder hlam' hV hR ht₀ hT (fun t ht ↦ ?_) ?_ hdich hSg hRg
+  · -- (5.74)
+    have htκ := mem_kappa_of_not_bddAbove hT ht
+    refine hasMDerivAt_qMat hlam ht₀ htκ fun i j hij ↦ ?_
+    have hg := isRdContinuous_qKernel hlam ht₀ hV i j
+    by_cases hA : A i j
+    · have e : F i j = fun s ↦ T.deltaIntegral (qKernel T lam t₀ V i j) t₀ s := by
+        funext s; simp [F, hA]
+      rw [e]
+      exact T.hasDeltaDerivAt_deltaIntegral hg ht₀ ht
+    · have e : F i j = fun s ↦ -T.deltaIntegralIci (qKernel T lam t₀ V i j) s := by
+        funext s; simp [F, hA]
+      rw [e]
+      obtain ⟨-, -, -, hi⟩ := h572 i j hij hA
+      simpa using (hasDeltaDerivAt_deltaIntegralIci hg ht₀ ht hi).neg
+  · -- `Q → 0`
+    refine tendsto_pi_nhds.mpr fun i ↦ tendsto_pi_nhds.mpr fun j ↦ ?_
+    by_cases hij : i = j
+    · simpa [qMat, hij] using tendsto_const_nhds
+    by_cases hA : A i j
+    · obtain ⟨hK, hK0⟩ := h571 i j hij hA
+      have h := (tendsto_holder_Ico hpq (h570 i j hij) hK hK0).mono_left
+        (inf_le_left : atTop ⊓ 𝓟 (T : Set ℝ) ≤ atTop)
+      refine h.congr' ?_
+      filter_upwards [(eventually_ge_atTop t₀).filter_mono inf_le_left] with t ht
+      simp only [qMat, Matrix.of_apply, hij, ↓reduceIte, F, hA,
+        T.deltaIntegral_of_le _ ht]
+      rw [← integral_const_mul]
+      exact setIntegral_congr_fun measurableSet_Ico fun τ _ ↦ (mul_qKernel V i j t τ).symm
+    · obtain ⟨C, hK, hC, -⟩ := h572 i j hij hA
+      have h := ((tendsto_holder_Ici hpq (h570 i j hij) hK hC).neg.mono_left
+        (inf_le_left : atTop ⊓ 𝓟 (T : Set ℝ) ≤ atTop))
+      rw [neg_zero] at h
+      refine h.congr fun t ↦ ?_
+      simp only [qMat, Matrix.of_apply, hij, ↓reduceIte, F, hA, deltaIntegralIci, mul_neg]
+      rw [← integral_const_mul]
+      congr 1
+      exact setIntegral_congr_fun measurableSet_Ici fun τ _ ↦ (mul_qKernel V i j t τ).symm
+
+end Assembly
+
 end BPCh5
