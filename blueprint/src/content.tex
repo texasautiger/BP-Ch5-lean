@@ -1040,3 +1040,207 @@ $X(t) = [I + o(1)] e_{\hat\Lambda}(t, t_0)$.
 Lemma~\ref{lem:5_79} with $B = \Lambda + V$ and $S = V Q - Q^\sigma \operatorname{diag} V$.
 \end{proof}
 
+\chapter{Higher order linear dynamic equations (\S 5.5)}
+
+Coefficients are indexed by derivative order: $a_j = p_{n-j}$, so
+$Ly = y^{\Delta^n} + \sum_{j<n} a_j y^{\Delta^j}$.
+
+\begin{definition}[Equation (5.85)]
+\label{def:5_85}
+\lean{BPCh5.IsDeltaChain, BPCh5.lOp, BPCh5.IsHSolution, BPCh5.companion}
+\leanok
+$y$ solves (5.85) if it is $n$ times differentiable and $Ly = 0$ on $\mathbb{T}^\kappa$. The
+companion matrix $A$ of (5.86) has ones on the superdiagonal and last row
+$(-p_n, \dots, -p_1)$.
+\end{definition}
+
+\begin{lemma}[Lemma 5.88]
+\label{lem:5_88}
+\lean{BPCh5.IsHSolution.isVSolution, BPCh5.IsVSolution.isHSolution}
+\leanok
+\uses{def:5_85}
+$y$ solves (5.85) iff $z = (y, y^\Delta, \dots, y^{\Delta^{n-1}})$ solves $z^\Delta = A(t) z$.
+\end{lemma}
+\begin{proof}
+\leanok
+Compare components.
+\end{proof}
+
+\begin{definition}[Definition 5.89]
+\label{def:5_89}
+\lean{BPCh5.IsHRegressive}
+\leanok
+\uses{def:5_85}
+(5.85) is regressive if $A$ is regressive.
+\end{definition}
+
+\begin{corollary}[Corollary 5.90]
+\label{cor:5_90}
+\lean{BPCh5.exists_isHSolution, BPCh5.IsHSolution.eq_of_eq}
+\leanok
+\uses{lem:5_88, def:5_89}
+For regressive (5.85), the initial value problem $Ly = 0$, $y^{\Delta^i}(t_0) = \alpha_i$,
+$0 \le i \le n-1$, has a unique solution.
+\end{corollary}
+\begin{proof}
+\leanok
+Theorem 5.8 for (5.86).
+\end{proof}
+
+\begin{theorem}[Theorem 5.91]
+\label{thm:5_91}
+\lean{BPCh5.det_one_add_smul_companion, BPCh5.isHRegressive_iff}
+\leanok
+\uses{def:5_89}
+$\det(I + \mu A) = 1 + \sum_{i=1}^n (-\mu)^i p_i$, so with $p_i \in C_{rd}$, (5.85) is regressive
+iff (5.87) holds.
+\end{theorem}
+\begin{proof}
+\leanok
+Column operations reduce $I + \mu A$ to a matrix whose last column is
+$(0, \dots, 0, 1 + \sum (-\mu)^i p_i)^T$ and whose leading block is unit upper triangular.
+\end{proof}
+
+\begin{theorem}[Theorem 5.97]
+\label{thm:5_97}
+\lean{BPCh5.IsQSolution, BPCh5.pOfQ, BPCh5.isQSolution_iff, BPCh5.isHRegressive_pOfQ}
+\leanok
+\uses{thm:5_91}
+If $q_k \in C_{rd}$ and $q_1 \in \mathcal{R}$, then (5.89) is equivalent to (5.85) with
+$p_k = (q_k + \mu q_{k+1})/(1 + \mu q_1)$, which is regressive.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand $(y^{\Delta^{n-k}})^\sigma$; then $1 + \sum (-\mu)^i p_i = 1/(1 + \mu q_1)$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.99]
+\label{thm:5_99}
+\lean{BPCh5.qOfP, BPCh5.isHSolution_iff_isQSolution, BPCh5.IsHRegressive.isRegressive_qOfP}
+\leanok
+\uses{thm:5_91}
+If (5.85) is regressive, then it is equivalent to (5.89) with
+$q_k = \sum_{i=k}^n (-\mu)^{i-k} p_i / (1 + \sum_{i=1}^n (-\mu)^i p_i)$, $q_k \in C_{rd}$ and
+$q_1 \in \mathcal{R}$.
+\end{theorem}
+\begin{proof}
+\leanok
+A telescoping sum.
+\end{proof}
+
+\begin{definition}[Definition 5.100]
+\label{def:5_100}
+\lean{BPCh5.wronskMat, BPCh5.wronskian}
+\leanok
+$W(y_1, \dots, y_m) = \det V$, $V_{ij} = y_j^{\Delta^{i-1}}$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.101]
+\label{thm:5_101}
+\lean{BPCh5.wronskian_eq_det_sigma}
+\leanok
+\uses{def:5_100}
+$W$ is the determinant of the matrix with rows $(y_j^{\Delta^{i}})^\sigma$, $i < m - 1$, and last
+row $y_j^{\Delta^{m-1}}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Multiply $V$ by the unit upper triangular matrix $I + \mu S$.
+\end{proof}
+
+\begin{definition}[Definition 5.104]
+\label{def:5_104}
+\lean{BPCh5.IsFundamentalSystem}
+\leanok
+\uses{def:5_100}
+Solutions $y_1, \dots, y_n$ form a fundamental system if $W(t_0) \ne 0$ for some $t_0$.
+\end{definition}
+
+\begin{theorem}[Theorem 5.103]
+\label{thm:5_103}
+\lean{BPCh5.IsFundamentalSystem.existsUnique_repr}
+\leanok
+\uses{def:5_104, cor:5_90}
+Every solution of a regressive (5.85) is $\sum \alpha_k y_k$ for unique $\alpha_k$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\alpha = V(t_0)^{-1} (y^{\Delta^i}(t_0))_i$ and uniqueness of solutions.
+\end{proof}
+
+\begin{corollary}[Corollary 5.111]
+\label{cor:5_111}
+\lean{BPCh5.isMSolution_wronskMat, BPCh5.wronskian_eq_det_mExp_mul,
+  BPCh5.IsFundamentalSystem.wronskian_ne_zero, BPCh5.isFundamentalSystem_iff}
+\leanok
+\uses{def:5_104}
+Solutions form a fundamental system iff $W(t) \ne 0$ for all $t$.
+\end{corollary}
+\begin{proof}
+\leanok
+$V(t) = e_A(t, t_0) V(t_0)$.
+\end{proof}
+
+\begin{theorem}[Theorem 5.105, Derivative of Determinants]
+\label{thm:5_105}
+\lean{BPCh5.hasDeltaDerivAt_prod_fin, BPCh5.detRowMat, BPCh5.det_eq_sum_perm,
+  BPCh5.hasDeltaDerivAt_det}
+\leanok
+$(\det A)^\Delta = \sum_k \det B^{(k)}$, where $B^{(k)}$ has rows $i < k$ from $A^\sigma$, row $k$
+from $A^\Delta$, and rows $i > k$ from $A$.
+\end{theorem}
+\begin{proof}
+\leanok
+The product rule for $\prod_i a_{i \pi(i)}$ in the Leibniz formula.
+\end{proof}
+
+\begin{corollary}[Corollary 5.107]
+\label{cor:5_107}
+\lean{BPCh5.hasDeltaDerivAt_wronskian}
+\leanok
+\uses{thm:5_105, def:5_100}
+$W^\Delta$ is the determinant of the matrix with rows $(y_j^{\Delta^{i}})^\sigma$, $i < m-1$, and
+last row $y_j^{\Delta^m}$.
+\end{corollary}
+\begin{proof}
+\leanok
+All $B^{(k)}$ with $k < m - 1$ have two equal rows.
+\end{proof}
+
+\begin{theorem}[Theorem 5.108]
+\label{thm:5_108}
+\lean{BPCh5.lqOp, BPCh5.hasDeltaDerivAt_wronskian_qform}
+\leanok
+\uses{cor:5_107}
+$W^\Delta = \det(\dots, L y_j) - q_1 W^\sigma$, with $L$ the operator of (5.89).
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute $y_j^{\Delta^n} = Ly_j - \sum q_i (y_j^{\Delta^{n-i}})^\sigma$ in the last row.
+\end{proof}
+
+\begin{theorem}[Theorem 5.109, Abel's Formula for (5.89)]
+\label{thm:5_109}
+\lean{BPCh5.eq_sExp_mul, BPCh5.hasDeltaDerivAt_circleMinus, BPCh5.abel_qform}
+\leanok
+\uses{thm:5_108}
+For solutions of regressive (5.89), $W^\Delta = -q_1 W^\sigma = (\ominus q_1) W$ and
+$W(t) = e_{\ominus q_1}(t, t_0) W(t_0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$W^\sigma = W + \mu W^\Delta$.
+\end{proof}
+
+\begin{corollary}[Corollary 5.110, Abel's Formula for (5.85)]
+\label{cor:5_110}
+\lean{BPCh5.abel}
+\leanok
+\uses{thm:5_109, thm:5_99}
+For solutions of regressive (5.85), $W^\Delta = -\left(\sum_{i=1}^n (-\mu)^{i-1} p_i\right) W$.
+\end{corollary}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:5_109} with the $q_k$ of Theorem~\ref{thm:5_99}.
+\end{proof}
+
