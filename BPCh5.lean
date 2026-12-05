@@ -29,3 +29,4 @@ import BPCh5.Higher.Rolle
 import BPCh5.Higher.Leading
 import BPCh5.Higher.Examples
 import BPCh5.Higher.Exercises
+import BPCh5.Asymptotic.DichotomyExamples
