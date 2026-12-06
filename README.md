@@ -14,6 +14,9 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/System/IntSol.lean` | §5.1 | Auxiliary: `y^Δ = A(t) y + f(t)` in a normed space, integral form, uniqueness |
 | `BPCh5/System/Picard.lean` | §5.1 | Auxiliary: Picard iteration, forward existence |
 | `BPCh5/System/Existence.lean` | §5.1 | Auxiliary: existence and uniqueness on all of `T` |
+| `BPCh5/System/Transition.lean` | §5.1 | Auxiliary: forward transition operator `Φ_A(t, τ)` without regressivity, cocycle property, scalar and constant systems, similar and block-diagonal systems |
+| `BPCh5/System/ScalarVoC.lean` | §5.1 | Auxiliary: variation of constants for `y^Δ = λ y + g` without regressivity, decay estimates |
+| `BPCh5/Matrix/Spectrum.lean` | | Auxiliary: continuity of the spectrum of complex matrices (Mathlib candidates) |
 | `BPCh5/Matrix/Calculus.lean` | §5.1 | Definition 5.1, Theorems 5.2, 5.3, Exercises 5.4, 5.16 |
 | `BPCh5/Matrix/Regressive.lean` | §5.1 | Definitions 5.5, 5.10, 5.14, Exercises 5.6, 5.7 (`2 × 2`), 5.11, 5.13, 5.15, 5.17, Lemma 5.12 |
 | `BPCh5/Matrix/Systems.lean` | §5.1 | Theorem 5.8 (existence and uniqueness), the matrix equation (5.3) |

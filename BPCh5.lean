@@ -1,6 +1,8 @@
 import BPCh5.System.IntSol
 import BPCh5.System.Picard
 import BPCh5.System.Existence
+import BPCh5.System.Transition
+import BPCh5.System.ScalarVoC
 import BPCh5.Matrix.Calculus
 import BPCh5.Matrix.Regressive
 import BPCh5.Matrix.Systems
@@ -37,3 +39,4 @@ import BPCh5.Higher.Exercises
 import BPCh5.Higher.AbelExamples
 import BPCh5.Asymptotic.DichotomyExamples
 import BPCh5.Asymptotic.HartmanWintner
+import BPCh5.Matrix.Spectrum
