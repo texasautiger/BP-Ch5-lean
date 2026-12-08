@@ -44,7 +44,8 @@
       equations of Exercises 5.93 (iv) and 5.113, were rebuilt from their proofs and uses.
       Liouville's formula is formalized for $n \times n$ matrices (Exercise 5.29), and the
       numerical examples and exercises are formalized on general time scales and on $\mathbb{R}$,
-      $\mathbb{Z}$ and $q^{\mathbb{N}_0}$. Not formalized: Example 5.87 and Exercise 5.106.
+      $\mathbb{Z}$ and $q^{\mathbb{N}_0}$; every example and exercise of the chapter is
+      formalized.
     bibtex: |
       @book{bohner2001dynamic,
         author    = {Bohner, Martin and Peterson, Allan},
