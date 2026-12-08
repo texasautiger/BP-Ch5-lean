@@ -10,7 +10,7 @@
     status: in-review
     paper_url: "https://link.springer.com/book/10.1007/978-1-4612-0201-1"
     repo_url: "https://github.com/texasautiger/BP-Ch5-lean"
-    commit: "787c40a2c3a65ab4cf5dcf0c51380af4c4c8514c"
+    commit: "b34587cd312b3e6b58951ba567f6a9f5098296e3"
     blueprint_url: "https://texasautiger.github.io/BP-Ch5-lean/blueprint/"
     docs_url: "https://texasautiger.github.io/BP-Ch5-lean/docs/"
     doi: "10.1007/978-1-4612-0201-1"
@@ -30,8 +30,8 @@
       equations, with regressivity, Wronskians and Abel's formula, Cauchy functions and
       variation of constants, generalized zeros and Rolle's theorem.
     notes: >
-      Every stated result is verified with 0 sorrys and standard axioms only (39 Lean
-      modules, about 12,400 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
+      Every stated result is verified with 0 sorrys and standard axioms only (44 Lean
+      modules, about 14,200 lines), building on the Chapter 4 formalization. The formalization corrected the following points of the
       printed text (details in FORMALIZATION_NOTES.md): (1) Exercise 5.17 (iii) is false as
       printed; the correct identity is $A^* \oplus B^* = (B \oplus A)^*$. (2) The proof of
       Theorem 5.21 uses invertibility of $e_A(t, s)$ without proving it. (3) Disconjugacy
