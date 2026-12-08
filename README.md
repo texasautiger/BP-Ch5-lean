@@ -43,8 +43,10 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Asymptotic/Transform.lean` | §5.4 | Lemma 5.79, Theorems 5.80, 5.81, 5.83 (preliminary transformations; Hölder estimates) |
 | `BPCh5/Asymptotic/HartmanWintner.lean` | §5.4 | Theorem 5.83 with the explicit `Q` (product rule, (5.74), `Q → 0`) |
 | `BPCh5/Asymptotic/DichotomyExamples.lean` | §5.4 | Examples 5.85, 5.86 (sufficient conditions for the dichotomy condition) |
+| `BPCh5/Asymptotic/QDifference.lean` | §5.4 | Example 5.87 (Jacobi's `q`-difference equation) |
 | `BPCh5/Higher/Basic.lean` | §5.5 | Lemma 5.88, Definition 5.89, Corollary 5.90, Theorems 5.91, 5.97, 5.99 |
 | `BPCh5/Higher/Wronskian.lean` | §5.5 | Definitions 5.100, 5.104, Theorems 5.101, 5.103, 5.105, 5.108, 5.109, Corollaries 5.107, 5.110, 5.111 |
+| `BPCh5/Higher/DetExamples.lean` | §5.5 | Exercise 5.106 (derivatives of determinants) |
 | `BPCh5/Higher/Cauchy.lean` | §5.5 | Theorem 5.95, Definition 5.114 (Cauchy function), Theorems 5.116, 5.119 (variation of constants) |
 | `BPCh5/Higher/GeneralizedZeros.lean` | §5.5 | Definition 5.121, Lemma 5.122, Exercise 5.123 |
 | `BPCh5/Higher/Leading.lean` | §5.5 | Definition 5.94, Theorem 5.95 with a leading coefficient, Corollary 5.96 |
@@ -55,9 +57,7 @@ It builds on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/T
 | `BPCh5/Higher/RolleLemma.lean` | §5.5 | Lemma 5.124 (both directions and the product formula) |
 
 **Status:** every result of Chapter 5 is written in Lean and proved; there is no `sorry`, and every
-theorem uses only the standard axioms, including the numerical examples and exercises. Not
-formalized: Example 5.87 (a q-difference computation whose formulas are badly garbled in our
-copy of the text) and Exercise 5.106 (also unreadable in our copy); see notes 62 and 68.
+theorem uses only the standard axioms, including all the examples and exercises of the chapter.
 Departures from the printed text are listed in [`FORMALIZATION_NOTES.md`](FORMALIZATION_NOTES.md).
 
 ## Submission

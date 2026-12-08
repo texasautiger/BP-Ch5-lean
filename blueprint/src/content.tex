@@ -1201,6 +1201,26 @@ On $\mathbb{Z}$, (5.76) implies (5.61) from some $t_1$ on.
 $|w_{ij}(s) / w_{ij}(t)| = \exp \int_s^t \operatorname{Re}[f_i - f_j]$.
 \end{proof}
 
+\begin{example}[Example 5.87, Jacobi's $q$-difference equation]
+\label{ex:5_87}
+\lean{BPCh5.ex87_x, BPCh5.IsJacobiSol, BPCh5.IsJacobiSol.apply_pow, BPCh5.ex87_secondOrder,
+  BPCh5.ex87ATilde, BPCh5.ex87P, BPCh5.ex87AStar, BPCh5.ex87Lambda, BPCh5.ex87V,
+  BPCh5.ex87_sigma, BPCh5.ex87_transform, BPCh5.ex87P_det, BPCh5.ex87_split, BPCh5.ex87_hDelta,
+  BPCh5.ex87_lambda, BPCh5.ex87w1, BPCh5.ex87_w1, BPCh5.ex87wTilde, BPCh5.ex87_wTilde,
+  BPCh5.IsJacobiSol.tendsto_zero, BPCh5.ex87_asymptotic, BPCh5.exists_isJacobiSol,
+  BPCh5.ex87_exists}
+\leanok
+On $\mathbb{T} = q^{\mathbb{N}_0}$, every solution of $t y(qt) - y(t) = 1$ (5.80) satisfies
+$y(t) = \frac{q}{t}(1 + o(1))$ as $t \to \infty$ (5.84); in particular the second order equation
+$q t y(q^2 t) - (t + 1) y(qt) + y(t) = 0$ has such a solution. The computations of the example
+($P^{-1} \tilde A P = A^*$, $A = \Lambda + V$, $h^\Delta$, $w_1$, $\tilde w$) hold.
+\end{example}
+\begin{proof}
+\leanok
+From $y(qt) = (1 + y(t))/t$, $y$ is bounded and then $y(t) \to 0$, so
+$\frac{t}{q} y(t) = 1 + y(t/q) \to 1$.
+\end{proof}
+
 \chapter{Higher order linear dynamic equations (\S 5.5)}
 
 Coefficients are indexed by derivative order: $a_j = p_{n-j}$, so
@@ -1367,6 +1387,18 @@ last row $y_j^{\Delta^m}$.
 \leanok
 All $B^{(k)}$ with $k < m - 1$ have two equal rows.
 \end{proof}
+
+\begin{example}[Exercise 5.106]
+\label{ex:5_106}
+\lean{BPCh5.ex106Mat, BPCh5.ex106_i, BPCh5.ex106_i_direct, BPCh5.ex106_ii,
+  BPCh5.ex106_ii_direct, BPCh5.ex106Mat3, BPCh5.det_ex106_iii, BPCh5.ex106_iii, BPCh5.ex106_iv}
+\leanok
+\uses{thm:5_105, cor:5_107}
+The $\Delta$-derivatives of $\det\begin{pmatrix} y_1 & y_2 \\ y_1^{\Delta\Delta} & y_2^{\Delta\Delta}
+\end{pmatrix}$, $W(y_1, y_2)$, $\det\begin{pmatrix} 1 & t & t^2 \\ t & 1 & t \\ t^2 & t & 1
+\end{pmatrix} = (1 - t^2)^2$ (namely $(t + \sigma)(t^2 + \sigma^2 - 2)$) and $W(y_1, y_2, y_3)$,
+by Theorem 5.105 and by direct computation.
+\end{example}
 
 \begin{theorem}[Theorem 5.108]
 \label{thm:5_108}
